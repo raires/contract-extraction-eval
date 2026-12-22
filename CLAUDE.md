@@ -43,10 +43,11 @@ Same schema, same contracts and same scoring for all.
 
 ## Open decisions (Rodrigo)
 
-- Which parsers and models to compare.
+- Which multimodal model to compare, in milestone 3.
 
-Decided on 2026-12-22, see `README.md`: fields, what counts as correct, doubtful labels, split
-and sample sizes.
+Decided on 2026-12-22, see `README.md`: fields, what counts as correct, doubtful labels, split,
+sample sizes, pypdf as the parser, and `gpt-6-luna` and `gpt-6.2-sol` through the OpenAI API with
+`store=false`.
 
 ## Milestones
 
@@ -93,5 +94,10 @@ Commands (`python -m uv` if `uv` is not on PATH):
 - `uv sync`, then `uv run contracteval download` (44 MB, free, into `data/raw/`).
 - `uv run contracteval split` writes `data/split.json`; `uv run contracteval profile` writes
   `results/dataset_profile.json`. Neither calls a model.
+- `uv run contracteval run luna|sol [--set dev_rare]` prints a cost estimate; `--pay` calls OpenAI.
+  Test sets also need `--final`. Run one at a time: the spend cap is safe only inside one process.
+- `uv run contracteval rescore NAME` scores saved answers again with the current scorer, for free.
+- Record every experiment in `docs/experiments.md`: what worked, what did not, corrections and
+  spend before and after. Paid runs add themselves to `results/spend_log.jsonl`.
 - Checks: `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src`,
   `uv run pytest`. The tests on the real CUAD files are skipped before the download.

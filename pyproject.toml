@@ -5,7 +5,9 @@ description = "Field-by-field comparison of ways to turn contracts into validate
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "openai>=3.66.0",
     "pydantic>=2.10",
+    "pypdf>=7.4.2",
     "typer>=0.15",
 ]
 

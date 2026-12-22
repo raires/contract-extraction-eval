@@ -6,7 +6,9 @@ import csv
 import hashlib
 import json
 import re
+import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -65,6 +67,37 @@ def download(config: DatasetConfig) -> None:
         if hashlib.sha256(content).hexdigest() != sha:
             raise ValueError(f"{name}: SHA-256 differs from config.toml")
         target.write_bytes(content)
+
+
+def pdf_path(raw_dir: Path, contract_id: str) -> Path:
+    return raw_dir / "pdf" / f"{contract_id.strip()}.pdf"
+
+
+def download_pdfs(config: DatasetConfig, contract_ids: list[str]) -> None:
+    missing = [i for i in contract_ids if not pdf_path(config.raw_dir, i).exists()]
+    if not missing:
+        return
+    host = "https://huggingface.co"
+    listing_url = f"{host}/api/datasets/{config.name}/revision/{config.revision}"
+    with urllib.request.urlopen(listing_url, timeout=60) as response:
+        names = [s["rfilename"] for s in json.load(response)["siblings"]]
+    remote = {_key(n.rsplit("/", 1)[-1]): n for n in names if n.lower().endswith(".pdf")}
+
+    def fetch(contract_id: str) -> None:
+        # One file name is longer than its title, so fall back to a unique prefix match.
+        key = _key(contract_id)
+        found = [key] if key in remote else [k for k in remote if k.startswith(key)]
+        if len(found) != 1:
+            raise ValueError(f"{contract_id}: {len(found)} PDFs match")
+        path = urllib.parse.quote(remote[found[0]])
+        url = f"{host}/datasets/{config.name}/resolve/{config.revision}/{path}"
+        with urllib.request.urlopen(url, timeout=60) as response:
+            content: bytes = response.read()
+        pdf_path(config.raw_dir, contract_id).write_bytes(content)
+
+    (config.raw_dir / "pdf").mkdir(parents=True, exist_ok=True)
+    with ThreadPoolExecutor(6) as pool:
+        list(pool.map(fetch, missing))
 
 
 def make_label(field: FieldName, answer: str, spans: tuple[str, ...]) -> Label:

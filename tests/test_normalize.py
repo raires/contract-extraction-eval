@@ -51,6 +51,8 @@ def test_unreadable_date_is_an_answer_not_a_blank():
         ("England, United Kingdom; Wales, United Kingdom", "England"),
         ("State of New York", "New York"),
         ("People's Republic of China", "China"),
+        ("PRC", "China"),
+        ("California; United States", "State of California"),
         ("New York; Massachussets", "Massachusetts and New York"),
     ],
 )
@@ -59,6 +61,7 @@ def test_same_place(left, right):
 
 
 def test_different_places():
+    assert normalize("governing_law", "United States") == {"united states"}
     assert normalize("governing_law", "Delaware, Illinois") == {"delaware", "illinois"}
     assert normalize("governing_law", "California; Hong Kong") != {"california"}
 
@@ -77,6 +80,8 @@ def test_different_places():
         ("AT&T Corp.; The Babcock and Wilcox Company", {"at and t", "babcock and wilcox"}),
         ('MP3.com Inc. "MP3.com"', {"mp3com"}),
         ("Football Museum, Inc. d/b/a Hall of Fame", {"football museum"}),
+        ("CNS, Inc.; WPD Pharma SP. z o.o.", {"cns", "wpd pharma"}),
+        ("Natural Gas Company, a division of Western Gas Company", {"natural gas"}),
         ("Jaguar, Inc. and its affiliates", {"jaguar"}),
         ("Merck & Co., Inc.; Telco Pte, Ltd.; Merck and Telco Pte, Ltd.", {"merck", "telco"}),
         ('Stremick\'s Foods, LLC ("Heritage"); Franchisee', {"stremicks foods"}),

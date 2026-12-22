@@ -1,0 +1,491 @@
+{
+ "route": "pypdf text",
+ "prompt": "v1",
+ "model": "gpt-6.2-sol",
+ "provider": "openai responses, store=false",
+ "settings": {
+  "effort": "medium",
+  "max_output_tokens": 16000,
+  "max_attempts": 3
+ },
+ "dataset": "theatticusproject/cuad",
+ "dataset_revision": "a3c393f5d103fd0c516374e4fdff676c8176dcb1",
+ "date": "2026-12-22",
+ "set": "dev_rare",
+ "contracts": 7,
+ "schema_retries": 0,
+ "contracts_without_valid_output": 0,
+ "usd_total": 0.273398,
+ "usd_per_contract": 0.039056857142857136,
+ "tokens_in": 122184,
+ "tokens_out": 2903,
+ "latency_s_p50": 5.524172900011763,
+ "latency_s_p95": 6.370796400005929,
+ "fields": {
+  "governing_law": {
+   "contracts": 7,
+   "present": 7,
+   "tp": 7,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "invented": 0,
+   "redacted": 0,
+   "redacted_filled": 0,
+   "doubtful": 0,
+   "quote_rejected": 0,
+   "computed": 0,
+   "computed_right": 0,
+   "quote_overlap": 0,
+   "precision": 1.0,
+   "precision_95": [
+    1.0,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_95": [
+    1.0,
+    1.0
+   ]
+  },
+  "agreement_date": {
+   "contracts": 7,
+   "present": 5,
+   "tp": 5,
+   "fp": 0,
+   "fn": 0,
+   "tn": 2,
+   "invented": 0,
+   "redacted": 0,
+   "redacted_filled": 0,
+   "doubtful": 0,
+   "quote_rejected": 0,
+   "computed": 0,
+   "computed_right": 0,
+   "quote_overlap": 0,
+   "precision": 1.0,
+   "precision_95": [
+    1.0,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_95": [
+    1.0,
+    1.0
+   ]
+  },
+  "expiration_date": {
+   "contracts": 5,
+   "present": 3,
+   "tp": 3,
+   "fp": 1,
+   "fn": 0,
+   "tn": 1,
+   "invented": 1,
+   "redacted": 0,
+   "redacted_filled": 0,
+   "doubtful": 2,
+   "quote_rejected": 0,
+   "computed": 2,
+   "computed_right": 2,
+   "quote_overlap": 0,
+   "precision": 0.75,
+   "precision_95": [
+    0.2,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_95": [
+    1.0,
+    1.0
+   ]
+  },
+  "parties": {
+   "contracts": 7,
+   "present": 7,
+   "tp": 12,
+   "fp": 0,
+   "fn": 3,
+   "tn": 0,
+   "invented": 0,
+   "redacted": 0,
+   "redacted_filled": 0,
+   "doubtful": 0,
+   "quote_rejected": 0,
+   "computed": 0,
+   "computed_right": 0,
+   "quote_overlap": 0,
+   "precision": 1.0,
+   "precision_95": [
+    1.0,
+    1.0
+   ],
+   "recall": 0.8,
+   "recall_95": [
+    0.5333333333333333,
+    1.0
+   ]
+  },
+  "cap_on_liability": {
+   "contracts": 7,
+   "present": 3,
+   "tp": 1,
+   "fp": 0,
+   "fn": 2,
+   "tn": 4,
+   "invented": 0,
+   "redacted": 0,
+   "redacted_filled": 0,
+   "doubtful": 0,
+   "quote_rejected": 0,
+   "computed": 0,
+   "computed_right": 0,
+   "quote_overlap": 0,
+   "precision": 1.0,
+   "precision_95": [
+    1.0,
+    1.0
+   ],
+   "recall": 0.3333333333333333,
+   "recall_95": [
+    0.0,
+    1.0
+   ]
+  },
+  "termination_for_convenience": {
+   "contracts": 7,
+   "present": 1,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "tn": 6,
+   "invented": 0,
+   "redacted": 0,
+   "redacted_filled": 0,
+   "doubtful": 0,
+   "quote_rejected": 0,
+   "computed": 0,
+   "computed_right": 0,
+   "quote_overlap": 1,
+   "precision": 1.0,
+   "precision_95": [
+    1.0,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_95": [
+    1.0,
+    1.0
+   ]
+  },
+  "most_favored_nation": {
+   "contracts": 7,
+   "present": 7,
+   "tp": 7,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "invented": 0,
+   "redacted": 0,
+   "redacted_filled": 0,
+   "doubtful": 0,
+   "quote_rejected": 0,
+   "computed": 0,
+   "computed_right": 0,
+   "quote_overlap": 4,
+   "precision": 1.0,
+   "precision_95": [
+    1.0,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_95": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "extractions": {
+  "AURASYSTEMSINC_06_16_2010-EX-10.25-STRATEGIC ALLIANCE AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "California",
+     "quote": "shall be construed, enforced and performed in \naccordance with the laws of the State of California",
+     "page": 11
+    },
+    "agreement_date": {
+     "value": "2010-03-18",
+     "quote": "is entered into as of March 18, 2010",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2015-03-18",
+     "quote": "This Agreement shall be for a period of five (5) years commencing upon the Effective Date hereof",
+     "page": 8
+    },
+    "parties": {
+     "value": "AURA SYSTEMS INC.; ZANOTTI EAST INC.",
+     "quote": "between AURA \nSYSTEMS INC., a Delaware Corporation (“Aura”) and ZANOTTI EAST INC., a Massachusetts Corporation (“Zanotti”).",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "By either party hereto upon sixty (60) days prior written notice to the other party hereto",
+     "page": 9
+    },
+    "most_favored_nation": {
+     "value": "Yes",
+     "quote": "Zanotti agrees that Aura shall be allowed the full benefit of any and all lower prices \nand/or any more favorable terms and/or conditions (“MFN” Terms) contained in any other agreement entered into by Zanotti for the sale of any \nproduct substantially similar to the Product in the same or lesser quantities described in this Agreement to third parties.",
+     "page": 4
+    }
+   },
+   "attempts": 1
+  },
+  "ChinaRealEstateInformationCorp_20090929_F-1_EX-10.32_4771615_EX-10.32_Content License Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "People’s Republic of China",
+     "quote": "This Agreement and any dispute or claim arising out of or in connection with it or its subject matter shall be governed by, \nand construed in accordance with, the laws of the People’s Republic of China",
+     "page": 14
+    },
+    "agreement_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "Beijing SINA Internet Information Service Co., Ltd.; Beijing Yisheng Leju Information Services Co., Ltd.",
+     "quote": "Beijing SINA Internet \nInformation Service Co., Ltd. ( ), a limited liability company organized under the laws of the People’s Republic \nof China (hereinafter “Licensor”) and Beijing Yisheng Leju Information Services Co., Ltd.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": "Yes",
+     "quote": "such fees shall not exceed the fees charged by \nLicensor to unaffiliated third parties for use of the Licensed Content, taking into account any other consideration received by Licensor (including, \nbut not limited to, discounted services offerings from the third party).",
+     "page": 5
+    }
+   },
+   "attempts": 1
+  },
+  "GOLDRESOURCECORP_12_11_2008-EX-10.1-STRATEGIC ALLIANCE AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "New York; United States",
+     "quote": "This Agreement shall be construed and enforced in accordance with, and the rights of the parties shall be governed by, the\nlaws of the State of New York and the laws of the United States applicable therein.",
+     "page": 18
+    },
+    "agreement_date": {
+     "value": "2008-12-05",
+     "quote": "THIS AGREEMENT dated for reference the 5th day of December 2008.",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "Gold Resource Corporation; Hochschild Mining Holdings Limited",
+     "quote": "GOLD RESOURCE CORPORATION, a company organized under the laws of the State of Colorado, with registered office located\nat 222 Milwaukee Street, Suite 301, Denver, CO 80206 (“GRC” or “the Company”)\nAND: \n  HOCHSCHILD MINING HOLDINGS LIMITED",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": "Yes",
+     "quote": "HOC shall have the full benefit of any materially more favourable\nterms, in the opinion of HOC, contained in such standstill",
+     "page": 12
+    }
+   },
+   "attempts": 1
+  },
+  "GentechHoldingsInc_20190808_1-A_EX1A-6 MAT CTRCT_11776814_EX1A-6 MAT CTRCT_Distributor Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "Florida",
+     "quote": "governed by and construed in\naccordance with the substantive laws of the State of Florida",
+     "page": 10
+    },
+    "agreement_date": {
+     "value": "2019-08-01",
+     "quote": "made and effective as of1 August 2019",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2022-08-01",
+     "quote": "This Agreement shall become effective on the date first written above and shall continue in effect for a period of\nThree (3) years.",
+     "page": 8
+    },
+    "parties": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "The arbitrator(s) shall not be empowered to award punitive or other damages in excess of\ncompensatory damages, and both parties irrevocably waive the right to any such damages.",
+     "page": 10
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": "Yes",
+     "quote": "such increase does not exceed 5% of the preceding year’s Prices, except for reasons of force majeure, (Chapter 10), and Volume\nDiscount Prices nor the lowest price charged to others for the same Product.",
+     "page": 3
+    }
+   },
+   "attempts": 1
+  },
+  "IGENEBIOTECHNOLOGYINC_05_13_2003-EX-1-JOINT VENTURE AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Delaware",
+     "quote": "This Agreement shall be governed and construed in accordance with the laws of the State of Delaware",
+     "page": 14
+    },
+    "agreement_date": {
+     "value": "2003-03-18",
+     "quote": "is entered into as of March 18, 2003",
+     "page": 2
+    },
+    "expiration_date": {
+     "value": "perpetual",
+     "quote": "The Parties envision the Joint Venture continuing in effect for an indefinite period, subject to termination in accordance\nwith this Agreement.",
+     "page": 2
+    },
+    "parties": {
+     "value": "Tate & Lyle Fermentation Products Ltd.; Igene Biotechnology, Inc.",
+     "quote": "TATE & LYLE FERMENTATION PRODUCTS LTD.\nAND\nIGENE BIOTECHNOLOGY, INC.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": "Yes",
+     "quote": "The grant of licenses to any third parties shall be the prerogative of the\nBoard provided that no such license shall be granted at terms more favorable to the third party than were offered to the member(s)\nof such Party.",
+     "page": 7
+    }
+   },
+   "attempts": 1
+  },
+  "LejuHoldingsLtd_20140121_DRS (on F-1)_EX-10.26_8473102_EX-10.26_Content License Agreement1": {
+   "fields": {
+    "governing_law": {
+     "value": "People’s Republic of China",
+     "quote": "be governed by, and construed in accordance with, the laws of the People’s Republic of China",
+     "page": 14
+    },
+    "agreement_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "Beijing SINA Internet Information Service Co., Ltd.; Beijing Yisheng Leju Information Services Co., Ltd.",
+     "quote": "Beijing SINA\nInternet Information Service Co., Ltd. (北京新浪互联信息服务有限公司), a limited liability company organized under the laws of the People’s\nRepublic of China (hereinafter “Licensor”) and Beijing Yisheng Leju Information Services Co., Ltd.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": "Yes",
+     "quote": "such fees shall not exceed the fees charged by\nLicensor to unaffiliated third parties for use of the Licensed Content",
+     "page": 5
+    }
+   },
+   "attempts": 1
+  },
+  "PlayboyEnterprisesInc_20090220_10-QA_EX-10.2_4091580_EX-10.2_Content License Agreement_ Marketing Agreement_ Sales-Purchase Agreement1": {
+   "fields": {
+    "governing_law": {
+     "value": "Illinois",
+     "quote": "This Agreement shall be governed by and construed in accordance with the laws \nof the Illinois without giving effect to its conflict of laws principles.",
+     "page": 29
+    },
+    "agreement_date": {
+     "value": "2008-01-15",
+     "quote": "effective as of January 15, 2008",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2013-02-28",
+     "quote": "shall terminate five (5) years following the date of launch of the first Website, but in no event later than February \n28, 2013 (the “Initial Term”).",
+     "page": 24
+    },
+    "parties": {
+     "value": "Playboy.com, Inc.; eFashion Solutions, LLC",
+     "quote": "PLAYBOY.COM, INC. EFASHION SOLUTIONS, LLC",
+     "page": 30
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": "Yes",
+     "quote": "The parties agree that Client will not be \ncharged a higher fee than what is being made available by EFS to its other Clients for similar services.",
+     "page": 6
+    }
+   },
+   "attempts": 1
+  }
+ },
+ "rescored_from": "text_v1_sol_dev_rare"
+}

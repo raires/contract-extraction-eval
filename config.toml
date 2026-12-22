@@ -16,3 +16,32 @@ dev_sample = 40
 test_sample = 100
 # Every contract that has this field and is outside the sample goes to a separate extra set.
 rare_field = "most_favored_nation"
+
+[extraction]
+effort = "medium"
+max_output_tokens = 16000  # reasoning included; a cut answer counts as invalid output
+max_attempts = 3           # calls per contract when the output does not fit the schema
+workers = 4
+timeout_s = 300
+cache_dir = "cache/llm"
+ledger_path = "cache/spend.json"
+spend_cap_usd = 5.0
+
+# OpenAI API, key in OPENAI_API_KEY. Standard prices, USD per million tokens, from
+# developers.openai.com/api/docs/pricing on 2026-12-22. Above `long_prompt_tokens`, the
+# `long_*` prices apply to the whole request.
+[models.luna]
+model = "gpt-6-luna"
+usd_in = 0.10
+usd_out = 0.50
+long_prompt_tokens = 272000
+long_usd_in = 0.20
+long_usd_out = 0.75
+
+[models.sol]
+model = "gpt-6.2-sol"
+usd_in = 2.0
+usd_out = 10.0
+long_prompt_tokens = 272000
+long_usd_in = 4.0
+long_usd_out = 15.0

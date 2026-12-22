@@ -39,6 +39,9 @@ class FieldScore(BaseModel):
     computed_right: int = 0  # part of `tp`
     quote_overlap: int = 0  # yes/no only: right answers whose quote matches a labelled span
 
+    def __add__(self, other: FieldScore) -> FieldScore:
+        return FieldScore(**{k: v + getattr(other, k) for k, v in self})
+
     @property
     def precision(self) -> float | None:
         return self.tp / (self.tp + self.fp) if self.tp + self.fp else None

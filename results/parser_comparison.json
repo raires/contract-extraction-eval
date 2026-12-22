@@ -1,0 +1,26 @@
+{
+ "dataset": "theatticusproject/cuad",
+ "dataset_revision": "a3c393f5d103fd0c516374e4fdff676c8176dcb1",
+ "date": "2026-12-22",
+ "model": null,
+ "set": "dev_sample + dev_rare",
+ "contracts": 47,
+ "pages": 584,
+ "settings": "Docling without OCR, with table structure, Markdown export with HTML entities decoded. Measured once with a script outside the repository; Docling is not a dependency.",
+ "parsers": {
+  "pypdf": {
+   "version": "7.4.2",
+   "labelled_spans": 431,
+   "found_exact": 363,
+   "found_letters_and_digits": 431,
+   "seconds": 6.0
+  },
+  "docling": {
+   "version": "2.159.1",
+   "labelled_spans": 431,
+   "found_exact": 412,
+   "found_letters_and_digits": 428,
+   "seconds": 380.8
+  }
+ }
+}

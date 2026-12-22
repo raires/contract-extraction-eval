@@ -99,7 +99,7 @@ Write the scorer and its tests before any model call, with the cases above as th
 | Decision | Options | Recommendation |
 |---|---|---|
 | Fields | 5 to 8 of 41 | governing law, agreement date, expiration date, parties, cap on liability, termination for convenience, most favored nation: typed and yes/no, common and rare |
-| Parser | pypdf text, Docling, an OCR engine | pypdf as the cheap floor, Docling as the main route |
+| Parser | pypdf text, Docling, an OCR engine | pypdf: it kept every labelled passage on dev, see `results/parser_comparison.json` |
 | Long contracts | whole contract, or only the relevant parts | whole contract first; retrieval only if cost or errors ask for it |
 | Split | random or by company | by company |
 | Rare fields | same sample or extra contracts | add contracts that have them, and report it as a separate set |

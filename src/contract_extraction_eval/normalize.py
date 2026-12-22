@@ -34,10 +34,11 @@ _COUNTRY_SUFFIX = re.compile(
 _PLACE_PREFIX = re.compile(
     r"^(the )?((state|commonwealth|province|federal republic|people's republic|republic) of )?"
 )
-_PLACE_TYPOS = {"massachussets": "massachusetts"}
+_PLACE_ALIASES = {"massachussets": "massachusetts", "prc": "china"}
 
 _ALSO_KNOWN = re.compile(
-    r"[\s,]+(d/b/a|dba|f/k/a|fka|a/k/a|aka|formerly known as|doing business as)\s.*$", re.IGNORECASE
+    r"[\s,]+(d/b/a|dba|f/k/a|fka|a/k/a|aka|formerly known as|a division of|doing business as)\s.*$",
+    re.IGNORECASE,
 )
 _TAIL = re.compile(
     r"[\s,]+(and|or|together with|including|on behalf of) (all of )?(its|his|her|itself)\b.*$",
@@ -110,15 +111,19 @@ def _places(text: str) -> frozenset[str]:
     for part in clean(text).split(";"):
         for piece in re.split(r",| and ", _COUNTRY_SUFFIX.sub("", part.strip())):
             name = _PLACE_PREFIX.sub("", piece.strip(" ."))
-            places.add(_PLACE_TYPOS.get(name, name))
+            places.add(_PLACE_ALIASES.get(name, name))
     if "england" in places:  # one jurisdiction, labelled three ways
         places.discard("wales")
+    if len(places) > 1:  # "the laws of California and the United States" means California
+        places.discard("united states")
     return frozenset(places - {""})
 
 
 def _company(name: str) -> str:
     name = re.sub(r"[.']", "", clean(_ALSO_KNOWN.sub("", name)))
     words = re.sub(r"[^\w]+", " ", name.replace("&", " and ")).split()
+    if words[-3:] == ["sp", "z", "oo"]:  # Polish limited company
+        del words[-3:]
     if len(words) > 1 and words[0] == "the":
         words.pop(0)
     while len(words) > 1 and words[-1] in _SUFFIXES:
