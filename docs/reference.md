@@ -55,9 +55,11 @@ Contracts, out of 510, that have at least one labelled span:
 | Effective date | 323 | 35 | - | 1 | 151 |
 | Expiration date | 241 | 21 | 66 | 1 | 181 |
 
+- One date is day first (`31/01/2025`), against the documented format.
 - Years often have two digits (`3/20/20`, `1/1/98`): set the century rule in the scorer.
 - Blank does not always mean absent. The expiration date has a labelled span in 413 contracts
-  but an answer in 329. Decide how to score those before looking at any model output.
+  but an answer in 329. Contract by contract, 86 have a span and no answer, and 2 have an
+  answer and no span. How they are scored is in the README.
 - Some answers are computed: "five years after the effective date" becomes a date. That tests
   reasoning, not only extraction, and the quote will not contain the value.
 - Party answers include aliases, such as `("Distributor")`. Remove them before comparing.
@@ -72,8 +74,8 @@ text extraction as a third, very cheap route: it may win.
 
 ```python
 class Field(BaseModel):
-    value: str | None      # normalized; None when the contract does not have it
-    quote: str | None      # exact text from the contract; required when value is set
+    value: str | None  # normalized; None when the contract does not have it
+    quote: str | None  # exact text from the contract; required when value is set
     page: int | None
 ```
 

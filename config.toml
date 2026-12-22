@@ -1,0 +1,18 @@
+[dataset]
+name = "theatticusproject/cuad"
+revision = "a3c393f5d103fd0c516374e4fdff676c8176dcb1"
+raw_dir = "data/raw"
+
+# Download refuses a file whose SHA-256 differs.
+[dataset.files]
+"master_clauses.csv" = "4da237bec677bf5b02212d523857cd57a801adde60e8021de063c8cc06823720"
+"CUAD_v1.json" = "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae"
+
+[split]
+path = "data/split.json"
+seed = 20261222
+dev_share = 0.3333
+dev_sample = 40
+test_sample = 100
+# Every contract that has this field and is outside the sample goes to a separate extra set.
+rare_field = "most_favored_nation"

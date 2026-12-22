@@ -1,0 +1,281 @@
+{
+ "model": null,
+ "dataset": "theatticusproject/cuad",
+ "dataset_revision": "a3c393f5d103fd0c516374e4fdff676c8176dcb1",
+ "date": "2026-12-22",
+ "seed": 20261222,
+ "company_groups": {
+  "1": 381,
+  "2": 36,
+  "3": 6,
+  "4": 6,
+  "5": 3
+ },
+ "sets": {
+  "all": {
+   "contracts": 510,
+   "characters": 26807133,
+   "fields": {
+    "governing_law": {
+     "absent": 70,
+     "doubtful": 6,
+     "present": 432,
+     "redacted": 2
+    },
+    "agreement_date": {
+     "absent": 38,
+     "doubtful": 8,
+     "present": 416,
+     "redacted": 48
+    },
+    "expiration_date": {
+     "absent": 95,
+     "doubtful": 87,
+     "present": 307,
+     "redacted": 21,
+     "computed": 161
+    },
+    "parties": {
+     "absent": 1,
+     "doubtful": 1,
+     "present": 508
+    },
+    "cap_on_liability": {
+     "absent": 235,
+     "present": 275
+    },
+    "termination_for_convenience": {
+     "absent": 327,
+     "present": 183
+    },
+    "most_favored_nation": {
+     "absent": 482,
+     "present": 28
+    }
+   }
+  },
+  "dev": {
+   "contracts": 171,
+   "characters": 8222052,
+   "fields": {
+    "governing_law": {
+     "absent": 26,
+     "doubtful": 2,
+     "present": 143
+    },
+    "agreement_date": {
+     "absent": 10,
+     "doubtful": 4,
+     "present": 136,
+     "redacted": 21
+    },
+    "expiration_date": {
+     "absent": 43,
+     "doubtful": 34,
+     "present": 85,
+     "redacted": 9,
+     "computed": 42
+    },
+    "parties": {
+     "absent": 1,
+     "doubtful": 1,
+     "present": 169
+    },
+    "cap_on_liability": {
+     "absent": 83,
+     "present": 88
+    },
+    "termination_for_convenience": {
+     "absent": 116,
+     "present": 55
+    },
+    "most_favored_nation": {
+     "absent": 163,
+     "present": 8
+    }
+   }
+  },
+  "test": {
+   "contracts": 339,
+   "characters": 18585081,
+   "fields": {
+    "governing_law": {
+     "absent": 44,
+     "doubtful": 4,
+     "present": 289,
+     "redacted": 2
+    },
+    "agreement_date": {
+     "absent": 28,
+     "doubtful": 4,
+     "present": 280,
+     "redacted": 27
+    },
+    "expiration_date": {
+     "absent": 52,
+     "doubtful": 53,
+     "present": 222,
+     "redacted": 12,
+     "computed": 119
+    },
+    "parties": {
+     "present": 339
+    },
+    "cap_on_liability": {
+     "absent": 152,
+     "present": 187
+    },
+    "termination_for_convenience": {
+     "absent": 211,
+     "present": 128
+    },
+    "most_favored_nation": {
+     "absent": 319,
+     "present": 20
+    }
+   }
+  },
+  "dev_sample": {
+   "contracts": 40,
+   "characters": 1352590,
+   "fields": {
+    "governing_law": {
+     "absent": 4,
+     "present": 36
+    },
+    "agreement_date": {
+     "absent": 1,
+     "present": 35,
+     "redacted": 4
+    },
+    "expiration_date": {
+     "absent": 6,
+     "doubtful": 6,
+     "present": 27,
+     "redacted": 1,
+     "computed": 14
+    },
+    "parties": {
+     "present": 40
+    },
+    "cap_on_liability": {
+     "absent": 23,
+     "present": 17
+    },
+    "termination_for_convenience": {
+     "absent": 26,
+     "present": 14
+    },
+    "most_favored_nation": {
+     "absent": 39,
+     "present": 1
+    }
+   }
+  },
+  "test_sample": {
+   "contracts": 100,
+   "characters": 4966479,
+   "fields": {
+    "governing_law": {
+     "absent": 14,
+     "doubtful": 1,
+     "present": 85
+    },
+    "agreement_date": {
+     "absent": 11,
+     "doubtful": 1,
+     "present": 79,
+     "redacted": 9
+    },
+    "expiration_date": {
+     "absent": 12,
+     "doubtful": 14,
+     "present": 71,
+     "redacted": 3,
+     "computed": 37
+    },
+    "parties": {
+     "present": 100
+    },
+    "cap_on_liability": {
+     "absent": 48,
+     "present": 52
+    },
+    "termination_for_convenience": {
+     "absent": 59,
+     "present": 41
+    },
+    "most_favored_nation": {
+     "absent": 93,
+     "present": 7
+    }
+   }
+  },
+  "dev_rare": {
+   "contracts": 7,
+   "characters": 410830,
+   "fields": {
+    "governing_law": {
+     "present": 7
+    },
+    "agreement_date": {
+     "absent": 2,
+     "present": 5
+    },
+    "expiration_date": {
+     "absent": 2,
+     "doubtful": 2,
+     "present": 3,
+     "computed": 2
+    },
+    "parties": {
+     "present": 7
+    },
+    "cap_on_liability": {
+     "absent": 4,
+     "present": 3
+    },
+    "termination_for_convenience": {
+     "absent": 6,
+     "present": 1
+    },
+    "most_favored_nation": {
+     "present": 7
+    }
+   }
+  },
+  "test_rare": {
+   "contracts": 13,
+   "characters": 878682,
+   "fields": {
+    "governing_law": {
+     "present": 13
+    },
+    "agreement_date": {
+     "present": 12,
+     "redacted": 1
+    },
+    "expiration_date": {
+     "doubtful": 1,
+     "present": 11,
+     "redacted": 1,
+     "computed": 8
+    },
+    "parties": {
+     "present": 13
+    },
+    "cap_on_liability": {
+     "absent": 1,
+     "present": 12
+    },
+    "termination_for_convenience": {
+     "absent": 6,
+     "present": 7
+    },
+    "most_favored_nation": {
+     "present": 13
+    }
+   }
+  }
+ }
+}

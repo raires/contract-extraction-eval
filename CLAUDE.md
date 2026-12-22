@@ -43,10 +43,10 @@ Same schema, same contracts and same scoring for all.
 
 ## Open decisions (Rodrigo)
 
-- Which fields to start with (5 to 8, mixing easy and hard).
-- What counts as correct for each field: exact, normalized or overlapping text.
 - Which parsers and models to compare.
-- How many contracts to score, given the cost.
+
+Decided on 2026-12-22, see `README.md`: fields, what counts as correct, doubtful labels, split
+and sample sizes.
 
 ## Milestones
 
@@ -87,4 +87,11 @@ Read `docs/reference.md` before starting a milestone: data facts, commands, opti
 Python 3.12, uv, ruff, mypy strict, pytest. Follow the conventions of the sibling project
 `../eu-ai-compliance-rag` (`src/` layout, model names and prices in `config.toml`, a CLI, CI on
 GitHub Actions) and look there before writing a provider, cache, spend cap, judge or tracing.
-There is no code yet: add the real commands here with the first milestone.
+
+Commands (`python -m uv` if `uv` is not on PATH):
+
+- `uv sync`, then `uv run contracteval download` (44 MB, free, into `data/raw/`).
+- `uv run contracteval split` writes `data/split.json`; `uv run contracteval profile` writes
+  `results/dataset_profile.json`. Neither calls a model.
+- Checks: `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src`,
+  `uv run pytest`. The tests on the real CUAD files are skipped before the download.
