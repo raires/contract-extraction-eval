@@ -6,8 +6,9 @@ Status: done. The answer is under "Choice per field".
 price over OCR plus a text model, and for which fields?
 
 Every pipeline is scored per field on [CUAD](https://www.atticusprojectai.org/cuad), a set
-of commercial contracts labelled by legal experts, by The Atticus Project (CC BY 4.0). The
-contracts are public and may be in the training data of the models compared.
+of commercial contracts labelled by legal experts, by The Atticus Project
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Files in `results/` quote short passages
+of the contracts and show the labels in a normalized form. The contracts are public and may be in the training data of the models compared.
 
 ## Run
 
