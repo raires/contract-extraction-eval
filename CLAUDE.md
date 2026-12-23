@@ -43,7 +43,7 @@ Same schema, same contracts and same scoring for all.
 
 ## Open decisions (Rodrigo)
 
-- What to run on test, and the spend cap for it.
+None. The choice per field was made on 2026-12-23, see `README.md`.
 
 Decided on 2026-12-22, see `README.md`: fields, what counts as correct, doubtful labels, split,
 sample sizes, pypdf as the parser, and `gpt-6-luna` and `gpt-6.2-sol` through the OpenAI API with

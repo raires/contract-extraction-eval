@@ -1,0 +1,237 @@
+{
+ "date": "2026-12-23",
+ "model": [
+  "gpt-6-luna",
+  "gpt-6.2-sol"
+ ],
+ "dataset": "theatticusproject/cuad",
+ "dataset_revision": "a3c393f5d103fd0c516374e4fdff676c8176dcb1",
+ "quote_check": "letters and digits, in order",
+ "settings": "Text route, prompt v2. fully_right: scored contracts where the field has no error. sol_minus_luna_95: paired bootstrap by contract, 1000 draws. without_gwg: parties without the GWG Holdings contract, chosen after seeing the results. Made with a script outside the repository.",
+ "sets": {
+  "test_sample": {
+   "contracts": 100,
+   "fields": {
+    "governing_law": {
+     "scored": 99,
+     "fully_right": {
+      "luna": 96,
+      "sol": 96
+     },
+     "precision_sol_minus_luna_95": [
+      0.0,
+      0.0
+     ],
+     "recall_sol_minus_luna_95": [
+      0.0,
+      0.0
+     ]
+    },
+    "agreement_date": {
+     "scored": 99,
+     "fully_right": {
+      "luna": 90,
+      "sol": 89
+     },
+     "precision_sol_minus_luna_95": [
+      -0.03529411764705892,
+      0.0
+     ],
+     "recall_sol_minus_luna_95": [
+      -0.03947368421052633,
+      0.0
+     ]
+    },
+    "expiration_date": {
+     "scored": 86,
+     "fully_right": {
+      "luna": 65,
+      "sol": 66
+     },
+     "precision_sol_minus_luna_95": [
+      -0.06185807656395892,
+      0.03865596193874521
+     ],
+     "recall_sol_minus_luna_95": [
+      -0.041095890410958846,
+      0.09523809523809523
+     ]
+    },
+    "parties": {
+     "scored": 100,
+     "fully_right": {
+      "luna": 81,
+      "sol": 83
+     },
+     "precision_sol_minus_luna_95": [
+      0.0,
+      0.28885372714486635
+     ],
+     "recall_sol_minus_luna_95": [
+      0.0,
+      0.023696682464455
+     ],
+     "without_gwg": {
+      "luna": {
+       "precision": 0.919047619047619,
+       "recall": 0.9018691588785047
+      },
+      "sol": {
+       "precision": 0.9285714285714286,
+       "recall": 0.9112149532710281
+      }
+     }
+    },
+    "cap_on_liability": {
+     "scored": 100,
+     "fully_right": {
+      "luna": 88,
+      "sol": 88
+     },
+     "precision_sol_minus_luna_95": [
+      -0.03329633740288562,
+      0.06599832915622394
+     ],
+     "recall_sol_minus_luna_95": [
+      -0.08695652173913049,
+      0.04081632653061218
+     ]
+    },
+    "termination_for_convenience": {
+     "scored": 100,
+     "fully_right": {
+      "luna": 88,
+      "sol": 89
+     },
+     "precision_sol_minus_luna_95": [
+      -0.0058651026392961825,
+      0.014308426073131986
+     ],
+     "recall_sol_minus_luna_95": [
+      -0.05882352941176472,
+      0.11111111111111116
+     ]
+    },
+    "most_favored_nation": {
+     "scored": 100,
+     "fully_right": {
+      "luna": 96,
+      "sol": 95
+     },
+     "precision_sol_minus_luna_95": null,
+     "recall_sol_minus_luna_95": [
+      0.0,
+      0.5
+     ]
+    }
+   }
+  },
+  "test_rare": {
+   "contracts": 13,
+   "fields": {
+    "governing_law": {
+     "scored": 13,
+     "fully_right": {
+      "luna": 12,
+      "sol": 13
+     },
+     "precision_sol_minus_luna_95": [
+      0.0,
+      0.23076923076923073
+     ],
+     "recall_sol_minus_luna_95": [
+      0.0,
+      0.23076923076923073
+     ]
+    },
+    "agreement_date": {
+     "scored": 13,
+     "fully_right": {
+      "luna": 13,
+      "sol": 13
+     },
+     "precision_sol_minus_luna_95": [
+      0.0,
+      0.0
+     ],
+     "recall_sol_minus_luna_95": [
+      0.0,
+      0.0
+     ]
+    },
+    "expiration_date": {
+     "scored": 12,
+     "fully_right": {
+      "luna": 10,
+      "sol": 11
+     },
+     "precision_sol_minus_luna_95": [
+      0.0,
+      0.050000000000000044
+     ],
+     "recall_sol_minus_luna_95": [
+      0.0,
+      0.2727272727272728
+     ]
+    },
+    "parties": {
+     "scored": 13,
+     "fully_right": {
+      "luna": 10,
+      "sol": 10
+     },
+     "precision_sol_minus_luna_95": [
+      0.0,
+      0.0
+     ],
+     "recall_sol_minus_luna_95": [
+      0.0,
+      0.0
+     ]
+    },
+    "cap_on_liability": {
+     "scored": 13,
+     "fully_right": {
+      "luna": 13,
+      "sol": 13
+     },
+     "precision_sol_minus_luna_95": [
+      0.0,
+      0.0
+     ],
+     "recall_sol_minus_luna_95": [
+      0.0,
+      0.0
+     ]
+    },
+    "termination_for_convenience": {
+     "scored": 13,
+     "fully_right": {
+      "luna": 10,
+      "sol": 9
+     },
+     "precision_sol_minus_luna_95": null,
+     "recall_sol_minus_luna_95": [
+      -0.4444444444444445,
+      0.0
+     ]
+    },
+    "most_favored_nation": {
+     "scored": 13,
+     "fully_right": {
+      "luna": 8,
+      "sol": 9
+     },
+     "precision_sol_minus_luna_95": [
+      0.0,
+      0.0
+     ],
+     "recall_sol_minus_luna_95": [
+      -0.15384615384615385,
+      0.3076923076923077
+     ]
+    }
+   }
+  }
+ }
+}

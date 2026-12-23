@@ -1,7 +1,7 @@
 # Experiment log
 
 What was tried, what worked, what did not, and what it cost. Numbers come from `results/`; the
-cost of each paid run is in `results/spend_log.jsonl`. All of it is on dev.
+cost of each paid run is in `results/spend_log.jsonl`. Rounds 1 to 3 are on dev, round 4 on test.
 
 ## Spend
 
@@ -11,7 +11,8 @@ cost of each paid run is in `results/spend_log.jsonl`. All of it is on dev.
 | Scoring v1 again after fixing the scorer | 0.00 |
 | After the corrections (prompt v2) | 1.39 |
 | Image route (prompt v2) | 3.45 |
-| **Total** | **6.21** |
+| Final run on test, text route | 3.83 |
+| **Total** | **10.04** |
 
 | Run | Model | Contracts | USD | Running total |
 |---|---|---:|---:|---:|
@@ -27,6 +28,13 @@ cost of each paid run is in `results/spend_log.jsonl`. All of it is on dev.
 | image_v2_luna_dev_sample | gpt-6-luna | 40 | 0.1381 | 2.9439 |
 | image_v2_sol_dev_rare | gpt-6.2-sol | 7 | 0.8104 | 3.7543 |
 | image_v2_sol_dev_sample | gpt-6.2-sol | 40 | 2.4576 | 6.2119 |
+| text_v2_luna_test_rare | gpt-6-luna | 13 | 0.0320 | 6.2439 |
+| text_v2_luna_test_sample | gpt-6-luna | 100 | 0.1845 | 6.4283 |
+| text_v2_sol_test_rare | gpt-6.2-sol | 13 | 0.5429 | 6.9712 |
+| text_v2_sol_test_sample | gpt-6.2-sol | 100 | 3.0725 | 10.0437 |
+
+Sol accounts for $9.49 of the total and Luna for $0.56. OpenAI lists a batch mode at half price. It was not
+used; it would suit runs that do not measure latency.
 
 Cost is computed from the tokens OpenAI reported, at standard prices, not read from an invoice.
 
@@ -135,6 +143,30 @@ Chinese characters still have to match. Rounds 1 and 2 above keep the scores of 
   -0.21 to 0.01 for Luna and -0.09 to 0.00 for Sol.
 
 **Not done:** another image run with a new prompt, about $3.45. The route showed no advantage to build on.
+
+## Round 4: final run on test
+
+The full table is in `README.md`. Estimate 4.36, real cost 3.83.
+
+**Worked**
+
+- Every answer fitted the schema at the first attempt, and only 1 quote was rejected in 200 answers of the test sample.
+- Governing law, agreement date and cap on liability kept a recall of 0.94 or more in both models.
+
+**Did not work**
+
+- No field shows a difference between the models outside the paired 95% interval, and Sol costs
+  17 times more per contract.
+- The gap in parties precision comes mostly from one contract, GWG Holdings: Luna listed every trust in
+  a schedule. Without it, precision is 0.92 for Luna and 0.93 for Sol.
+- Most favored nation is weak in both. In the separate set of 13 contracts that have the clause, Luna
+  found 8 and Sol 9. On dev, Sol had found all of them, so dev was too optimistic.
+- Agreement date: each model gave a date for 7 contracts without a labelled one. In most of them the
+  contract states an effective date or a signing date that CUAD does not count.
+
+No change was made after seeing these results.
+
+**Decision (Rodrigo, 2026-12-23):** the text route with Luna, with human review where `README.md` says so.
 
 ## Labels that look wrong
 

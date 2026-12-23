@@ -1,6 +1,6 @@
 # contract-extraction-eval
 
-Status: the text and image routes have been compared on dev. No test results yet.
+Status: done. The answer is under "Choice per field".
 
 **Question:** to turn contracts into validated JSON, when is a multimodal model worth its
 price over OCR plus a text model, and for which fields?
@@ -66,7 +66,7 @@ outside the samples (7 dev, 13 test) are a separate set, never mixed into the ma
 
 ## Text route on dev (2026-12-22)
 
-These are dev numbers, after one round of corrections. The test set has not been run. What was
+These are dev numbers, after one round of corrections. What was
 tried, what worked, what did not and the cost of each run are in `docs/experiments.md`.
 
 **Parser: pypdf.** On 47 dev contracts (584 pages) its text kept 431 of 431 labelled
@@ -125,6 +125,54 @@ reading a rendered page and not a scan. Precision / recall on the 40 contracts o
 
 On these clean PDFs, images did not beat text on recall in any field and cost more than twice as much.
 No loss of recall is outside the 95% interval either, so the clear difference is the price. The image runs cost $3.45, which makes $6.21 in total.
+
+## Final run on test (2026-12-23)
+
+The text route on contracts that were not used to choose anything: 100 in the test sample. Prompt,
+models and scorer were fixed before the run and have not changed since. The image route was not run on
+test, because it showed no advantage on dev. 95% bootstrap intervals; `results/text_v2_*_test_*.json`
+and `results/final_comparison.json`.
+
+| Field | Have it | Luna precision | Luna recall | Luna invented | Sol precision | Sol recall | Sol invented | Contracts fully right, Luna / Sol |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| governing law | 85 | 0.99 (0.96-1.00) | 0.96 (0.92-1.00) | 0 | 0.99 (0.96-1.00) | 0.96 (0.92-1.00) | 0 | 96 / 96 of 99 |
+| agreement date | 79 | 0.90 (0.83-0.95) | 0.97 (0.94-1.00) | 7 | 0.88 (0.82-0.94) | 0.96 (0.92-1.00) | 7 | 90 / 89 of 99 |
+| expiration date | 71 | 0.87 (0.79-0.95) | 0.77 (0.68-0.87) | 5 | 0.86 (0.78-0.94) | 0.80 (0.71-0.89) | 6 | 65 / 66 of 86 |
+| parties | 100 | 0.82 (0.63-0.95) | 0.90 (0.85-0.94) | 0 | 0.92 (0.88-0.97) | 0.91 (0.86-0.95) | 0 | 81 / 83 of 100 |
+| cap on liability | 52 | 0.83 (0.72-0.92) | 0.96 (0.90-1.00) | 10 | 0.84 (0.75-0.93) | 0.94 (0.87-1.00) | 9 | 88 / 88 of 100 |
+| termination for convenience | 41 | 0.91 (0.81-1.00) | 0.78 (0.65-0.90) | 3 | 0.92 (0.81-1.00) | 0.80 (0.68-0.92) | 3 | 88 / 89 of 100 |
+| most favored nation | 7 | 1.00 (1.00-1.00) | 0.43 (0.00-0.86) | 0 | 0.67 (0.20-1.00) | 0.57 (0.17-1.00) | 2 | 96 / 95 of 100 |
+
+| | Luna | Sol |
+|---|---:|---:|
+| Cost per contract, USD | 0.0018 | 0.0307 |
+| Latency p95, seconds | 11.4 | 7.1 |
+| Quotes rejected | 1 | 0 |
+| Outputs that did not fit the schema | 0 | 0 |
+
+- No field shows a difference between the models outside the paired 95% interval, and Sol costs
+  17 times more per contract.
+- The gap in parties precision comes mostly from one contract, GWG Holdings: Luna listed every trust in
+  a schedule. Without it, precision is 0.92 for Luna and 0.93 for Sol.
+- Most favored nation is weak in both. In the separate set of 13 contracts that have the clause, Luna
+  found 8 and Sol 9. On dev, Sol had found all of them, so dev was too optimistic.
+
+### Choice per field
+
+Decided by Rodrigo on 2026-12-23, from the test results above.
+
+| Field | Pipeline |
+|---|---|
+| Governing law, agreement date, parties | Text + Luna |
+| Cap on liability | Text + Luna, with a person checking each "yes": 17% of them were wrong |
+| Expiration date | Text + Luna, with human review: 23% missed or wrong |
+| Termination for convenience | Text + Luna, with human review: 22% missed |
+| Most favored nation | Neither model alone; a person has to read the contract |
+
+No mix of routes or models is justified by the numbers. On clean digital PDFs, page images were not worth
+their price for any field. Sol makes sense only if latency matters more than cost.
+
+The final run cost $3.83, which makes $10.04 for the whole project.
 
 ## Known limits
 

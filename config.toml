@@ -25,7 +25,7 @@ workers = 4
 timeout_s = 300
 cache_dir = "cache/llm"
 ledger_path = "cache/spend.json"
-spend_cap_usd = 9.0
+spend_cap_usd = 14.0
 
 # OpenAI API, key in OPENAI_API_KEY. Standard prices, USD per million tokens, from
 # developers.openai.com/api/docs/pricing on 2026-12-22. Above `long_prompt_tokens`, the

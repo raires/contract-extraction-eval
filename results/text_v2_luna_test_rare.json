@@ -1,0 +1,731 @@
+{
+ "route": "pypdf text",
+ "prompt": "v2",
+ "model": "gpt-6-luna",
+ "quote_check": "letters and digits, in order",
+ "provider": "openai responses, store=false",
+ "settings": {
+  "effort": "medium",
+  "max_output_tokens": 16000,
+  "max_attempts": 3
+ },
+ "dataset": "theatticusproject/cuad",
+ "dataset_revision": "a3c393f5d103fd0c516374e4fdff676c8176dcb1",
+ "date": "2026-12-23",
+ "set": "test_rare",
+ "contracts": 13,
+ "schema_retries": 0,
+ "contracts_without_valid_output": 0,
+ "usd_total": 0.0320063,
+ "usd_per_contract": 0.002462023076923077,
+ "tokens_in": 241033,
+ "tokens_out": 15806,
+ "latency_s_p50": 7.853818800067529,
+ "latency_s_p95": 14.604592200019397,
+ "fields": {
+  "governing_law": {
+   "contracts": 13,
+   "present": 13,
+   "tp": 12,
+   "fp": 1,
+   "fn": 1,
+   "tn": 0,
+   "invented": 0,
+   "redacted": 0,
+   "redacted_filled": 0,
+   "doubtful": 0,
+   "quote_rejected": 0,
+   "computed": 0,
+   "computed_right": 0,
+   "quote_overlap": 0,
+   "precision": 0.9230769230769231,
+   "precision_95": [
+    0.7692307692307693,
+    1.0
+   ],
+   "recall": 0.9230769230769231,
+   "recall_95": [
+    0.7692307692307693,
+    1.0
+   ]
+  },
+  "agreement_date": {
+   "contracts": 13,
+   "present": 12,
+   "tp": 12,
+   "fp": 0,
+   "fn": 0,
+   "tn": 1,
+   "invented": 0,
+   "redacted": 1,
+   "redacted_filled": 0,
+   "doubtful": 0,
+   "quote_rejected": 0,
+   "computed": 0,
+   "computed_right": 0,
+   "quote_overlap": 0,
+   "precision": 1.0,
+   "precision_95": [
+    1.0,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_95": [
+    1.0,
+    1.0
+   ]
+  },
+  "expiration_date": {
+   "contracts": 12,
+   "present": 11,
+   "tp": 9,
+   "fp": 1,
+   "fn": 2,
+   "tn": 1,
+   "invented": 0,
+   "redacted": 1,
+   "redacted_filled": 0,
+   "doubtful": 1,
+   "quote_rejected": 0,
+   "computed": 8,
+   "computed_right": 6,
+   "quote_overlap": 0,
+   "precision": 0.9,
+   "precision_95": [
+    0.7,
+    1.0
+   ],
+   "recall": 0.8181818181818182,
+   "recall_95": [
+    0.5833333333333334,
+    1.0
+   ]
+  },
+  "parties": {
+   "contracts": 13,
+   "present": 13,
+   "tp": 26,
+   "fp": 3,
+   "fn": 4,
+   "tn": 0,
+   "invented": 0,
+   "redacted": 0,
+   "redacted_filled": 0,
+   "doubtful": 0,
+   "quote_rejected": 0,
+   "computed": 0,
+   "computed_right": 0,
+   "quote_overlap": 0,
+   "precision": 0.896551724137931,
+   "precision_95": [
+    0.8,
+    1.0
+   ],
+   "recall": 0.8666666666666667,
+   "recall_95": [
+    0.7352941176470589,
+    1.0
+   ]
+  },
+  "cap_on_liability": {
+   "contracts": 13,
+   "present": 12,
+   "tp": 12,
+   "fp": 0,
+   "fn": 0,
+   "tn": 1,
+   "invented": 0,
+   "redacted": 0,
+   "redacted_filled": 0,
+   "doubtful": 0,
+   "quote_rejected": 0,
+   "computed": 0,
+   "computed_right": 0,
+   "quote_overlap": 7,
+   "precision": 1.0,
+   "precision_95": [
+    1.0,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_95": [
+    1.0,
+    1.0
+   ]
+  },
+  "termination_for_convenience": {
+   "contracts": 13,
+   "present": 7,
+   "tp": 4,
+   "fp": 0,
+   "fn": 3,
+   "tn": 6,
+   "invented": 0,
+   "redacted": 0,
+   "redacted_filled": 0,
+   "doubtful": 0,
+   "quote_rejected": 0,
+   "computed": 0,
+   "computed_right": 0,
+   "quote_overlap": 4,
+   "precision": 1.0,
+   "precision_95": [
+    1.0,
+    1.0
+   ],
+   "recall": 0.5714285714285714,
+   "recall_95": [
+    0.16666666666666666,
+    1.0
+   ]
+  },
+  "most_favored_nation": {
+   "contracts": 13,
+   "present": 13,
+   "tp": 8,
+   "fp": 0,
+   "fn": 5,
+   "tn": 0,
+   "invented": 0,
+   "redacted": 0,
+   "redacted_filled": 0,
+   "doubtful": 0,
+   "quote_rejected": 0,
+   "computed": 0,
+   "computed_right": 0,
+   "quote_overlap": 3,
+   "precision": 1.0,
+   "precision_95": [
+    1.0,
+    1.0
+   ],
+   "recall": 0.6153846153846154,
+   "recall_95": [
+    0.3076923076923077,
+    0.8461538461538461
+   ]
+  }
+ },
+ "extractions": {
+  "ASHWORTHINC_01_29_1999-EX-10.(D)-PROMOTION AGREEMENT AND NANTZ COMMUNICATIONS, INC.": {
+   "fields": {
+    "governing_law": {
+     "value": "California",
+     "quote": "shall be governed, construed, performed, and enforced in accordance with the laws of the State of California.",
+     "page": 5
+    },
+    "agreement_date": {
+     "value": "1998-06-01",
+     "quote": "effective as of June 1, 1998.",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2001-05-31",
+     "quote": "shall continue for a term of three (3) years expiring May 31, 2001",
+     "page": 1
+    },
+    "parties": {
+     "value": "ASHWORTH, INC.; JAMES W. NANTZ III; NANTZ COMMUNICATIONS, INC.",
+     "quote": "ASHWORTH, INC., JAMES W. NANTZ III\n                         AND NANTZ COMMUNICATIONS, INC.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Delaware",
+     "quote": "the laws of the State of Delaware",
+     "page": 64
+    },
+    "agreement_date": {
+     "value": "2019-09-13",
+     "quote": "effective as of September 13th, 2019",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "Ginkgo Bioworks, Inc.; Berkeley Lights, Inc.",
+     "quote": "GINKGO BIOWORKS, INC. BERKELEY LIGHTS, INC.",
+     "page": 68
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "IN NO EVENT WILL EITHER PARTY BE LIABLE TO THE OTHER PARTY FOR ANY LOST PROFITS, INDIRECT, SPECIAL, INCIDENTAL, EXEMPLARY OR CONSEQUENTIAL DAMAGES OF ANY KIND",
+     "page": 54
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": "Yes",
+     "quote": "no greater than the lowest of the (A) lowest price per unit charged by BLI or its Affiliates to any similarly situated Third Party customer",
+     "page": 27
+    }
+   },
+   "attempts": 1
+  },
+  "ENTERTAINMENTGAMINGASIAINC_02_15_2005-EX-10.5-DISTRIBUTOR AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Ontario, Canada",
+     "quote": "This Agreement shall be governed by, construed in accordance with the laws of Ontario, Canada.",
+     "page": 13
+    },
+    "agreement_date": {
+     "value": "2005-01-21",
+     "quote": "as of January 21, 2005",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2010-01-21",
+     "quote": "for a period of five (5) years, beginning on the Effective Date",
+     "page": 1
+    },
+    "parties": {
+     "value": "VendingData Corporation; Technical Casino Supplies Ltd",
+     "quote": "VendingData Corporation, a Nevada corporation (“Vendor”), and Technical Casino Supplies Ltd, an English company (“Distributor”).",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "Neither party shall be liable to the other for lost profits or indirect, special consequential or punitive damages of any kind",
+     "page": 12
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "ENTRUSTINC_07_24_1998-EX-10.5-STRATEGIC ALLIANCE AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Ontario, Canada",
+     "quote": "laws of the Province of Ontario, Canada",
+     "page": 9
+    },
+    "agreement_date": {
+     "value": "1996-12-31",
+     "quote": "31 December,\n                                          ---------                             \n1996",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "Northern Telecom Limited; Entrust Technologies Inc.",
+     "quote": "between NORTHERN TELECOM LIMITED, a Canadian corporation (\"NTL\"), and\n                                                                 ---       \nENTRUST TECHNOLOGIES INC., a Maryland corporation (\"ETI\").",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "shall not exceed U.S.$5,000,000",
+     "page": 8
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": "Yes",
+     "quote": "terms of the Reseller Agreement shall be no less favourable to Nortel than the terms in effect with any of Entrust's resellers of Entrust Products at the time the Reseller Agreement is executed.",
+     "page": 3
+    }
+   },
+   "attempts": 1
+  },
+  "EuromediaHoldingsCorp_20070215_10SB12G_EX-10.B(01)_525118_EX-10.B(01)_Content License Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "Ontario; Canada",
+     "quote": "This Agreement shall be governed by laws of the Province of Ontario and the federal laws of Canada applicable therein.",
+     "page": 9
+    },
+    "agreement_date": {
+     "value": "2006-07-11",
+     "quote": "made as of July 11 , 2006 (the “Effective Date”)",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2010-06-30",
+     "quote": "shall terminate on June 30, 2010.",
+     "page": 3
+    },
+    "parties": {
+     "value": "Rogers Cable Communications Inc.; EuroMedia Holdings Corp.",
+     "quote": "Rogers Cable Communications Inc. (“Rogers”) and\nEuroMedia Holdings Corp. (“Licensor”)",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "in no event shall either party be liable for any special, indirect, consequential, punitive or incidental damages of any kind.",
+     "page": 7
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "Rogers may terminate this Agreement, at any time, upon sixty (60) days’ prior written notice to Licensor.",
+     "page": 7
+    },
+    "most_favored_nation": {
+     "value": "Yes",
+     "quote": "on terms (including, without limitation, license fees, copyright royalty payments, encoding fees and obligations, and marketing support) that are more favourable than those contained in this Agreement, then Rogers has the right to incorporate, or substitute, as the case may be, such term or terms into this Agreement",
+     "page": 8
+    }
+   },
+   "attempts": 1
+  },
+  "IVILLAGEINC_03_17_1999-EX-10.16-SPONSORSHIP AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "laws of the State of New York",
+     "page": 4
+    },
+    "agreement_date": {
+     "value": "1998-12-18",
+     "quote": "December\n18, 1998",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2001-01-04",
+     "quote": "period of twenty four (24) months to commence on the tentative launch date of January 4, 1999",
+     "page": 1
+    },
+    "parties": {
+     "value": "Ford Motor Media, a division of J. Walter Thompson; iVillage, Inc.",
+     "quote": "by and between Ford Motor Media, a division of J. Walter Thompson\n(\"FMM\") with offices at 300 Renaissance Center, Detroit, Michigan 48243 and\niVillage, Inc., (\"iVillage\")",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "NEITHER PARTY SHALL HAVE ANY LIABILITY HEREUNDER FOR ANY INDIRECT, SPECIAL, PUNITIVE OR CONSEQUENTIAL DAMAGES INCLUDING, WITHOUT LIMITATION, LOSS OF PROFIT OR BUSINESS OPPORTUNITIES, WHETHER OR NOT THE PARTY WAS ADVISED OF THE POSSIBILITY OF SUCH.",
+     "page": 3
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": "Yes",
+     "quote": "on not less favorable terms than those offered to any other automobile rental company.",
+     "page": 2
+    }
+   },
+   "attempts": 1
+  },
+  "LiquidmetalTechnologiesInc_20200205_8-K_EX-10.1_11968198_EX-10.1_Development Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "Arizona",
+     "quote": "shall be governed by and construed in accordance with the internal laws of the State of Arizona (U.S.A.)",
+     "page": 23
+    },
+    "agreement_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "EUTECTIX, LLC; LIQUIDMETAL TECHNOLOGIES, INC.",
+     "quote": "EUTECTIX, LLC LIQUIDMETAL TECHNOLOGIES, INC.",
+     "page": 23
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "NEITHER PARTY SHALL BE LIABLE TO OTHER PARTY FOR ANY LOST PROFITS, LOST REVENUES, OR ANY OTHER INCIDENTAL, INDIRECT, PUNITIVE, SPECIAL OR CONSEQUENTIAL DAMAGES WHATSOEVER",
+     "page": 21
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "SENMIAOTECHNOLOGYLTD_02_19_2019-EX-10.5-Collaboration Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "China",
+     "quote": "shall be governed by the Laws of China.",
+     "page": 17
+    },
+    "agreement_date": {
+     "value": "2018-12-17",
+     "quote": "[signature authenticated by third party document depository on December 17, 2018]",
+     "page": 21
+    },
+    "expiration_date": {
+     "value": "2019-12-17",
+     "quote": "the term of the validity of this Agreement shall be one year from the effective date.",
+     "page": 21
+    },
+    "parties": {
+     "value": "Didi Chuxing Technology Co., Ltd.; Hunan Ruixi Financial Leasing Co., Ltd",
+     "quote": "Party A: Didi Chuxing Technology Co., Ltd.\n/s/ Didi Chuxing Technology Co., Ltd. [signature authenticated by third party document depository on December 17, 2018]\nParty B: Hunan Ruixi Financial Leasing Co., Ltd\n/s/ Hunan Ruixi Financial Leasing Co., Ltd. [signature authenticated by third party document depository on December 17, 2018]",
+     "page": 21
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "neither party shall be liable for any indirect, punitive claims, or claims for losses of commercial profits",
+     "page": 16
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "In the case of a written notice 15 days in advance from either party to the other Party And a payment of the liquidated damages of RMB10,000 (RMB TEN THOUSAND), this Agreement shall terminate as of the date of termination stated in the notice of termination.",
+     "page": 10
+    },
+    "most_favored_nation": {
+     "value": "Yes",
+     "quote": "In case that the price and other substantive terms offered by Party B to such entity are more favorable than those enjoyed by the Driver User in any commercial cooperative relationship signed or formed between Party B and any entity, the Driver User and Party B shall amend the provisions in the Financial Leasing Agreement signed by both parties to enable the Driver User to enjoy the same or more favorable provisions as those enjoyed by such other entities",
+     "page": 7
+    }
+   },
+   "attempts": 1
+  },
+  "TomOnlineInc_20060501_20-F_EX-4.46_749700_EX-4.46_Co-Branding Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "England and Wales",
+     "quote": "This Agreement will be governed by and construed in accordance with the laws of England and Wales",
+     "page": 26
+    },
+    "agreement_date": {
+     "value": "2005-08-22",
+     "quote": "entered into on the 22nd day of August 2005",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2009-10-12",
+     "quote": "The term of this Agreement shall continue for a period of five years following the initial date of execution of the Memorandum",
+     "page": 17
+    },
+    "parties": {
+     "value": "Skype Communications, S.A.; Skype Technologies, S.A.; TOM Online (BVI) Limited; TOM Online Inc.; Tel-Online Limited",
+     "quote": "by and among (a) Skype Communications, S.A. (“Skype”), a limited company (société anonyme) incorporated in Luxembourg, with its principal place of business at 6 rue Adolphe Fischer, L-1520 Luxembourg, Luxembourg, (b) Skype Technologies, S.A. (“Skype Holding”), a limited company (société anonyme) incorporated in Luxembourg, with its principal place of business at 6 rue Adolphe Fischer, L-1520 Luxembourg; (c) TOM Online (BVI) Limited (“Online BVI”), a company incorporated in the British Virgin Islands with limited liability, whose correspondence address is at 8th Floor, Tower W3, Oriental Plaza No.1 Dong Changan Avenue, Dong Chang District, Beijing 100738, PRC; (d) TOM Online Inc. (“Tom Holding”), a company incorporated in the Cayman Islands with limited liability and listed on the NASDAQ National Market in the United States of America and the Growth Enterprise Market of The Stock Exchange of Hong Kong Limited, whose correspondence address is at 8th Floor, Tower W3, Oriental Plaza No.1 Dong Changan Avenue, Dong Chang District, Beijing 100738, PRC; and (e) Tel-Online Limited (“Company”)",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "IN NO EVENT SHALL ANY PARTY TO THIS AGREEMENT BE LIABLE TO THE OTHER PARTIES TO THIS AGREEMENT FOR SPECIAL, INDIRECT, CONSEQUENTIAL, INCIDENTAL, PUNITIVE OR CONSEQUENTIAL DAMAGES.",
+     "page": 24
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": "Yes",
+     "quote": "all payment processing and customer billing and payment gateway charges for such payment methods are on terms that are as or more favourable than the most favourable pricing and terms for such services otherwise provided at the applicable time by any member of the Online Group",
+     "page": 10
+    }
+   },
+   "attempts": 1
+  },
+  "USASYNTHETICFUELCORP_10_21_2010-EX-10.10-STRATEGIC ALLIANCE AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "the laws of the State of New York",
+     "page": 19
+    },
+    "agreement_date": {
+     "value": "2006-12-21",
+     "quote": "made as of December 21, 2006",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2011-12-21",
+     "quote": "This Agreement shall be for an initial term of five (5) years",
+     "page": 13
+    },
+    "parties": {
+     "value": "Oxbow Carbon & Minerals LLC; Global Energy, Inc.",
+     "quote": "OXBOW CARBON\n& MINERALS LLC, a Delaware limited liability company having a principal office address at 1601 Forum Place, Suite 1400, West Palm Beach, Florida\n33401 (“Oxbow”) and GLOBAL ENERGY, INC., an Ohio corporation having a principal office address at 312 Walnut Street, Suite 2650, Cincinnati,\nOhio 45202 (“Global Energy”).",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "Neither Party shalI be liable to the other Party in connection with this Agreement or the subject matter hereof for any indirect, incidental, special or consequential damages",
+     "page": 19
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": "Yes",
+     "quote": "Global Energy shall issue additional common shares to Oxbow such that Oxbow’s adjusted per-share price for its stockholdings shall be no greater than the lowest price paid by any such subsequent purchaser of its shares.",
+     "page": 13
+    }
+   },
+   "attempts": 1
+  },
+  "VERICELCORP_08_06_2019-EX-10.10-SUPPLY AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "shall be governed by and interpreted in accordance with the substantive laws of the State of New York",
+     "page": 33
+    },
+    "agreement_date": {
+     "value": "2019-05-06",
+     "quote": "is entered into as of May 6, 2019",
+     "page": 5
+    },
+    "expiration_date": {
+     "value": "2024-05-06",
+     "quote": "will commence upon the Effective Date and will continue until the fifth (5th) anniversary of the Effective Date",
+     "page": 28
+    },
+    "parties": {
+     "value": "Vericel Corporation; MediWound Ltd.",
+     "quote": "Vericel Corporation, a corporation organized and existing under the laws of Michigan and having a principal place of business at 64 Sidney Street, Cambridge, MA 02139 (“Vericel”) and MediWound Ltd.",
+     "page": 5
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "NEITHER PARTY SHALL BE LIABLE FOR ANY SPECIAL, INCIDENTAL, EXEMPLARY OR CONSEQUENTIAL DAMAGES OF ANY KIND (INCLUDING LOST PROFITS)",
+     "page": 27
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "Following the Initial Term, Vericel may, without penalty or prejudice to any other rights or remedies Vericel may have, in its sole discretion terminate or reduce the scope of any individual activities contemplated by this Agreement or any Additional Service or with respect to any Product or terminate this Agreement as a whole with or without cause, upon [***] prior written notice of such termination or reduction",
+     "page": 28
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "VIRTUALSCOPICS,INC_11_12_2010-EX-10.1-STRATEGIC ALLIANCE AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Delaware",
+     "quote": "This Agreement shall be construed in accordance with the laws of the State of Delaware",
+     "page": 11
+    },
+    "agreement_date": {
+     "value": "2010-10-22",
+     "quote": "entered into as of October 22, 2010",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2012-10-22",
+     "quote": "shall continue for a period of two (2) years",
+     "page": 1
+    },
+    "parties": {
+     "value": "PPD Development, LP; VirtualScopics, Inc.",
+     "quote": "PPD Development, LP, a Texas limited partnership, with its principal executive offices located at 929 North Front Street, Wilmington, North Carolina 28401 (“PPD”) and VirtualScopics, Inc., with an address of 500 Linden Oaks, Second Floor, Rochester, New York 14625 (“VS”).",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "EACH PARTY'S ENTIRE LIABILITY UNDER THIS AGREEMENT WILL IN NO EVENT EXCEED THREE TIMES (3X) THE TOTAL VALUE OF THE WORK ORDER UNDER WHICH THE CLAIM AROSE.",
+     "page": 10
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "Either party may terminate this Agreement, without cause, upon ninety (90) days prior written notice to the other party",
+     "page": 9
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "WARNINGMANAGEMENTSERVICESINC_12_10_1999-EX-10-ENDORSEMENT AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Tennessee",
+     "quote": "governed and construed according to the law of Tennessee.",
+     "page": 5
+    },
+    "agreement_date": {
+     "value": "1999-05-31",
+     "quote": "made and entered into as of May 31, 1999",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2000-05-31",
+     "quote": "commencing as of May 31, 1999 and concluding May 31, 2000.",
+     "page": 1
+    },
+    "parties": {
+     "value": "FAMOUS FIXINS, INC.; PEY DIRT, INC.",
+     "quote": "FAMOUS FIXINS, INC., 250 West 57th Street,\n      Suite 2501, New York, New York 10107 (\"Company\") and PEY DIRT, INC.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "shall Manning or Pey Dirt be liable to Company (or any entity claiming through Company) for any amount in excess of the amounts of royalties actually received by Pey Dirt hereunder, excluding the reimbursement of expenses.",
+     "page": 6
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": "Yes",
+     "quote": "increase the rate of remuneration paid to Pey Dirt hereunder up to the highest then-current rate paid by Company to any such National Football League quarterback (active or retired) for a regional endorsement deal.",
+     "page": 2
+    }
+   },
+   "attempts": 1
+  }
+ }
+}
