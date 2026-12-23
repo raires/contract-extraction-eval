@@ -3,6 +3,7 @@ name = "contract-extraction-eval"
 version = "0.1.0"
 description = "Field-by-field comparison of ways to turn contracts into validated JSON."
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "openai>=3.66.0",

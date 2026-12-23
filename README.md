@@ -182,3 +182,8 @@ The final run cost $3.83, which makes $10.04 for the whole project.
 - Removing suffixes makes "X LLC" and "X Limited" the same party.
 - Three governing law labels list something that is not a place, such as a UN convention.
 - The quote check does not yet test that the value follows from the quote.
+
+## License
+
+The code is under the [MIT License](LICENSE). It does not cover the CUAD labels and contract
+passages quoted in `results/` and `docs/`, which come from the Atticus Project under CC BY 4.0.
