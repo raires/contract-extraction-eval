@@ -79,7 +79,7 @@ class Field(BaseModel):
     page: int | None
 ```
 
-Checks, in order: the shape is valid, the quote is in the contract (after normalizing spaces),
+Checks, in order: the shape is valid, the quote is in the contract (ignoring case, spaces and punctuation),
 the value follows from the quote.
 
 ## Scoring

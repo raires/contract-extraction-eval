@@ -6,8 +6,10 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "openai>=3.66.0",
+    "pillow>=13.0.0",
     "pydantic>=2.10",
     "pypdf>=7.4.2",
+    "pypdfium2>=5.16.0",
     "typer>=0.15",
 ]
 
@@ -50,3 +52,7 @@ plugins = ["pydantic.mypy"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+
+[[tool.mypy.overrides]]
+module = "pypdfium2"
+ignore_missing_imports = true

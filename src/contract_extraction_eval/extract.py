@@ -1,13 +1,16 @@
-"""Text route: PDF text, one prompt, structured output."""
+"""Text route and image route: one prompt, structured output."""
 
 from __future__ import annotations
 
+import base64
+import io
 from pathlib import Path
 
+import pypdfium2
 from pydantic import BaseModel, ConfigDict, ValidationError
 from pypdf import PdfReader
 
-from contract_extraction_eval.llm import CachedModel
+from contract_extraction_eval.llm import CachedModel, Prompt
 from contract_extraction_eval.normalize import FIELDS, FieldName
 from contract_extraction_eval.scoring import Extraction, quote_in_text
 
@@ -47,6 +50,13 @@ the end of a term does not count. Otherwise null.
 - most_favored_nation: "Yes" if a buyer or licensee is entitled to better terms that are given to \
 a third party. Otherwise null.
 """
+
+# The image route changes how the contract arrives and nothing else.
+IMAGE_SYSTEM = SYSTEM.replace(
+    "The user message is the contract text, taken from a PDF.",
+    "The user message is the contract, one image per page, in order.",
+)
+IMAGE_DPI = 150  # an A4 page is 2,145 patches, inside the 2,500 of detail "high"
 
 
 class _Answer(BaseModel):
@@ -88,18 +98,37 @@ def pdf_pages(path: Path) -> list[str]:
     return [page.extract_text() for page in PdfReader(path).pages]
 
 
-def _page_of(quote: str | None, pages: list[str]) -> int | None:
+def pdf_images(path: Path) -> list[str]:
+    """Each page as a grayscale PNG data URL. PDFium is not safe to call from several threads."""
+    urls = []
+    for page in pypdfium2.PdfDocument(path):
+        png = io.BytesIO()
+        page.render(scale=IMAGE_DPI / 72, grayscale=True).to_pil().save(png, "PNG")
+        urls.append("data:image/png;base64," + base64.b64encode(png.getvalue()).decode())
+    return urls
+
+
+def page_of(quote: str | None, pages: list[str]) -> int | None:
     return next((n for n, page in enumerate(pages, 1) if quote_in_text(quote, page)), None)
 
 
-def extract(pages: list[str], model: CachedModel, max_attempts: int) -> ContractResult:
-    text = "\n".join(pages)
+def extract(
+    pages: list[str], model: CachedModel, max_attempts: int, images: list[str] | None = None
+) -> ContractResult:
+    """With `images` the model sees only them; `pages` still gives the page of each quote."""
+    system, user = (IMAGE_SYSTEM, images) if images else (SYSTEM, "\n".join(pages))
+    return _extract(pages, system, user, model, max_attempts)
+
+
+def _extract(
+    pages: list[str], system: str, user: Prompt, model: CachedModel, max_attempts: int
+) -> ContractResult:
     total = ContractResult(
         fields=None, attempts=0, tokens_in=0, tokens_out=0, usd=0.0, latency_s=0.0
     )
     while total.fields is None and total.attempts < max_attempts:
         total.attempts += 1
-        completion = model.complete(SYSTEM, text, SCHEMA, total.attempts)
+        completion = model.complete(system, user, SCHEMA, total.attempts)
         total.tokens_in += completion.tokens_in
         total.tokens_out += completion.tokens_out
         total.usd += model.cost(completion)
@@ -110,7 +139,7 @@ def extract(pages: list[str], model: CachedModel, max_attempts: int) -> Contract
             continue
         found = {name: Extraction(**answers.model_dump()[name]) for name in FIELDS}
         total.fields = {
-            name: x.model_copy(update={"page": _page_of(x.quote, pages)})
+            name: x.model_copy(update={"page": page_of(x.quote, pages)})
             for name, x in found.items()
         }
     return total

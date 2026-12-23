@@ -1,4 +1,4 @@
-"""Score the text route on a set of contracts and list the errors to read."""
+"""Score a route on a set of contracts and list the errors to read."""
 
 from __future__ import annotations
 
@@ -14,6 +14,8 @@ from contract_extraction_eval.extract import PROMPT_VERSION, ContractResult
 from contract_extraction_eval.normalize import FIELDS, FieldName, normalize
 from contract_extraction_eval.scoring import Extraction, FieldScore, quote_in_text, score_field
 
+# Result files without this entry were scored with a check that ignored only white space.
+QUOTE_CHECK = "letters and digits, in order"
 NOTHING = Extraction(value=None, quote=None)
 
 
@@ -77,12 +79,14 @@ def make_report(
     settings: Settings,
     model_name: str,
     set_name: str,
+    route: str = "pypdf text",
 ) -> dict[str, object]:
     done = list(results.values())
     return {
-        "route": "pypdf text",
+        "route": route,
         "prompt": PROMPT_VERSION,
         "model": settings.models[model_name].model,
+        "quote_check": QUOTE_CHECK,
         "provider": "openai responses, store=false",
         "settings": settings.extraction.model_dump(
             mode="json", include={"effort", "max_output_tokens", "max_attempts"}
@@ -101,9 +105,13 @@ def make_report(
         "latency_s_p50": percentile([r.latency_s for r in done], 0.5),
         "latency_s_p95": percentile([r.latency_s for r in done], 0.95),
         "fields": score_all(contracts, results, texts),
-        "extractions": {
-            i: r.model_dump(mode="json", include={"fields", "attempts"}) for i, r in results.items()
-        },
+        "extractions": saved_answers(results),
+    }
+
+
+def saved_answers(results: dict[str, ContractResult]) -> dict[str, object]:
+    return {
+        i: r.model_dump(mode="json", include={"fields", "attempts"}) for i, r in results.items()
     }
 
 

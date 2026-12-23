@@ -37,9 +37,13 @@ def test_value_without_a_valid_quote_is_rejected_and_counted():
         assert got == FieldScore(contracts=1, present=1, fn=1, quote_rejected=1)
 
 
-def test_quote_ignores_white_space_only():
+def test_quote_ignores_case_spaces_and_punctuation():
     assert quote_in_text("New York. Dated", TEXT)
-    assert not quote_in_text("new york", TEXT)
+    assert quote_in_text("laws of new york; dated May 8 2014", TEXT)
+    assert quote_in_text("a\u037e b", "A; B")  # the Greek question mark looks like a semicolon
+    assert not quote_in_text("laws of York", TEXT)  # a skipped word
+    assert not quote_in_text("May 9, 2014", TEXT)
+    assert not quote_in_text(" ... ", TEXT)
 
 
 def test_doubtful_label_is_left_out():

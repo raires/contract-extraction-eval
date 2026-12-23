@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Mapping
+from functools import lru_cache
 
 from pydantic import BaseModel, ConfigDict
 
@@ -52,9 +54,14 @@ class FieldScore(BaseModel):
 
 
 def quote_in_text(quote: str | None, text: str) -> bool:
-    """Exact match, except for white space."""
-    quote = " ".join((quote or "").split())
-    return bool(quote) and quote in " ".join(text.split())
+    """The same letters and digits in the same order; case, spaces and punctuation are ignored."""
+    letters = _letters_and_digits(quote or "")
+    return bool(letters) and letters in _letters_and_digits(text)
+
+
+@lru_cache(maxsize=4096)  # each contract is searched once per field, and once per page
+def _letters_and_digits(text: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFKC", text).lower() if c.isalnum())
 
 
 def spans_overlap(quote: str, spans: tuple[str, ...]) -> bool:

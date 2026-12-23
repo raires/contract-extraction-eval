@@ -1,17 +1,21 @@
-"""The text route with a fake model: no test here calls OpenAI."""
+"""Both routes with a fake model: no test here calls OpenAI."""
 
+import base64
+import io
 import json
 
 import httpx2 as httpx
 import openai
 import pytest
+from PIL import Image
+from pypdf import PdfWriter
 from typer.testing import CliRunner
 
 from contract_extraction_eval import cli
 from contract_extraction_eval.config import load_settings
 from contract_extraction_eval.data import Contract, make_label
 from contract_extraction_eval.evaluate import error_list, make_report, percentile, run_all
-from contract_extraction_eval.extract import SCHEMA, extract
+from contract_extraction_eval.extract import IMAGE_SYSTEM, SCHEMA, SYSTEM, extract, pdf_images
 from contract_extraction_eval.llm import (
     BudgetExceededError,
     CachedModel,
@@ -39,6 +43,7 @@ class FakeCall:
 
     def __call__(self, system, user, schema):
         self.calls += 1
+        self.last = (system, user)
         out = self.outputs.pop(0)
         if isinstance(out, Exception):
             raise out
@@ -65,6 +70,32 @@ def test_extract_finds_the_page_and_adds_cost(config):
     assert result.fields["governing_law"].page == 2
     assert result.fields["parties"].value is None
     assert (result.attempts, result.usd, result.latency_s) == (1, 0.4, 2)
+
+
+def test_image_route_sends_images_and_checks_quotes_in_the_text(config):
+    call = FakeCall(answer(governing_law=LAW))
+    result = extract(PAGES, client(call, config), 3, ["data:1", "data:2"])
+    assert call.last == (IMAGE_SYSTEM, ["data:1", "data:2"])
+    assert result.fields["governing_law"].page == 2
+    assert IMAGE_SYSTEM != SYSTEM and "one image per page" in IMAGE_SYSTEM
+
+
+def test_image_cost_is_reserved_by_page(config):
+    model = client(FakeCall(answer()), config.model_copy(update={"spend_cap_usd": 0.5}))
+    with pytest.raises(BudgetExceededError):  # 40 pages x 5,000 tokens x $2 per million = $0.40
+        extract(PAGES, model, 3, ["data:x"] * 40)
+
+
+def test_pages_become_png_images(tmp_path):
+    path = tmp_path / "blank.pdf"
+    writer = PdfWriter()
+    writer.add_blank_page(595, 842)
+    writer.add_blank_page(595, 842)
+    writer.write(path)
+    images = pdf_images(path)
+    assert len(images) == 2
+    png = base64.b64decode(images[0].removeprefix("data:image/png;base64,"))
+    assert Image.open(io.BytesIO(png)).size == (1240, 1755)
 
 
 def test_invalid_output_is_retried_then_given_up(config):
@@ -125,6 +156,17 @@ def test_request_is_not_stored_and_uses_the_strict_schema():
     assert sent[0]["store"] is False
     assert sent[0]["text"]["format"]["strict"] is True
     assert sent[0]["reasoning"] == {"effort": "medium"}
+
+
+def test_images_go_in_page_order_and_are_not_stored():
+    sent = []
+    api_answering(200, response_body(), sent)("sys", ["data:1", "data:2"], SCHEMA)
+    content = sent[0]["input"][0]["content"]
+    assert [(x["type"], x["image_url"], x["detail"]) for x in content] == [
+        ("input_image", "data:1", "high"),
+        ("input_image", "data:2", "high"),
+    ]
+    assert sent[0]["store"] is False
 
 
 def test_cut_answer_is_invalid_output():

@@ -10,7 +10,8 @@ cost of each paid run is in `results/spend_log.jsonl`. All of it is on dev.
 | Before the corrections (prompt v1) | 1.37 |
 | Scoring v1 again after fixing the scorer | 0.00 |
 | After the corrections (prompt v2) | 1.39 |
-| **Total** | **2.76** |
+| Image route (prompt v2) | 3.45 |
+| **Total** | **6.21** |
 
 | Run | Model | Contracts | USD | Running total |
 |---|---|---:|---:|---:|
@@ -22,6 +23,10 @@ cost of each paid run is in `results/spend_log.jsonl`. All of it is on dev.
 | text_v2_luna_dev_sample | gpt-6-luna | 40 | 0.0651 | 1.4552 |
 | text_v2_sol_dev_rare | gpt-6.2-sol | 7 | 0.2731 | 1.7284 |
 | text_v2_sol_dev_sample | gpt-6.2-sol | 40 | 1.0336 | 2.7620 |
+| image_v2_luna_dev_rare | gpt-6-luna | 7 | 0.0438 | 2.8058 |
+| image_v2_luna_dev_sample | gpt-6-luna | 40 | 0.1381 | 2.9439 |
+| image_v2_sol_dev_rare | gpt-6.2-sol | 7 | 0.8104 | 3.7543 |
+| image_v2_sol_dev_sample | gpt-6.2-sol | 40 | 2.4576 | 6.2119 |
 
 Cost is computed from the tokens OpenAI reported, at standard prices, not read from an invoice.
 
@@ -73,6 +78,63 @@ corrected scorer, so it separates the effect of the scorer from the effect of th
 **Decision (Rodrigo, 2026-12-22):** keep prompt v2 and stop tuning the text route on these contracts.
 
 Each contract ran once per prompt, so variation between runs has not been measured.
+
+## Round 3: image route
+
+### Setup
+
+- Each PDF page is rendered with PDFium as a grayscale PNG at 150 dpi (1240 x 1755 pixels) and sent
+  with detail "high" and `store=false`. The prompt is v2 except for one sentence, which says that the
+  contract arrives as images. Schema, contracts and scoring are the same as in the text route.
+- Quotes are still checked against the PDF text, so a reading error in an image can reject a quote.
+- The dev PDFs are clean digital pages, all A4. This tests reading a rendered page, not a scan.
+- OpenAI documents the image token formula for sibling models, but not for these two. The estimate
+  assumes the same formula: 2,145 patches x 1.2 = 2,574 tokens per page. The first paid run
+  measured about 2,566, and the whole round cost what was estimated.
+- The token counting endpoint was not used: the documentation does not say whether it is free.
+
+### Result
+
+Precision / recall on the dev sample, 40 contracts (`results/route_comparison.json`). "Image, first
+check" is the score before the correction below. The text columns use the corrected check.
+
+| Field | Luna text | Luna image, first check | Luna image | Sol text | Sol image, first check | Sol image |
+|---|---:|---:|---:|---:|---:|---:|
+| governing law | 1.00 / 0.97 | 1.00 / 0.94 | 1.00 / 0.97 | 1.00 / 0.97 | 1.00 / 0.97 | 1.00 / 0.97 |
+| agreement date | 0.89 / 0.89 | 0.88 / 0.86 | 0.89 / 0.89 | 0.89 / 0.89 | 0.89 / 0.89 | 0.89 / 0.89 |
+| expiration date | 0.81 / 0.78 | 0.83 / 0.74 | 0.83 / 0.74 | 0.80 / 0.74 | 0.78 / 0.67 | 0.78 / 0.67 |
+| parties | 0.92 / 0.90 | 0.95 / 0.64 | 0.94 / 0.82 | 0.93 / 0.91 | 0.95 / 0.78 | 0.91 / 0.88 |
+| cap on liability | 0.76 / 0.94 | 0.80 / 0.94 | 0.76 / 0.94 | 0.77 / 1.00 | 0.79 / 0.88 | 0.80 / 0.94 |
+| termination for convenience | 0.79 / 0.79 | 0.89 / 0.57 | 0.90 / 0.64 | 0.85 / 0.79 | 0.77 / 0.71 | 0.79 / 0.79 |
+| most favored nation | - / 0.00 | - / 0.00 | - / 0.00 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 |
+
+| | Luna text | Luna image | Sol text | Sol image |
+|---|---:|---:|---:|---:|
+| Cost per contract, USD | 0.0016 | 0.0035 | 0.0258 | 0.0614 |
+| Latency p95, seconds | 14.8 | 15.1 | 7.1 | 10.2 |
+| Quotes rejected, first check | 2 | 17 | 0 | 10 |
+| Quotes rejected, corrected check | 0 | 5 | 0 | 3 |
+
+**Correction (Rodrigo, 2026-12-23), cost 0.00.** The first check ignored only white space. In the
+image route the model adds or drops a comma, changes a capital letter, or types a normal semicolon
+where the PDF has a look-alike character, and right answers were rejected. The check now compares
+letters and digits in order, for both routes, and the saved answers were scored again. Accents and
+Chinese characters still have to match. Rounds 1 and 2 above keep the scores of the first check.
+
+**Worked**
+
+- Images and the strict schema work together. Every answer fitted the schema at the first attempt.
+- The corrected check raised the recall of parties in the image route from 0.64 to 0.82 (Luna) and
+  from 0.78 to 0.88 (Sol).
+- On governing law and agreement date, both routes have the same recall.
+
+**Did not work**
+
+- Images did not beat text on recall in any field, and cost more than twice as much.
+- The losses are not proven either. In parties, the paired 95% interval of the change in recall is
+  -0.21 to 0.01 for Luna and -0.09 to 0.00 for Sol.
+
+**Not done:** another image run with a new prompt, about $3.45. The route showed no advantage to build on.
 
 ## Labels that look wrong
 

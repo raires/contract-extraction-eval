@@ -1,7 +1,6 @@
 # contract-extraction-eval
 
-Status: the text route has been scored on dev; Rodrigo has read the errors
-and prompt v2 is kept. No test results yet.
+Status: the text and image routes have been compared on dev. No test results yet.
 
 **Question:** to turn contracts into validated JSON, when is a multimodal model worth its
 price over OCR plus a text model, and for which fields?
@@ -18,6 +17,7 @@ uv run contracteval download   # labels and texts, 44 MB, pinned revision and SH
 uv run contracteval split      # data/split.json
 uv run contracteval profile    # results/dataset_profile.json
 uv run contracteval run luna   # text route on dev: cost estimate only
+uv run contracteval run luna --route image   # the same with page images
 uv run contracteval run luna --pay   # calls OpenAI, key in OPENAI_API_KEY
 uv run pytest
 ```
@@ -46,8 +46,9 @@ uv run pytest
 | Parties | Precision and recall over names, without aliases, punctuation or suffixes such as "Inc." No fuzzy match |
 | Yes/no | "Yes" is a value and "No" is `null`. Overlap with the labelled text is a separate count |
 
-A value counts only if its quote is in the contract text, ignoring white space. Otherwise it is
-treated as `null` and counted as a rejected quote.
+A value counts only if its quote is in the contract text: the same letters and
+digits in the same order, ignoring case, spaces and punctuation. Otherwise it is treated as `null`
+and counted as a rejected quote. The first runs used a check that ignored only spaces.
 
 **Doubtful labels**, settled before any model output:
 
@@ -76,7 +77,7 @@ passages, comparing letters and digits only, in 6 s. Docling kept 428 in 381 s
 `store=false`. OpenAI still keeps abuse-monitoring logs for up to 30 days.
 
 Dev sample, 40 contracts, prompt v2, with 95% bootstrap intervals
-(`results/text_v2_*_dev_sample.json`). An interval of 1.00-1.00 only means that there were no errors to
+(`results/text_v2_*_dev_sample_rescored.json`). An interval of 1.00-1.00 only means that there were no errors to
 resample, not that the model is certain.
 
 | Field | Have it | Luna precision | Luna recall | Luna invented | Sol precision | Sol recall | Sol invented |
@@ -84,7 +85,7 @@ resample, not that the model is certain.
 | governing law | 36 | 1.00 (1.00-1.00) | 0.97 (0.91-1.00) | 0 | 1.00 (1.00-1.00) | 0.97 (0.91-1.00) | 0 |
 | agreement date | 35 | 0.89 (0.77-0.97) | 0.89 (0.78-0.97) | 1 | 0.89 (0.77-0.97) | 0.89 (0.78-0.97) | 1 |
 | expiration date | 27 | 0.81 (0.63-0.96) | 0.78 (0.61-0.93) | 4 | 0.80 (0.63-0.95) | 0.74 (0.57-0.91) | 4 |
-| parties | 40 | 0.92 (0.84-0.97) | 0.85 (0.75-0.94) | 0 | 0.93 (0.86-0.99) | 0.91 (0.82-0.98) | 0 |
+| parties | 40 | 0.92 (0.85-0.97) | 0.90 (0.81-0.97) | 0 | 0.93 (0.86-0.99) | 0.91 (0.82-0.98) | 0 |
 | cap on liability | 17 | 0.76 (0.57-0.95) | 0.94 (0.80-1.00) | 5 | 0.77 (0.60-0.93) | 1.00 (1.00-1.00) | 5 |
 | termination for convenience | 14 | 0.79 (0.55-1.00) | 0.79 (0.55-1.00) | 3 | 0.85 (0.62-1.00) | 0.79 (0.55-1.00) | 2 |
 | most favored nation | 1 | - | 0.00 (0.00-0.00) | 0 | 1.00 (1.00-1.00) | 1.00 (1.00-1.00) | 0 |
@@ -93,11 +94,37 @@ resample, not that the model is certain.
 |---|---:|---:|
 | Cost per contract, USD | 0.0016 | 0.0258 |
 | Latency p95, seconds | 14.8 | 7.1 |
-| Quotes rejected | 2 | 0 |
+| Quotes rejected | 0 | 0 |
 | Outputs that did not fit the schema | 0 | 0 |
 
 In the separate set of 7 contracts with a most favored nation clause, Luna found 5 and Sol 7.
-Spend so far: $1.37 before the corrections and $1.39 after, $2.76 in total.
+The text runs cost $1.37 before the corrections and $1.39 after.
+
+## Image route on dev (2026-12-23)
+
+The same contracts, models, prompt and scoring, but the model sees each page as an image and no text:
+grayscale PNG at 150 dpi, detail "high", `store=false`. The PDFs are clean digital pages, so this tests
+reading a rendered page and not a scan. Precision / recall on the 40 contracts of the dev sample
+(`results/route_comparison.json`).
+
+| Field | Luna text | Luna image | Sol text | Sol image |
+|---|---:|---:|---:|---:|
+| governing law | 1.00 / 0.97 | 1.00 / 0.97 | 1.00 / 0.97 | 1.00 / 0.97 |
+| agreement date | 0.89 / 0.89 | 0.89 / 0.89 | 0.89 / 0.89 | 0.89 / 0.89 |
+| expiration date | 0.81 / 0.78 | 0.83 / 0.74 | 0.80 / 0.74 | 0.78 / 0.67 |
+| parties | 0.92 / 0.90 | 0.94 / 0.82 | 0.93 / 0.91 | 0.91 / 0.88 |
+| cap on liability | 0.76 / 0.94 | 0.76 / 0.94 | 0.77 / 1.00 | 0.80 / 0.94 |
+| termination for convenience | 0.79 / 0.79 | 0.90 / 0.64 | 0.85 / 0.79 | 0.79 / 0.79 |
+| most favored nation | - / 0.00 | - / 0.00 | 1.00 / 1.00 | 1.00 / 1.00 |
+
+| | Luna text | Luna image | Sol text | Sol image |
+|---|---:|---:|---:|---:|
+| Cost per contract, USD | 0.0016 | 0.0035 | 0.0258 | 0.0614 |
+| Latency p95, seconds | 14.8 | 15.1 | 7.1 | 10.2 |
+| Quotes rejected | 0 | 5 | 0 | 3 |
+
+On these clean PDFs, images did not beat text on recall in any field and cost more than twice as much.
+No loss of recall is outside the 95% interval either, so the clear difference is the price. The image runs cost $3.45, which makes $6.21 in total.
 
 ## Known limits
 

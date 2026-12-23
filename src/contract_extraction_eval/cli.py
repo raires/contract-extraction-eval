@@ -6,22 +6,32 @@ import json
 from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
 import typer
 
 from contract_extraction_eval.config import DEFAULT_CONFIG, Settings, load_settings
 from contract_extraction_eval.data import Contract, download_pdfs, load_contracts, pdf_path
 from contract_extraction_eval.data import download as run_download
-from contract_extraction_eval.evaluate import error_list, make_report, run_all, score_all
+from contract_extraction_eval.evaluate import (
+    QUOTE_CHECK,
+    error_list,
+    make_report,
+    run_all,
+    saved_answers,
+    score_all,
+)
 from contract_extraction_eval.extract import (
+    IMAGE_DPI,
     PROMPT_VERSION,
     SYSTEM,
     ContractResult,
     extract,
+    page_of,
+    pdf_images,
     pdf_pages,
 )
-from contract_extraction_eval.llm import CachedModel, openai_call
+from contract_extraction_eval.llm import IMAGE_DETAIL, CachedModel, openai_call
 from contract_extraction_eval.normalize import FIELDS
 from contract_extraction_eval.split import Split, company_groups, make_split
 
@@ -108,12 +118,23 @@ def _write(name: str, report: dict[str, object], errors: str) -> None:
 def rescore(name: str, config: ConfigOpt = DEFAULT_CONFIG) -> None:
     """Score the saved answers of a run with the current scorer. No model is called."""
     old = json.loads((RESULTS / f"{name}.json").read_text(encoding="utf-8"))
-    contracts, _, texts = _load(load_settings(config), old["set"])
+    contracts, pages, texts = _load(load_settings(config), old["set"])
     nothing = {"tokens_in": 0, "tokens_out": 0, "usd": 0, "latency_s": 0}
     results = {
         i: ContractResult.model_validate(saved | nothing) for i, saved in old["extractions"].items()
     }
-    report = old | {"rescored_from": name, "fields": score_all(contracts, results, texts)}
+    for i, result in results.items():
+        if result.fields:
+            result.fields = {
+                field: x.model_copy(update={"page": page_of(x.quote, pages[i])})
+                for field, x in result.fields.items()
+            }
+    report = old | {
+        "rescored_from": name,
+        "quote_check": QUOTE_CHECK,
+        "fields": score_all(contracts, results, texts),
+        "extractions": saved_answers(results),
+    }
     _write(f"{name}_rescored", report, error_list(contracts, results, texts))
 
 
@@ -121,18 +142,26 @@ def rescore(name: str, config: ConfigOpt = DEFAULT_CONFIG) -> None:
 def run(
     model: str,
     set_name: Annotated[str, typer.Option("--set", help="A set in data/split.json")] = "dev_sample",
+    route: Annotated[Literal["text", "image"], typer.Option(help="What the model sees")] = "text",
     pay: Annotated[bool, typer.Option("--pay", help="Call the model, not only estimate")] = False,
     final: Annotated[bool, typer.Option("--final", help="Allow a test set (last run)")] = False,
     config: ConfigOpt = DEFAULT_CONFIG,
 ) -> None:
-    """Text route: estimate the cost and, with --pay, extract and score."""
+    """Estimate the cost of a route and, with --pay, extract and score."""
     if set_name.startswith("test") and not final:
         raise typer.BadParameter("test sets are for the final comparison; pass --final")
     s = load_settings(config)
     e, chosen = s.extraction, s.models[model]
     contracts, pages, texts = _load(s, set_name)
-    # Pessimistic guess: 3 characters per token, 3,000 tokens of output with thinking.
-    usd = sum(chosen.cost(len(SYSTEM + t) // 3 + 1000, 3000) for t in texts.values())
+    images: dict[str, list[str]] = {}
+    if route == "image":
+        images = {c.id: pdf_images(pdf_path(s.dataset.raw_dir, c.id)) for c in contracts}
+    # Pessimistic guess: 3 characters per token, 2,500 patches x 1.2 per page image, 3,000 tokens
+    # of output with thinking.
+    sizes = [
+        len(images[i]) * 3000 if route == "image" else len(text) // 3 for i, text in texts.items()
+    ]
+    usd = sum(chosen.cost(size + len(SYSTEM) // 3 + 1000, 3000) for size in sizes)
     typer.echo(f"{len(contracts)} contracts, {chosen.model}: about ${usd:.2f}")
     if not pay:
         typer.echo("estimate only; pass --pay to call the model")
@@ -140,9 +169,9 @@ def run(
     client = CachedModel(openai_call(chosen.model, e), e, chosen)
 
     def extract_one(contract: Contract) -> ContractResult:
-        return extract(pages[contract.id], client, e.max_attempts)
+        return extract(pages[contract.id], client, e.max_attempts, images.get(contract.id))
 
-    name = f"text_{PROMPT_VERSION}_{model}_{set_name}"
+    name = f"{route}_{PROMPT_VERSION}_{model}_{set_name}"
     before = client.spent()
     try:
         results = run_all(contracts, extract_one, e.workers)
@@ -158,6 +187,11 @@ def run(
         }
         with (RESULTS / "spend_log.jsonl").open("a", encoding="utf-8", newline="\n") as f:
             f.write(json.dumps(entry) + "\n")
-    report = make_report(contracts, results, texts, s, model, set_name)
+    seen = (
+        f"page images, {IMAGE_DPI} dpi grayscale PNG, detail {IMAGE_DETAIL}"
+        if route == "image"
+        else "pypdf text"
+    )
+    report = make_report(contracts, results, texts, s, model, set_name, seen)
     _write(name, report, error_list(contracts, results, texts))
     typer.echo(f"this run ${spent - before:.2f}, all runs ${spent:.2f}")

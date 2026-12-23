@@ -6,3 +6,7 @@
 {"date": "2026-12-22", "run": "text_v2_luna_dev_sample", "model": "gpt-6-luna", "contracts": 40, "usd": 0.06506660000000086, "usd_total": 1.4552264000000006}
 {"date": "2026-12-22", "run": "text_v2_sol_dev_rare", "model": "gpt-6.2-sol", "contracts": 7, "usd": 0.27313199999999993, "usd_total": 1.7283584000000005}
 {"date": "2026-12-22", "run": "text_v2_sol_dev_sample", "model": "gpt-6.2-sol", "contracts": 40, "usd": 1.033602, "usd_total": 2.7619604000000004}
+{"date": "2026-12-23", "run": "image_v2_luna_dev_rare", "model": "gpt-6-luna", "contracts": 7, "usd": 0.04381450000000031, "usd_total": 2.8057749000000007}
+{"date": "2026-12-23", "run": "image_v2_luna_dev_sample", "model": "gpt-6-luna", "contracts": 40, "usd": 0.13812369999999996, "usd_total": 2.9438986000000007}
+{"date": "2026-12-23", "run": "image_v2_sol_dev_rare", "model": "gpt-6.2-sol", "contracts": 7, "usd": 0.8104279999999999, "usd_total": 3.7543266000000006}
+{"date": "2026-12-23", "run": "image_v2_sol_dev_sample", "model": "gpt-6.2-sol", "contracts": 40, "usd": 2.457554000000001, "usd_total": 6.2118806000000015}

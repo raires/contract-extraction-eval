@@ -8,11 +8,21 @@ import threading
 import time
 from collections.abc import Callable
 from pathlib import Path
+from typing import Literal
 
 import openai
+from openai.types.responses import ResponseInputContentParam, ResponseInputParam
 from pydantic import BaseModel
 
 from contract_extraction_eval.config import ExtractionConfig, ModelConfig
+
+# The user prompt: the contract text, or one PNG data URL per page.
+Prompt = str | list[str]
+
+IMAGE_DETAIL: Literal["high"] = "high"
+# OpenAI documents 2,500 patches of 32 x 32 pixels and a multiplier of 1.2 for the sibling models,
+# not for these two, so the reservation assumes far more.
+WORST_TOKENS_PER_IMAGE = 5000
 
 
 class LLMError(RuntimeError):
@@ -35,20 +45,29 @@ class Completion(BaseModel):
 
 
 # system prompt, user prompt, JSON schema -> completion
-Call = Callable[[str, str, dict[str, object]], Completion]
+Call = Callable[[str, Prompt, dict[str, object]], Completion]
+
+
+def _openai_input(user: Prompt) -> str | ResponseInputParam:
+    if isinstance(user, str):
+        return user
+    images: list[ResponseInputContentParam] = [
+        {"type": "input_image", "image_url": url, "detail": IMAGE_DETAIL} for url in user
+    ]
+    return [{"role": "user", "content": images}]
 
 
 def openai_call(model: str, config: ExtractionConfig, client: openai.OpenAI | None = None) -> Call:
     # The key comes from OPENAI_API_KEY. Retries are ours, so that the cap sees each one.
     api = client or openai.OpenAI(timeout=config.timeout_s, max_retries=0)
 
-    def call(system: str, user: str, schema: dict[str, object]) -> Completion:
+    def call(system: str, user: Prompt, schema: dict[str, object]) -> Completion:
         start = time.perf_counter()
         try:
             response = api.responses.create(
                 model=model,
                 instructions=system,
-                input=user,
+                input=_openai_input(user),
                 reasoning={"effort": config.effort},
                 max_output_tokens=config.max_output_tokens,
                 text={
@@ -103,18 +122,20 @@ class CachedModel:
         return float(json.loads(path.read_text())["usd"]) if path.exists() else 0.0
 
     def complete(
-        self, system: str, user: str, schema: dict[str, object], attempt: int
+        self, system: str, user: Prompt, schema: dict[str, object], attempt: int
     ) -> Completion:
         c = self._config
+        sent = user if isinstance(user, str) else [IMAGE_DETAIL, *user]
         key = json.dumps(
-            [self._model.model, c.effort, c.max_output_tokens, system, user, schema, attempt]
+            [self._model.model, c.effort, c.max_output_tokens, system, sent, schema, attempt]
         )
         path: Path = c.cache_dir / f"{hashlib.sha256(key.encode()).hexdigest()}.json"
         if path.exists():
             return Completion.model_validate_json(path.read_text(encoding="utf-8"))
         # Two characters per token is far below English text, so this is an upper bound.
-        prompt = len(system) + len(user) + len(json.dumps(schema))
-        worst = self._model.cost(prompt // 2, c.max_output_tokens)
+        text = len(system) + len(json.dumps(schema)) + (len(user) if isinstance(user, str) else 0)
+        images = 0 if isinstance(user, str) else len(user) * WORST_TOKENS_PER_IMAGE
+        worst = self._model.cost(text // 2 + images, c.max_output_tokens)
         for wait_s in (5, 20, None):
             try:
                 return self._paid_call(system, user, schema, worst, path)
@@ -125,7 +146,7 @@ class CachedModel:
         raise AssertionError("unreachable")
 
     def _paid_call(
-        self, system: str, user: str, schema: dict[str, object], worst: float, path: Path
+        self, system: str, user: Prompt, schema: dict[str, object], worst: float, path: Path
     ) -> Completion:
         with self._lock:
             committed = self.spent() + self._reserved

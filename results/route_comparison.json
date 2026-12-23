@@ -1,0 +1,847 @@
+{
+ "date": "2026-12-23",
+ "model": [
+  "gpt-6-luna",
+  "gpt-6.2-sol"
+ ],
+ "dataset": "theatticusproject/cuad",
+ "dataset_revision": "a3c393f5d103fd0c516374e4fdff676c8176dcb1",
+ "quote_check": "letters and digits, in order",
+ "settings": "Prompt v2. strict: the check that ignored only white space, from the first scoring of each run. loose: the current check, from the *_rescored files. recall_change_95: image minus text with the current check, paired bootstrap by contract, 1000 draws. Made with a script outside the repository.",
+ "sets": {
+  "dev_sample": {
+   "contracts": 40,
+   "models": {
+    "luna": {
+     "governing_law": {
+      "text_strict": {
+       "precision": 1.0,
+       "recall": 0.9722222222222222,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 1.0,
+       "recall": 0.9722222222222222,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 1.0,
+       "recall": 0.9444444444444444,
+       "invented": 0,
+       "quote_rejected": 1
+      },
+      "image_loose": {
+       "precision": 1.0,
+       "recall": 0.9722222222222222,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "recall_change_95": [
+       0.0,
+       0.0
+      ]
+     },
+     "agreement_date": {
+      "text_strict": {
+       "precision": 0.8857142857142857,
+       "recall": 0.8857142857142857,
+       "invented": 1,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 0.8857142857142857,
+       "recall": 0.8857142857142857,
+       "invented": 1,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 0.8823529411764706,
+       "recall": 0.8571428571428571,
+       "invented": 1,
+       "quote_rejected": 1
+      },
+      "image_loose": {
+       "precision": 0.8857142857142857,
+       "recall": 0.8857142857142857,
+       "invented": 1,
+       "quote_rejected": 0
+      },
+      "recall_change_95": [
+       0.0,
+       0.0
+      ]
+     },
+     "expiration_date": {
+      "text_strict": {
+       "precision": 0.8076923076923077,
+       "recall": 0.7777777777777778,
+       "invented": 4,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 0.8076923076923077,
+       "recall": 0.7777777777777778,
+       "invented": 4,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 0.8333333333333334,
+       "recall": 0.7407407407407407,
+       "invented": 4,
+       "quote_rejected": 1
+      },
+      "image_loose": {
+       "precision": 0.8333333333333334,
+       "recall": 0.7407407407407407,
+       "invented": 4,
+       "quote_rejected": 1
+      },
+      "recall_change_95": [
+       -0.16129032258064513,
+       0.08333333333333337
+      ]
+     },
+     "parties": {
+      "text_strict": {
+       "precision": 0.9156626506024096,
+       "recall": 0.8539325842696629,
+       "invented": 0,
+       "quote_rejected": 2
+      },
+      "text_loose": {
+       "precision": 0.9195402298850575,
+       "recall": 0.898876404494382,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 0.95,
+       "recall": 0.6404494382022472,
+       "invented": 0,
+       "quote_rejected": 11
+      },
+      "image_loose": {
+       "precision": 0.9358974358974359,
+       "recall": 0.8202247191011236,
+       "invented": 0,
+       "quote_rejected": 3
+      },
+      "recall_change_95": [
+       -0.20952380952380956,
+       0.012195121951219523
+      ]
+     },
+     "cap_on_liability": {
+      "text_strict": {
+       "precision": 0.7619047619047619,
+       "recall": 0.9411764705882353,
+       "invented": 5,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 0.7619047619047619,
+       "recall": 0.9411764705882353,
+       "invented": 5,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 0.8,
+       "recall": 0.9411764705882353,
+       "invented": 4,
+       "quote_rejected": 2
+      },
+      "image_loose": {
+       "precision": 0.7619047619047619,
+       "recall": 0.9411764705882353,
+       "invented": 5,
+       "quote_rejected": 1
+      },
+      "recall_change_95": [
+       -0.17647058823529416,
+       0.16666666666666663
+      ]
+     },
+     "termination_for_convenience": {
+      "text_strict": {
+       "precision": 0.7857142857142857,
+       "recall": 0.7857142857142857,
+       "invented": 3,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 0.7857142857142857,
+       "recall": 0.7857142857142857,
+       "invented": 3,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 0.8888888888888888,
+       "recall": 0.5714285714285714,
+       "invented": 1,
+       "quote_rejected": 1
+      },
+      "image_loose": {
+       "precision": 0.9,
+       "recall": 0.6428571428571429,
+       "invented": 1,
+       "quote_rejected": 0
+      },
+      "recall_change_95": [
+       -0.33333333333333337,
+       0.0
+      ]
+     },
+     "most_favored_nation": {
+      "text_strict": {
+       "precision": null,
+       "recall": 0.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": null,
+       "recall": 0.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": null,
+       "recall": 0.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_loose": {
+       "precision": null,
+       "recall": 0.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "recall_change_95": null
+     }
+    },
+    "sol": {
+     "governing_law": {
+      "text_strict": {
+       "precision": 1.0,
+       "recall": 0.9722222222222222,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 1.0,
+       "recall": 0.9722222222222222,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 1.0,
+       "recall": 0.9722222222222222,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_loose": {
+       "precision": 1.0,
+       "recall": 0.9722222222222222,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "recall_change_95": [
+       0.0,
+       0.0
+      ]
+     },
+     "agreement_date": {
+      "text_strict": {
+       "precision": 0.8857142857142857,
+       "recall": 0.8857142857142857,
+       "invented": 1,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 0.8857142857142857,
+       "recall": 0.8857142857142857,
+       "invented": 1,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 0.8857142857142857,
+       "recall": 0.8857142857142857,
+       "invented": 1,
+       "quote_rejected": 0
+      },
+      "image_loose": {
+       "precision": 0.8857142857142857,
+       "recall": 0.8857142857142857,
+       "invented": 1,
+       "quote_rejected": 0
+      },
+      "recall_change_95": [
+       0.0,
+       0.0
+      ]
+     },
+     "expiration_date": {
+      "text_strict": {
+       "precision": 0.8,
+       "recall": 0.7407407407407407,
+       "invented": 4,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 0.8,
+       "recall": 0.7407407407407407,
+       "invented": 4,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 0.782608695652174,
+       "recall": 0.6666666666666666,
+       "invented": 4,
+       "quote_rejected": 1
+      },
+      "image_loose": {
+       "precision": 0.782608695652174,
+       "recall": 0.6666666666666666,
+       "invented": 4,
+       "quote_rejected": 1
+      },
+      "recall_change_95": [
+       -0.1923076923076924,
+       0.0
+      ]
+     },
+     "parties": {
+      "text_strict": {
+       "precision": 0.9310344827586207,
+       "recall": 0.9101123595505618,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 0.9310344827586207,
+       "recall": 0.9101123595505618,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 0.9452054794520548,
+       "recall": 0.7752808988764045,
+       "invented": 0,
+       "quote_rejected": 6
+      },
+      "image_loose": {
+       "precision": 0.9069767441860465,
+       "recall": 0.8764044943820225,
+       "invented": 0,
+       "quote_rejected": 1
+      },
+      "recall_change_95": [
+       -0.09195402298850575,
+       0.0
+      ]
+     },
+     "cap_on_liability": {
+      "text_strict": {
+       "precision": 0.7727272727272727,
+       "recall": 1.0,
+       "invented": 5,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 0.7727272727272727,
+       "recall": 1.0,
+       "invented": 5,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 0.7894736842105263,
+       "recall": 0.8823529411764706,
+       "invented": 4,
+       "quote_rejected": 2
+      },
+      "image_loose": {
+       "precision": 0.8,
+       "recall": 0.9411764705882353,
+       "invented": 4,
+       "quote_rejected": 1
+      },
+      "recall_change_95": [
+       -0.18181818181818177,
+       0.0
+      ]
+     },
+     "termination_for_convenience": {
+      "text_strict": {
+       "precision": 0.8461538461538461,
+       "recall": 0.7857142857142857,
+       "invented": 2,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 0.8461538461538461,
+       "recall": 0.7857142857142857,
+       "invented": 2,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 0.7692307692307693,
+       "recall": 0.7142857142857143,
+       "invented": 3,
+       "quote_rejected": 1
+      },
+      "image_loose": {
+       "precision": 0.7857142857142857,
+       "recall": 0.7857142857142857,
+       "invented": 3,
+       "quote_rejected": 0
+      },
+      "recall_change_95": [
+       0.0,
+       0.0
+      ]
+     },
+     "most_favored_nation": {
+      "text_strict": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_loose": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "recall_change_95": null
+     }
+    }
+   }
+  },
+  "dev_rare": {
+   "contracts": 7,
+   "models": {
+    "luna": {
+     "governing_law": {
+      "text_strict": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_loose": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "recall_change_95": [
+       0.0,
+       0.0
+      ]
+     },
+     "agreement_date": {
+      "text_strict": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_loose": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "recall_change_95": [
+       0.0,
+       0.0
+      ]
+     },
+     "expiration_date": {
+      "text_strict": {
+       "precision": 0.75,
+       "recall": 1.0,
+       "invented": 1,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 0.75,
+       "recall": 1.0,
+       "invented": 1,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 0.5,
+       "recall": 0.6666666666666666,
+       "invented": 2,
+       "quote_rejected": 0
+      },
+      "image_loose": {
+       "precision": 0.5,
+       "recall": 0.6666666666666666,
+       "invented": 2,
+       "quote_rejected": 0
+      },
+      "recall_change_95": null
+     },
+     "parties": {
+      "text_strict": {
+       "precision": 1.0,
+       "recall": 0.8,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 1.0,
+       "recall": 0.8,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 0.875,
+       "recall": 0.4666666666666667,
+       "invented": 0,
+       "quote_rejected": 2
+      },
+      "image_loose": {
+       "precision": 0.875,
+       "recall": 0.4666666666666667,
+       "invented": 0,
+       "quote_rejected": 2
+      },
+      "recall_change_95": [
+       -0.7142857142857142,
+       0.0
+      ]
+     },
+     "cap_on_liability": {
+      "text_strict": {
+       "precision": 0.75,
+       "recall": 1.0,
+       "invented": 1,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 0.75,
+       "recall": 1.0,
+       "invented": 1,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 0.75,
+       "recall": 1.0,
+       "invented": 1,
+       "quote_rejected": 0
+      },
+      "image_loose": {
+       "precision": 0.75,
+       "recall": 1.0,
+       "invented": 1,
+       "quote_rejected": 0
+      },
+      "recall_change_95": null
+     },
+     "termination_for_convenience": {
+      "text_strict": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_loose": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "recall_change_95": null
+     },
+     "most_favored_nation": {
+      "text_strict": {
+       "precision": 1.0,
+       "recall": 0.7142857142857143,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 1.0,
+       "recall": 0.7142857142857143,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 1.0,
+       "recall": 0.5714285714285714,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_loose": {
+       "precision": 1.0,
+       "recall": 0.5714285714285714,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "recall_change_95": [
+       -0.5714285714285714,
+       0.42857142857142855
+      ]
+     }
+    },
+    "sol": {
+     "governing_law": {
+      "text_strict": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_loose": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "recall_change_95": [
+       0.0,
+       0.0
+      ]
+     },
+     "agreement_date": {
+      "text_strict": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_loose": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "recall_change_95": [
+       0.0,
+       0.0
+      ]
+     },
+     "expiration_date": {
+      "text_strict": {
+       "precision": 0.75,
+       "recall": 1.0,
+       "invented": 1,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 0.75,
+       "recall": 1.0,
+       "invented": 1,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 0.75,
+       "recall": 1.0,
+       "invented": 1,
+       "quote_rejected": 0
+      },
+      "image_loose": {
+       "precision": 0.75,
+       "recall": 1.0,
+       "invented": 1,
+       "quote_rejected": 0
+      },
+      "recall_change_95": null
+     },
+     "parties": {
+      "text_strict": {
+       "precision": 1.0,
+       "recall": 0.8,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 1.0,
+       "recall": 0.8,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 1.0,
+       "recall": 0.6666666666666666,
+       "invented": 0,
+       "quote_rejected": 1
+      },
+      "image_loose": {
+       "precision": 1.0,
+       "recall": 0.6666666666666666,
+       "invented": 0,
+       "quote_rejected": 1
+      },
+      "recall_change_95": [
+       -0.42857142857142855,
+       0.0
+      ]
+     },
+     "cap_on_liability": {
+      "text_strict": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_loose": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "recall_change_95": null
+     },
+     "termination_for_convenience": {
+      "text_strict": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_loose": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "recall_change_95": null
+     },
+     "most_favored_nation": {
+      "text_strict": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "text_loose": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_strict": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "image_loose": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "invented": 0,
+       "quote_rejected": 0
+      },
+      "recall_change_95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   }
+  }
+ }
+}
