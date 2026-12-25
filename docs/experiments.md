@@ -174,7 +174,7 @@ No change was made after seeing these results.
 
 **Review (2026-12-25), cost 0.00.** Every saved run was scored again and the published numbers came out the
 same. The comparison files, first made with scripts outside the repository, now come from
-`contracteval compare`. `scripts/compare_parsers.py` repeats the parser comparison: same passage counts, but
+`contracteval compare` (commit `f925a1e`). `scripts/compare_parsers.py` repeats the parser comparison: same passage counts, but
 10.7 s and 525.0 s on a busy machine, so the first timing was kept. The README gained the caveats that were missing: how many contracts lack each
 field, pages without text, test labels used to write the name rules, and limits of the scorer.
 
@@ -222,7 +222,10 @@ The table is in `README.md`. Luna did not pass the rule, because of governing la
   code, and no saved answer was asked for twice. Up to 4 calls in progress may have been billed by OpenAI without being counted here,
   less than $0.05.
 
-No change was made after seeing these results.
+No change was made to the scorer, the prompt or the numbers after seeing these results.
+
+**Decision (Rodrigo, 2026-12-25):** keep the choice per field, do not run Sol on `test_fresh_sample`, and stop measuring
+here. The version of `contracteval compare` that needed that run was removed.
 
 ## Labels that look wrong
 

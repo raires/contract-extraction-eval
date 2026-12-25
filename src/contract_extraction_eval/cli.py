@@ -1,4 +1,4 @@
-"""Command line: download, split, profile, run, rescore, compare."""
+"""Command line: download, split, profile, run, rescore."""
 
 from __future__ import annotations
 
@@ -10,7 +10,6 @@ from typing import Annotated, Any, Literal
 
 import typer
 
-from contract_extraction_eval.compare import compare_models, text_coverage
 from contract_extraction_eval.config import DEFAULT_CONFIG, Settings, load_settings
 from contract_extraction_eval.data import Contract, download_pdfs, load_contracts, pdf_path
 from contract_extraction_eval.data import download as run_download
@@ -144,36 +143,6 @@ def rescore(name: str, config: ConfigOpt = DEFAULT_CONFIG) -> None:
 def _read(name: str) -> dict[str, Any]:
     report: dict[str, Any] = json.loads((RESULTS / f"{name}.json").read_text(encoding="utf-8"))
     return report
-
-
-@app.command()
-def compare(config: ConfigOpt = DEFAULT_CONFIG) -> None:
-    """Write fresh_comparison.json: Luna with Sol on the contracts both read."""
-    s = load_settings(config)
-    set_name = "test_fresh_sample"
-    for m in ("luna", "sol"):
-        if not (RESULTS / f"text_{PROMPT_VERSION}_{m}_{set_name}.json").exists():
-            raise typer.BadParameter(f"{m} has not run on {set_name} with {PROMPT_VERSION}")
-    contracts, pages, texts = _load(s, set_name)
-    runs = {m: _read(f"text_{PROMPT_VERSION}_{m}_{set_name}") for m in ("luna", "sol")}
-    report = {
-        "date": datetime.now(UTC).date().isoformat(),
-        "model": [s.models[m].model for m in runs],
-        "dataset": s.dataset.name,
-        "dataset_revision": s.dataset.revision,
-        "quote_check": QUOTE_CHECK,
-        "scorer": SCORER,
-        "settings": f"Text route, prompt {PROMPT_VERSION}. fully_right: scored contracts where the "
-        "field has no error. without_the_field: scored contracts where null is right. "
-        "sol_minus_luna_95: paired bootstrap by contract, 1000 draws.",
-        "set": set_name,
-        "contracts": len(contracts),
-        "pdf_text": text_coverage(contracts, pages),
-        "fields": compare_models(contracts, texts, runs),
-    }
-    out = RESULTS / "fresh_comparison.json"
-    out.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
-    typer.echo(f"wrote {out}")
 
 
 @app.command()

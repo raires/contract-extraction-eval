@@ -43,7 +43,8 @@ Same schema, same contracts and same scoring for all.
 
 ## Open decisions (Rodrigo)
 
-None. The choice per field was made on 2026-12-23, see `README.md`.
+None. The choice per field was made on 2026-12-23 and confirmed on 2026-12-25, after the second test, see
+`README.md`. The same day Rodrigo decided to stop measuring and not run Sol again.
 
 Decided on 2026-12-22, see `README.md`: fields, what counts as correct, doubtful labels, split,
 sample sizes, pypdf as the parser, and `gpt-6-luna` and `gpt-6.2-sol` through the OpenAI API with
@@ -98,8 +99,8 @@ Commands (`python -m uv` if `uv` is not on PATH):
 - `uv run contracteval run luna|sol [--set dev_rare] [--route image]` prints a cost estimate; `--pay` calls OpenAI.
   Test sets also need `--final`. Run one at a time: the spend cap is safe only inside one process.
 - `uv run contracteval rescore NAME` scores saved answers again with the current scorer, for free.
-- `uv run contracteval compare` compares Luna and Sol on `test_fresh_sample`, for free. It needs a Sol run that does not
-  exist yet. The two older comparison files are rebuilt at commit `f925a1e`, with scorer 1. `scripts/compare_parsers.py` rebuilds the parser comparison.
+- `results/route_comparison.json` and `results/final_comparison.json` are rebuilt at commit `f925a1e`, with scorer 1 and
+  `uv run contracteval compare`. The command is no longer in the current code. `scripts/compare_parsers.py` rebuilds the parser comparison.
 - Record every experiment in `docs/experiments.md`: what worked, what did not, corrections and
   spend before and after. Paid runs add themselves to `results/spend_log.jsonl`.
 - Checks: `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src`,

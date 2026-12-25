@@ -5,9 +5,14 @@ price over OCR plus a text model, and for which fields?
 
 **Answer:** on clean digital PDFs, for none of the seven fields tested. Page images cost more than
 twice as much as the PDF text and found no more. The expensive model cost 17 times more than the cheap
-one, with no measurable gain. The choice is PDF text plus the cheap model at $0.0018 per contract, with
+one, with no measurable gain. The choice is PDF text plus the cheap model at about $0.002 per contract, with
 a person checking four of the seven fields. This does not cover scanned contracts, and a parser read the
 text layer, so no OCR engine was tested. Details under [Choice per field](#choice-per-field).
+
+**Checked again on unseen contracts:** the cheap model later ran once on 226 test contracts that no model had read
+here, with a pass rule committed beforehand. It did not pass: governing law precision fell from 0.99 to 0.94, and half
+of those errors come from a gap in the scorer. The other five fields that could be measured held. Details under
+[Second test](#second-test-on-unseen-contracts-2026-12-25).
 
 Every pipeline is scored per field on [CUAD](https://www.atticusprojectai.org/cuad), a set
 of commercial contracts labelled by legal experts, by The Atticus Project
@@ -28,8 +33,8 @@ uv run contracteval run luna --pay   # calls OpenAI, key in OPENAI_API_KEY
 uv run pytest
 ```
 
-`route_comparison.json` and `final_comparison.json` use the first scorer. To rebuild them, check out `f925a1e`
-and run `uv run contracteval compare`.
+`route_comparison.json` and `final_comparison.json` use the first scorer. The command that builds them,
+`uv run contracteval compare`, is in commit `f925a1e` and is no longer in the current code.
 
 ## Decisions (2026-12-22)
 
@@ -220,7 +225,13 @@ here has the clause, so its precision can only be 0 or undefined.) Sol was to ru
 
 ### Choice per field
 
-Decided by Rodrigo on 2026-12-23, from the first test. The second test does not change it.
+Decided by Rodrigo on 2026-12-23, from the first test, and confirmed on 2026-12-25, after the second. The percentages
+below are from the first test.
+
+Reading the errors of the second test gave no reason to change the fields that have no human review. None of the 12 in
+governing law is a clear misreading. Of the 55 contracts where parties are not fully right, one is a clear miss by
+Luna and two are debatable; the others come from label errors or from two forms of the same name. Rodrigo also decided
+to stop there and not run Sol again, because the first test had shown no gain to confirm.
 
 | Field | Pipeline |
 |---|---|
@@ -242,7 +253,8 @@ The first test cost $3.83 and the second $0.47. The whole project cost $10.59.
 - Removing suffixes makes "X LLC" and "X Limited" the same party.
 - Three governing law labels list something that is not a place, such as a UN convention.
 - The scorer does not treat "United States of America" as "United States", and reads "Republic of China" (Taiwan)
-  as China. Both were found in the second test and left alone, because there are no unseen contracts left to test a fix.
+  as China. Both were found in the second test and left alone, because every test contract has now been used.
+  The 124 dev contracts that no model has read would be a weaker check: their labels helped write the scorer rules.
 - The quote check counts values that their quote does not state, but does not reject them. For expiration dates and
   yes/no fields, code cannot tell whether the value follows from the quote.
 - Each contract ran once per model, so variation between runs was not measured.
