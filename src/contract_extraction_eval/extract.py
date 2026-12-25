@@ -15,7 +15,7 @@ from contract_extraction_eval.normalize import FIELDS, FieldName
 from contract_extraction_eval.scoring import Extraction, quote_in_text
 
 # Change it with every change to SYSTEM: result files carry it.
-PROMPT_VERSION = "v2"
+PROMPT_VERSION = "v3"
 
 SYSTEM = """\
 You extract fields from one commercial contract. The user message is the contract text, taken \
@@ -29,7 +29,8 @@ that differs from the contract by one character is discarded, and the value with
 passage is long, choose a shorter continuous part of it.
 - If the contract does not have the field, return null for both. Never guess.
 - If the value is blank or redacted in the contract, such as "[***]" or "____", even in part, \
-return null for both.
+return null for both. The exception is parties: leave out only the party whose name is blank or \
+redacted and return the others.
 
 Fields:
 - governing_law: the state, province or country whose law governs the contract. Only the name, \

@@ -15,7 +15,10 @@ from contract_extraction_eval.normalize import FIELDS, FieldName, normalize
 from contract_extraction_eval.scoring import Extraction, FieldScore, quote_in_text, score_field
 
 # Result files without this entry were scored with a check that ignored only white space.
-QUOTE_CHECK = "letters and digits, in order"
+QUOTE_CHECK = "letters, digits and decimal points, in order; at least 4"
+# 2 since 2026-12-25: names with parentheses, "party" in a name, blank lines, the quote check above.
+# Files without this entry are version 1; the code for it is at commit f925a1e.
+SCORER = 2
 NOTHING = Extraction(value=None, quote=None)
 
 
@@ -87,6 +90,7 @@ def make_report(
         "prompt": PROMPT_VERSION,
         "model": settings.models[model_name].model,
         "quote_check": QUOTE_CHECK,
+        "scorer": SCORER,
         "provider": "openai responses, store=false",
         "settings": settings.extraction.model_dump(
             mode="json", include={"effort", "max_output_tokens", "max_attempts"}

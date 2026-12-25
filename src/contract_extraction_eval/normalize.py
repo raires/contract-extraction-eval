@@ -46,13 +46,21 @@ _TAIL = re.compile(
 )
 _QUOTED = re.compile(r"[\"“”]([^\"“”]+)[\"“”]")
 _BARE_ALIAS = re.compile(r"(?<=\S)\s*[\"“][^\"“”]*[\"”]\s*$")
+# "Party" alone can be part of a company name, so it counts only in quotes or after "each".
 _ABOUT_PARTIES = re.compile(
-    r"\b(party|parties|collectively|individually|together with|referred to)\b", re.IGNORECASE
+    r"\b(parties|collectively|individually|together with|referred to)\b"
+    r"|^each\b|[\"“”']party\b",
+    re.IGNORECASE,
+)
+# "Dialog (UK) Ltd.": more of the name follows, so the parentheses are not an alias.
+_INSIDE_NAME = re.compile(
+    r"(?<=\w) ?\((?!the |a |an |each |hereinafter|formerly|[dfa]/?[bk]/?a\b)"
+    r"([^()\"“”]{1,30})\)(?=[\s,]*(?!AND |OR )[A-Z])",
 )
 # "and" is what is left of "& Co."
 _SUFFIXES = frozenset(
     {"inc", "incorporated", "corp", "corporation", "co", "company", "llc", "ltd", "limited", "lp"}
-    | {"llp", "plc", "gmbh", "ag", "nv", "bv", "sa", "srl", "spa", "pte", "gie", "and"}
+    | {"llp", "plc", "gmbh", "ag", "nv", "bv", "sa", "srl", "spa", "pte", "pty", "gie", "and"}
 )
 # Blank templates name a party by its role only.
 _NOT_A_NAME = frozenset(
@@ -121,7 +129,7 @@ def _places(text: str) -> frozenset[str]:
 
 def _company(name: str) -> str:
     name = re.sub(r"[.']", "", clean(_ALSO_KNOWN.sub("", name)))
-    words = re.sub(r"[^\w]+", " ", name.replace("&", " and ")).split()
+    words = re.sub(r"[\W_]+", " ", name.replace("&", " and ")).split()
     if words[-3:] == ["sp", "z", "oo"]:  # Polish limited company
         del words[-3:]
     if len(words) > 1 and words[0] == "the":
@@ -132,7 +140,8 @@ def _company(name: str) -> str:
 
 
 def _drop_parentheses(text: str) -> str:
-    """Remove aliases. A list that is wrapped in parentheses as a whole keeps its content."""
+    """Remove aliases, but keep "(UK)" in "Dialog (UK) Ltd.". A list that is wrapped
+    in parentheses as a whole keeps its content."""
     text = text.strip()
     if text.startswith("(") and text.endswith(")"):
         depth = 0
@@ -142,6 +151,7 @@ def _drop_parentheses(text: str) -> str:
                 if i == len(text) - 1:
                     text = text[1:-1]
                 break
+    text = _INSIDE_NAME.sub(r" \1", text)
     while (shorter := re.sub(r"\([^()]*\)", " ", text)) != text:
         text = shorter
     return text.replace("(", " ").replace(")", " ")
@@ -164,6 +174,24 @@ def _companies(text: str) -> frozenset[str]:
         return len(pieces) > 1 and all(any(k.startswith(p) for k in known) for p in pieces if p)
 
     return frozenset({_company(p) for p in parts if not repeats_others(p)} - _NOT_A_NAME)
+
+
+def stated_in(field: FieldName, value: frozenset[str], quote: str) -> bool | None:
+    """Whether the quote itself states the value; None for fields where code cannot tell."""
+    if field == "governing_law":
+        text = clean(quote)
+        names = {name: {name} for name in value}
+        for alias, name in _PLACE_ALIASES.items():
+            names.get(name, set()).add(alias)
+        return all(any(n in text for n in known) for known in names.values())
+    if field == "agreement_date":
+        quote = re.sub(r"(?<=[^\W\d_])(?=\d)", " ", quote)  # PDF text such as "as of1 August 2019"
+        days = [parse_date(v) for v in value]
+        return all(day is not None and date_is_written(day, quote) for day in days)
+    if field == "parties":
+        text = re.sub(r"[\W_]+", "", clean(quote).replace("&", "and"))
+        return all(name.replace(" ", "") in text for name in value)
+    return None
 
 
 def normalize(field: FieldName, text: str | None) -> frozenset[str]:

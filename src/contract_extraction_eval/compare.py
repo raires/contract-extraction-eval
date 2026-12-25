@@ -1,4 +1,4 @@
-"""Compare finished runs: text with images on dev, and Luna with Sol on test. No model is called."""
+"""Compare finished runs of Luna and Sol on the same contracts. No model is called."""
 
 from __future__ import annotations
 
@@ -13,9 +13,6 @@ from contract_extraction_eval.scoring import Extraction, FieldScore, quote_in_te
 
 Report = dict[str, Any]  # a file written by `run` or `rescore`
 Metric = Callable[[FieldScore], float | None]
-
-# Left out of one extra parties score, chosen after seeing the test results.
-OUTLIER = "GWG HOLDINGS"
 
 
 def paired_change(
@@ -52,23 +49,6 @@ def contract_scores(
     ]
 
 
-def compare_routes(
-    contracts: list[Contract], texts: dict[str, str], runs: dict[str, Report]
-) -> dict[str, object]:
-    """`runs` has text_strict, text_loose, image_strict and image_loose, of one model."""
-    counts = ("precision", "recall", "invented", "quote_rejected")
-    fields: dict[str, object] = {}
-    for field in FIELDS:
-        text, image = (
-            contract_scores(contracts, texts, runs[f"{route}_loose"], field)
-            for route in ("text", "image")
-        )
-        fields[field] = {
-            name: {k: run["fields"][field][k] for k in counts} for name, run in runs.items()
-        } | {"recall_change_95": paired_change(text, image, lambda s: s.recall)}
-    return fields
-
-
 def compare_models(
     contracts: list[Contract], texts: dict[str, str], runs: dict[str, Report]
 ) -> dict[str, object]:
@@ -88,12 +68,6 @@ def compare_models(
             "precision_sol_minus_luna_95": paired_change(luna, sol, lambda s: s.precision),
             "recall_sol_minus_luna_95": paired_change(luna, sol, lambda s: s.recall),
         }
-        kept = [i for i, c in enumerate(contracts) if not c.id.startswith(OUTLIER)]
-        if field == "parties" and len(kept) < len(contracts):
-            rest = {m: total([x[i] for i in kept]) for m, x in scores.items()}
-            row["without_gwg"] = {
-                m: {"precision": s.precision, "recall": s.recall} for m, s in rest.items()
-            }
         fields[field] = row
     return fields
 

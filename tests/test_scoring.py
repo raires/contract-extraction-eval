@@ -21,9 +21,9 @@ def score(field, answer, value, quote=LAW, spans=("some span",)):
     ("answer", "spans", "value", "expected"),
     [
         ("New York", ("x",), "State of New York", {"present": 1, "tp": 1}),
-        ("New York", ("x",), "Texas", {"present": 1, "fp": 1, "fn": 1}),
+        ("New York", ("x",), "Texas", {"present": 1, "fp": 1, "fn": 1, "not_in_quote": 1}),
         ("New York", ("x",), None, {"present": 1, "fn": 1}),
-        ("", (), "Texas", {"fp": 1, "invented": 1}),
+        ("", (), "Texas", {"fp": 1, "invented": 1, "not_in_quote": 1}),
         ("", (), None, {"tn": 1}),
     ],
 )
@@ -40,20 +40,34 @@ def test_value_without_a_valid_quote_is_rejected_and_counted():
 def test_quote_ignores_case_spaces_and_punctuation():
     assert quote_in_text("New York. Dated", TEXT)
     assert quote_in_text("laws of new york; dated May 8 2014", TEXT)
-    assert quote_in_text("a\u037e b", "A; B")  # the Greek question mark looks like a semicolon
+    assert quote_in_text(
+        "acme\u037e zed", "Acme; Zed"
+    )  # the Greek question mark looks like a semicolon
     assert not quote_in_text("laws of York", TEXT)  # a skipped word
     assert not quote_in_text("May 9, 2014", TEXT)
     assert not quote_in_text(" ... ", TEXT)
 
 
+def test_quote_keeps_decimal_points_and_needs_a_minimum_length():
+    assert quote_in_text("a fee of 1.5 percent", "a fee of 1.5 percent.")
+    assert not quote_in_text("a fee of 1.5 percent", "a fee of 15 percent")
+    assert quote_in_text("dated 5.8.2014.", "Dated 5.8.2014")
+    assert not quote_in_text("by A", TEXT)
+
+
+def test_value_that_the_quote_does_not_state_is_counted_but_scored():
+    got = score("governing_law", "New York", "New York", "This Agreement is governed by")
+    assert (got.tp, got.quote_rejected, got.not_in_quote) == (1, 0, 1)
+
+
 def test_doubtful_label_is_left_out():
-    assert score("governing_law", "", "Texas") == FieldScore(doubtful=1)
+    assert score("governing_law", "", "Texas") == FieldScore(doubtful=1, not_in_quote=1)
 
 
 def test_redacted_date_expects_null():
     assert score("agreement_date", "[]/[]/2020", None) == FieldScore(contracts=1, tn=1, redacted=1)
     assert score("agreement_date", "[]/[]/2020", "2020-05-08") == FieldScore(
-        contracts=1, fp=1, invented=1, redacted=1, redacted_filled=1
+        contracts=1, fp=1, invented=1, redacted=1, redacted_filled=1, not_in_quote=1
     )
 
 

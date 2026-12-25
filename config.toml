@@ -14,6 +14,8 @@ seed = 20261222
 dev_share = 0.3333
 dev_sample = 40
 test_sample = 100
+# Drawn from the test contracts that are in neither test_sample nor the extra set.
+test_fresh_sample = 75  # what fits under spend_cap_usd with the expensive model
 # Every contract that has this field and is outside the sample goes to a separate extra set.
 rare_field = "most_favored_nation"
 

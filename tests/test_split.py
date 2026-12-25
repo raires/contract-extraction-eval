@@ -13,6 +13,7 @@ CONFIG = SplitConfig(
     dev_share=0.3333,
     dev_sample=5,
     test_sample=10,
+    test_fresh_sample=3,
     rare_field="most_favored_nation",
 )
 
@@ -64,3 +65,7 @@ def test_rare_set_is_outside_the_sample(contracts):
     rare = {c.id for c in contracts if c.labels["most_favored_nation"].status == "present"}
     assert set(split.test_rare) == (rare & set(split.test)) - set(split.test_sample)
     assert set(split.test_sample) <= set(split.test) and len(split.test_sample) == 10
+    used = set(split.test_sample) | set(split.test_rare)
+    assert set(split.test_fresh) == set(split.test) - used and not rare & set(split.test_fresh)
+    assert set(split.test_fresh_sample) <= set(split.test_fresh)
+    assert len(split.test_fresh_sample) == 3

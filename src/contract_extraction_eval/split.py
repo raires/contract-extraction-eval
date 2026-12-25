@@ -13,7 +13,8 @@ from contract_extraction_eval.data import Contract
 
 
 class Split(BaseModel):
-    """Contract ids. `*_rare` are outside the samples and are reported as a separate set."""
+    """Contract ids. `*_rare` are outside the samples and are reported as a separate set.
+    `test_fresh` is the rest of test, none of it with the rare field."""
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -25,6 +26,8 @@ class Split(BaseModel):
     test_sample: list[str]
     dev_rare: list[str]
     test_rare: list[str]
+    test_fresh: list[str]
+    test_fresh_sample: list[str]
 
 
 def filer(contract_id: str) -> str:
@@ -70,6 +73,7 @@ def make_split(contracts: list[Contract], config: SplitConfig, revision: str) ->
 
     dev_sample, dev_rare = pick(dev, config.dev_sample)
     test_sample, test_rare = pick(test, config.test_sample)
+    test_fresh = sorted({c.id for c in test} - {*test_sample, *test_rare})
     return Split(
         dataset_revision=revision,
         seed=config.seed,
@@ -79,4 +83,6 @@ def make_split(contracts: list[Contract], config: SplitConfig, revision: str) ->
         test_sample=test_sample,
         dev_rare=dev_rare,
         test_rare=test_rare,
+        test_fresh=test_fresh,
+        test_fresh_sample=sorted(rng.sample(test_fresh, config.test_fresh_sample)),
     )

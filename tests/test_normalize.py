@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from contract_extraction_eval.normalize import date_is_written, normalize, parse_date
+from contract_extraction_eval.normalize import date_is_written, normalize, parse_date, stated_in
 
 
 @pytest.mark.parametrize(
@@ -85,6 +85,20 @@ def test_different_places():
         ("Jaguar, Inc. and its affiliates", {"jaguar"}),
         ("Merck & Co., Inc.; Telco Pte, Ltd.; Merck and Telco Pte, Ltd.", {"merck", "telco"}),
         ('Stremick\'s Foods, LLC ("Heritage"); Franchisee', {"stremicks foods"}),
+        (
+            'DATEC (PNG) LIMITED ("Datec"); Telia AB (publ); Acme Inc.',
+            {"datec png", "telia ab", "acme"},
+        ),
+        (
+            "Dialog Semiconductor (UK) Ltd.; Dynamic (Pty) Ltd",
+            {"dialog semiconductor uk", "dynamic"},
+        ),
+        (
+            "Acme (the Company) Holdings; Votocast (dba newkleus) Inc.",
+            {"acme holdings", "votocast"},
+        ),
+        ('Party City Corp.; each a "Party"; Zed Inc.', {"party city", "zed"}),
+        ("Acme Inc.; ______________ (“you”)", {"acme"}),
     ],
 )
 def test_parties(text, names):
@@ -94,3 +108,25 @@ def test_parties(text, names):
 def test_yes_no():
     assert normalize("cap_on_liability", "No") == normalize("cap_on_liability", None) == set()
     assert normalize("cap_on_liability", "Yes") == {"yes"}
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "quote", "stated"),
+    [
+        ("governing_law", "China", "governed by PRC Laws.", True),
+        ("governing_law", "Ohio", "governed by the laws of Texas", False),
+        ("agreement_date", "2019-08-01", "effective as of1 August 2019", True),
+        ("agreement_date", "2019-08-01", "2 August 2019", False),
+        (
+            "parties",
+            "AT&T Corp.; Dialog (UK) Ltd.",
+            "between AT&T Corp. and Dialog (UK) Ltd.",
+            True,
+        ),
+        ("parties", "Acme Inc.; Zed LLC", "Acme Inc.", False),
+        ("expiration_date", "2019-08-01", "five years", None),
+        ("cap_on_liability", "Yes", "anything", None),
+    ],
+)
+def test_stated_in(field, value, quote, stated):
+    assert stated_in(field, normalize(field, value), quote) is stated

@@ -174,6 +174,36 @@ field, pages without text, test labels used to write the name rules, and limits 
 
 **Decision (Rodrigo, 2026-12-23):** the text route with Luna, with human review where `README.md` says so.
 
+## Round 5: fixes, then a second test on unseen contracts
+
+### Plan, written and committed before the run
+
+Known limits of the scorer, the quote check and the prompt were fixed (Rodrigo, 2026-12-25). Scoring the
+same 100 contracts again would prove nothing, because their errors had been read. The new measurement uses
+the 226 test contracts that were never sent to a model (`test_fresh` in `data/split.json`).
+
+| Fix | Before | Now |
+|---|---|---|
+| Scorer | "Dialog (UK) Ltd." lost "UK" | Parentheses inside a name are kept |
+| Scorer | A company with "party" in its name was dropped | Dropped only in phrases about the parties |
+| Scorer | A blank line in a label counted as a party | Ignored |
+| Quote check | "1.5" matched "15" | Decimal points have to match |
+| Quote check | Any length | At least 4 letters and digits |
+| Quote check | Did not look at the value | Counts values that their quote does not state (`not_in_quote`), for governing law, agreement date and parties. They are still scored |
+| Prompt v3 | One blank party name removed all the parties | Only the blank one is left out |
+
+- The rules were written from dev labels. The problems themselves were known from all the labels and, for the
+  prompt, from errors of the first test.
+- One Luna run on dev checked prompt v3. No field got clearly worse, and nothing was tuned after it.
+- Code, prompt and sets are frozen in the commit that adds this text. Luna runs once on the 226 contracts.
+- **Rule for Sol:** it runs only if Luna holds up, which means that in no field the whole 95% interval of
+  precision or recall is below the value of the first test, and that at most 5% of the outputs are invalid.
+- Sol gets a fixed random sample of 75 of the 226 (`test_fresh_sample`), because 100 would pass the spend
+  cap of $14. Both models are compared on those 75.
+- 33 of the 226 share a company with a contract of the first test.
+- No contract of the 226 has a most favored nation clause, since all of those were already used. For that
+  field the run only shows invented values.
+
 ## Labels that look wrong
 
 Checked in the contract text. The labels were **not** changed: fixing them only where a model

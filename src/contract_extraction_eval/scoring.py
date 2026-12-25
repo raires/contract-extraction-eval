@@ -10,7 +10,7 @@ from functools import lru_cache
 from pydantic import BaseModel, ConfigDict
 
 from contract_extraction_eval.data import Label
-from contract_extraction_eval.normalize import YES_NO_FIELDS, FieldName, clean, normalize
+from contract_extraction_eval.normalize import YES_NO_FIELDS, FieldName, clean, normalize, stated_in
 
 
 class Extraction(BaseModel):
@@ -37,6 +37,7 @@ class FieldScore(BaseModel):
     redacted_filled: int = 0  # part of `invented`
     doubtful: int = 0
     quote_rejected: int = 0  # over all contracts, doubtful ones included
+    not_in_quote: int = 0  # accepted values that a valid quote does not state; still scored
     computed: int = 0  # expiration dates the contract does not spell out
     computed_right: int = 0  # part of `tp`
     quote_overlap: int = 0  # yes/no only: right answers whose quote matches a labelled span
@@ -53,15 +54,20 @@ class FieldScore(BaseModel):
         return self.tp / (self.tp + self.fn) if self.tp + self.fn else None
 
 
+MIN_QUOTE = 4  # letters and digits; a shorter quote is found in almost any contract
+
+
 def quote_in_text(quote: str | None, text: str) -> bool:
-    """The same letters and digits in the same order; case, spaces and punctuation are ignored."""
+    """The same letters and digits in the same order. Case, spaces and punctuation are ignored,
+    except the point of a decimal number: "1.5" is not "15"."""
     letters = _letters_and_digits(quote or "")
-    return bool(letters) and letters in _letters_and_digits(text)
+    return len(letters) >= MIN_QUOTE and letters in _letters_and_digits(text)
 
 
 @lru_cache(maxsize=4096)  # each contract is searched once per field, and once per page
 def _letters_and_digits(text: str) -> str:
-    return "".join(c for c in unicodedata.normalize("NFKC", text).lower() if c.isalnum())
+    text = unicodedata.normalize("NFKC", text).lower()
+    return re.sub(r"(?!(?<=\d)\.(?=\d))[\W_]", "", text)
 
 
 def spans_overlap(quote: str, spans: tuple[str, ...]) -> bool:
@@ -90,6 +96,8 @@ def score_field(
         if got and not quote_in_text(extraction.quote, texts[contract_id]):
             s.quote_rejected += 1
             got = frozenset()
+        elif got and stated_in(field, got, extraction.quote or "") is False:
+            s.not_in_quote += 1
         if label.status == "doubtful":
             s.doubtful += 1
             continue

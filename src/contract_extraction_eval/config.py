@@ -30,6 +30,7 @@ class SplitConfig(_Frozen):
     dev_share: float
     dev_sample: int
     test_sample: int
+    test_fresh_sample: int
     rare_field: FieldName
 
 
