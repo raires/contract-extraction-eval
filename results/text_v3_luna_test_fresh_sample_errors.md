@@ -1,0 +1,342 @@
+# Errors to read
+
+---
+
+## governing law
+
+- **wrong** MARSHALLHOLDINGSINTERNATIONAL,INC_04_14_2004-EX-10.15-ENDORSEMENT AGREEMENT
+  - label: nevada
+  - model: Nevada; United States of America
+  - model quote (page 3): “shall be governed by the laws of the State of Nevada, and the United States of America”
+  - labelled text: “This Agreement was negotiated and is being contracted” | “for in Nevada, and shall be governed by the laws of the State of Nevada, and the United States of America, notwithstanding any conflict-of-law provision to the contrary.”
+- **wrong** ROCKYMOUNTAINCHOCOLATEFACTORY,INC_12_23_2019-EX-10.2-STRATEGIC ALLIANCE AGREEMENT
+  - label: new york
+  - model: New York; Delaware
+  - model quote (page 31): “This Agreement shall be governed and construed in accordance with the laws of the State of New York applicable to contracts made and wholly performed within such state, except for matters directly within the purview of the DGCL, which shall be governed by the DGCL.”
+  - labelled text: “This Joinder Agreement and the rights of the parties hereto shall be governed by and construed in accordance with the laws of the State of New York applicable to contracts made and to be performed therein.” | “This Agreement shall be governed and construed in accordance with the laws of the State of New York applicable to contracts made and wholly performed within such state, except for matters directly within the purview of the DGCL, which shall be governed by the DGCL.”
+- **wrong** RareElementResourcesLtd_20171019_SC 13D_EX-99.4_10897534_EX-99.4_Intellectual Property Agreement
+  - label: new york
+  - model: New York; United States of America
+  - model quote (page 12): “This IP Agreement will be construed in accordance with the substantive laws of the state of New York and of the United States of America.”
+  - labelled text: “This IP Agreement will be construed in accordance with the substantive laws of the state of New York and of the United States of America.”
+- **wrong** VERTICALNETINC_04_01_2002-EX-10.19-MAINTENANCE AND SUPPORT AGREEMENT
+  - label: pennsylvania
+  - model: United States of America; Pennsylvania
+  - model quote (page 11): “governed by the laws of the United States of America and of the Commonwealth of Pennsylvania”
+  - labelled text: “This Agreement and performance under this Agreement shall be governed by the laws of the United States of America and of the Commonwealth of Pennsylvania as applied to agreements entered into and to be performed entirely within Pennsylvania between Pennsylvania residents, excluding its conflicts of law provisions.”
+
+---
+
+## agreement date
+
+- **wrong** ETELOS,INC_03_09_2004-EX-10.8-DISTRIBUTOR AGREEMENT
+  - label: 1998-07-07
+  - model: 1998-07-01
+  - model quote (page 1): “This Agreement is effective 7/1/98 (“Effective Date”)”
+  - labelled text: “7/7/98”
+- **invented** HOSPITALITYINVESTORSTRUST,INC_04_07_2014-EX-10.26-FRANCHISE AGREEMENT
+  - label: null (absent)
+  - model: 2014-03-21
+  - model quote (page 35): “Effective Date: March 21, 2014 (closing date)”
+  - labelled text: (none)
+- **invented** INKTOMICORP_06_08_1998-EX-10.14-SOFTWARE HOSTING AGREEMENT
+  - label: null (absent)
+  - model: 1997-07-27
+  - model quote (page 11): “July 24 7/27 Date: ____________________, 1997 Date: ____________________, 1997”
+  - labelled text: (none)
+- **wrong** LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT
+  - label: 1999-07-07
+  - model: 1999-09-07
+  - model quote (page 1): “this 7th day of September, 1999.”
+  - labelled text: “7th day of September, 1999.”
+- **invented** LOYALTYPOINTINC_11_16_2004-EX-10.2-RESELLER AGREEMENT
+  - label: null (absent)
+  - model: 2004-08-01
+  - model quote (page 1): “This Agreement is effective as of August 1, 2004, (the "Effective Date")”
+  - labelled text: (none)
+- **wrong** PareteumCorp_20081001_8-K_EX-99.1_2654808_EX-99.1_Hosting Agreement
+  - label: 2008-09-18
+  - model: 2008-09-17
+  - model quote (page 30): “Signed in September 17, 2008”
+  - labelled text: “18/9/2008”
+
+---
+
+## expiration date
+
+- **missed** 2ThemartComInc_19990826_10-12G_EX-10.10_6700288_EX-10.10_Co-Branding Agreement_ Agency Agreement
+  - label: 2000-06-21, computed
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “The term of this Agreement shall continue for one (1) year following the Launch Date, unless earlier terminated as provided herein.”
+- **missed** COOLTECHNOLOGIES,INC_10_25_2017-EX-10.71-Strategic Alliance Agreement
+  - label: 2022-05-26, computed
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “This Agreement shall be effective as of the date first set forth above and, shall expire on the later of (i) five (5) years from the date hereof, or (ii) with respect to any projects identified in any contract for which VET TECH is billing the client directly, upon the completion of COOL TECH's Services and receipt of payment by COOL TECH from VET TECH for said services.”
+- **wrong** ETELOS,INC_03_09_2004-EX-10.8-DISTRIBUTOR AGREEMENT
+  - label: perpetual
+  - model: 1999-07-01
+  - model quote (page 6): “The terms of this Agreement shall be one year from the effective date”
+  - labelled text: “The terms of this Agreement shall be one year from the effective date and will be automatically renewed on each anniversary of the effective date, for a renewal term of one year unless either party provides written notification of its intention not to renew this Agreement at least one month prior to the expiration of the initial or any renewal terms.” | “Distributor's appointment is for a term of one year from the Effective Date, renewable automatically unless terminated under Section 18”
+- **invented** MSCIINC_02_28_2008-EX-10.10-
+  - label: null (absent)
+  - model: perpetual
+  - model quote (page 2): “a non-exclusive, perpetual, irrevocable”
+  - labelled text: (none)
+- **missed** PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT 
+  - label: perpetual
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “This Agreement shall commence on the Effective Date and, subject to earlier termination in accordance with the provisions of Section 16, shall continue in force for a period being the longer of fifteen (15) years from first Commercial Launch of the Product in the Territory or until the expiration of the last valid claim in the PPI Patents covering the Product in any country of the Territory (the " [...]”
+- **missed** PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2
+  - label: perpetual
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “Unless otherwise provided herein, this Agreement will commence on the Effective Date and continue through the completion or termination of Developer's services and work product as mutually agreed upon between the Parties (the Project).”
+- **invented** ReynoldsConsumerProductsInc_20200121_S-1A_EX-10.22_11948918_EX-10.22_Service Agreement
+  - label: null (redacted)
+  - model: 2021-02-04
+  - model quote (page 11): “shall continue until 12 months following the Commencement Date”
+  - labelled text: “With respect to each of the Services, the term thereof will be for a period commencing as of the date hereof, unless a different date is specified as the commencement date for any applicable Service on Exhibit A or Exhibit B (either, a "Commencement Date"), and shall continue until 12 months following the Commencement Date unless (i) such other date as is specified as the termination date for any  [...]”
+- **invented** TALLGRASSENERGY,LP_02_20_2020-EX-99.26-JOINT FILING AGREEMENT
+  - label: null (absent)
+  - model: perpetual
+  - model quote (page 1): “This Agreement shall remain in full force and effect until revoked by any party hereto in a signed writing provided to each other party hereto, and then only with respect to such revoking party.”
+  - labelled text: (none)
+- **invented** TRANSPHORM,INC_02_14_2020-EX-10.12(1)-JOINT VENTURE AGREEMENT
+  - label: null (absent)
+  - model: perpetual
+  - model quote (page 19): “After the Effective Date, this Agreement may be terminated on the date that the first of the following shall occur:”
+  - labelled text: (none)
+
+---
+
+## parties
+
+- **wrong** CURAEGISTECHNOLOGIES,INC_05_26_2010-EX-1-CORPORATE SPONSORSHIP AGREEMENT
+  - label: phoenix performance; torevic
+  - model: Phoenix Performance, LLC; Torvec Inc.
+  - model quote (page 1): “Phoenix Performance, LLC, 481 Schuylkill Road, Phoenixville, PA 19460 (“Vendor”) and Torvec Inc..”
+  - labelled text: “Phoenix Performance, LLC” | “Vendor” | “Torvec” | “Torvec Inc.”
+- **wrong** CybergyHoldingsInc_20140520_10-Q_EX-10.27_8605784_EX-10.27_Affiliate Agreement
+  - label: birch first global investments; mount kowledge holdings
+  - model: Birch First Global Investments Inc.; Mount Knowledge Holdings Inc.
+  - model quote (page 1): “Birch First Global Investments Inc. And Mount Knowledge Holdings Inc.”
+  - labelled text: “MOUNT KNOWLEDGE HOLDINGS INC.” | “Company” | “MA” | “Marketing Affiliate” | “BIRCH FIRST GLOBAL INVESTMENTS INC.”
+- **wrong** DYNAMEXINC_06_06_1996-EX-10.4-TRANSPORTATION SERVICES AGREEMENT
+  - label: parcelway courier systems canada ltd a subsidiary of dynamex; purolator courier
+  - model: Purolator Courier Ltd.; Parcelway Courier Systems Canada Ltd.
+  - model quote (page 1): “PUROLATOR COURIER LTD. ("Purolator") - and - PARCELWAY COURIER SYSTEMS CANADA LTD.”
+  - labelled text: “Purolator” | “PARCELWAY COURIER SYSTEMS CANADA LTD.” | “Dynamex” | “PUROLATOR COURIER LTD.” | “a subsidiary of Dynamex Inc.”
+- **wrong** GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.8_11951679_EX-10.8_Service Agreement
+  - label: constellation newenergy; hof village; hofv and or pfhof and constellation; national football museum
+  - model: HOF Village, LLC; National Football Museum, Inc., d/b/a Pro Football Hall of Fame; Constellation NewEnergy, Inc.
+  - model quote (page 1): “HOF Village, LLC, a Delaware limited liability company (“HOFV”), National Football Museum, Inc., d/b/a Pro Football Hall of Fame, an Ohio corporation (“PFHOF” and, together with HOFV, the “HOF Entities”) and Constellation NewEnergy, Inc., a Delaware corporation”
+  - labelled text: “HOFV and/or PFHOF, on the one hand, and Constellation, on the other hand, are referred to herein as a "Party" and, collectively, as the "Parties".” | “("PFHOF" and, together with HOFV, the "HOF Entities"” | “on behalf of itself and its retail affiliates and subsidiaries (collectively, "Constellation")” | “HOF Village, LLC” | “Constellation NewEnergy, Inc.” | “HOFV” | “National Football Museum, Inc., d/b/a Pro Football Hall of Fame”
+- **wrong** HOLIDAYRVSUPERSTORESINC_04_15_2002-EX-10.13-ENDORSEMENT AGREEMENT
+  - label: affinity group; company and agi; holiday rv superstores
+  - model: Holiday RV Superstores, Inc.; Affinity Group, Inc.
+  - model quote (page 1): “between Holiday RV Superstores, Inc., d/b/a Recreation USA (the "Company"), a Delaware corporation having its principal office at 200 East Broward Boulevard, Suite 920, Ft. Lauderdale, Florida 33301, and Affinity Group, Inc. ("AGI")”
+  - labelled text: “Affinity Group, Inc.” | “d/b/a Recreation USA” | “(each a "Party" and collectively the "Parties").” | “Company” | “AGI” | “Holiday RV Superstores, Inc.”
+- **wrong** HOSPITALITYINVESTORSTRUST,INC_04_07_2014-EX-10.26-FRANCHISE AGREEMENT
+  - label: homewood suites franchise
+  - model: ARC HOSPITALITY TRS STRATFORD LLC; HOMEWOOD SUITES FRANCHISE LLC
+  - model quote (page 37): “ARC HOSPITALITY TRS STRATFORD LLC, a Delaware limited liability corn an HOMEWOOD SUITES FRANCHISE LLC, a Delaware limited liability company”
+  - labelled text: “"we," "us," "our" or "Franchisor"” | “Homewood Suites Franchise LLC” | “We and you may collectively be referred to as the "Parties."” | “Franchisee” | “"you," "your" or "Franchisee"”
+- **wrong** INTERNATIONALFASTFOODCORP_04_04_1997-EX-99-FRANCHISE AGREEMENT
+  - label: burger king; international fast food; international fast food polska sp zo0
+  - model: Burger King Corporation; International Fast Food Polska Sp ZO.O; International Fast Food Corporation
+  - model quote (page 25): “BURGER KING CORPORATION By: /S/ Mark Gerasi ---------------------------------- Vice President Attest: /S/ Kim A. Goodhard ---------------------------------- Assistant Secretary (Corporate Seal) INTERNATIONAL FAST FOOD POLSKA SP ZO.O (the "Franchisee") By: /S/ Mitchell Rubinson ---------------------------------- Name: Mitchell Rubinson -------------------------------- Position: President ---------- [...]”
+  - labelled text: “collectively, the "Principals" and individually, a "Principal"” | “INTERNATIONAL FAST FOOD CORPORATION” | “BKC” | “INTERNATIONAL FAST FOOD POLSKA SP ZO.0” | “The party or parties specified as the Principals on SCHEDULE 1 attached hereto” | “Franchisee” | “BURGER KING CORPORATION” | “The party specified as the Franchisee on SCHEDULE 1 attached hereto”
+- **wrong** MEDALISTDIVERSIFIEDREIT,INC_05_18_2020-EX-10.1-CONSULTING AGREEMENT
+  - label: consultant; gunston consulting; medalist diversified reit
+  - model: Gunston Consulting, LLC; Medalist Diversified REIT, Inc.
+  - model quote (page 1): “between Gunston Consulting, LLC (“CONSULTANT”), a Virginia limited liability company, and Medalist Diversified REIT, Inc.”
+  - labelled text: “Medalist Diversified REIT, Inc.” | “REIT” | “Company” | “Gunston Consulting, LLC” | “CONSULTANT” | “collectively the "Parties."”
+- **wrong** MERITLIFEINSURANCECO_06_19_2020-EX-10.(XIV)-MASTER SERVICES AGREEMENT
+  - label: clear capital; radial spark
+  - model: RadialSpark, LLC; Clear Capital
+  - model quote (page 2): “between Clear Capital (the "Company") and RadialSpark, LLC (the "Contractor").”
+  - labelled text: “RadialSpark, LLC” | “Clear Capital” | “Contractor” | “Company”
+- **wrong** MOELIS_CO_03_24_2014-EX-10.19-STRATEGIC ALLIANCE AGREEMENT
+  - label: moelis and company holdings; moelis and company holdings gp; smbcnikko securities; sumitomo mitsui banking
+  - model: Sumitomo Mitsui Banking Corporation; SMBC Nikko Securities Inc.; Moelis & Company Holdings LP; Moelis & Company Holdings GP LLC
+  - model quote (page 8): “Sumitomo Mitsui Banking Corporation (“SMBC”), a Japanese corporation with its head office at 1-2, Marunouchi 1-chome, Chiyoda-ku, Tokyo 100-0006, Japan and its subsidiary SMBC Nikko Securities Inc. (“Nikko” and together with SMBC, “SMBC/Nikko”), a Japanese corporation with its head office at 3-1, Marunouchi 3-chome, Chiyoda-ku, Tokyo 100-8325, Japan, on the one hand, and Moelis & Company Holdings  [...]”
+  - labelled text: “Moelis & Company Holdings GP LLC” | “"Moelis General Partner", and together with Moelis Holdings, the "Moelis Entities"” | “Sumitomo Mitsui Banking Corporation” | “SMBC Nikko Securities Inc.” | “SMBC, Nikko, Moelis Holdings and Moelis General Partner are each referred to herein as a "party" and collectively referred to as the "parties” | “Moelis & Company Holdings LP” | “Moelis Holdings” | “SMBC” | “"Nikko" and together with SMBC, "SMBC/Nikko"”
+- **wrong** NELNETINC_04_08_2020-EX-1-JOINT FILING AGREEMENT
+  - label: shelby j butterfield
+  - model: Shelby J. Butterfield; BUTTERFIELD FAMILY TRUST
+  - model quote (page 1): “Shelby J. Butterfield BUTTERFIELD FAMILY TRUST”
+  - labelled text: “Co-Trustee” | “Shelby J. Butterfield”
+- **wrong** NUVEEN - REMARKETING AGREEMENT
+  - label: nuveen amt free municipal credit income fund; nuveen fund advisors; nuveen investments
+  - model: Nuveen AMT-Free Municipal Credit Income Fund; Nuveen Fund Advisors, LLC
+  - model quote (page 4): “This REMARKETING AGREEMENT, dated as of [●] (this “Agreement”), by and among Nuveen AMT-Free Municipal Credit Income Fund, a closed-end investment company organized as a Massachusetts business trust (the “Fund”), Nuveen Fund Advisors, LLC, a registered investment adviser and wholly-owned subsidiary of Nuveen Investments, Inc. (the “Investment Adviser”), and [●] (the “Remarketing Agent”).”
+  - labelled text: “Fund” | “Nuveen Fund Advisors, LLC” | “Nuveen AMT-Free Municipal Credit Income Fund” | “[●]” | “Investment Adviser” | “Remarketing Agent”
+- **wrong** NlsPharmaceuticsLtd_20200228_F-1_EX-10.14_12029046_EX-10.14_Development Agreement
+  - label: eurofarma laboratorios; nls 1 pharma
+  - model: NLS-1 Pharma AG; Eurofarma Laboratórios S.A.
+  - model quote (page 1): “NLS-1 Pharma AG Alter Postplatz 2 6370 Stans Switzerland “Licensor” / “NLS” and Eurofarma Laboratórios S.A.”
+  - labelled text: “(Licensor and Licensee each a ʺPartyʺ collectively the ʺPartiesʺ)” | “"Licensee" / "Eurofarma"” | “NLS-1 Pharma AG” | “Eurofarma Laboratórios S.A.” | “"Licensor" / "NLS"”
+- **wrong** PcquoteComInc_19990721_S-1A_EX-10.11_6377149_EX-10.11_Co-Branding Agreement1
+  - label: ab wately; pc quote
+  - model: PC Quote, Inc.; A.B. Watley, Inc.
+  - model quote (page 6): “PC QUOTE, INC. AND A.B. WATLEY, INC.”
+  - labelled text: “PCQ” | “PC QUOTE, INC.” | “ABW” | “AB Wately, Inc.” | “This agreement shall apply to said ABW and all of its subsidiaries and related companies.”
+- **wrong** PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2
+  - label: dot com; pelican delivers
+  - model: DOT COM LLC, OBA Seattle Software Developers; Pelican Delivers Inc.
+  - model quote (page 1): “DOT COM LLC, OBA Seattle Software Developers, a Delaware limited liability company (Developer ), and (Client) Pelican Delivers Inc.”
+  - labelled text: “Client” | “(Developer and Client are individually referred to herein as a Party, and collectively as the Parties” | “Developer” | “Pelican Delivers Inc.” | “DOT COM LLC, OBA Seattle Software Developers”
+- **wrong** ScansourceInc_20190509_10-Q_EX-10.2_11661422_EX-10.2_Distributor Agreement
+  - label: scansource inc scansource latin america inc scansource brazil distribuidora de technologias ltda scansource brazil scansource de mexico s de rl de cv; zebra technologies international llc zebra technologies do brasil comércio de produtos de informåtica ltda xplore technologies corporation of america
+  - model: Zebra Technologies International, LLC; Zebra Technologies do Brasil - Comércio de Produtos de Informåtica Ltda.; Xplore Technologies Corporation of America; ScanSource, Inc.; ScanSource Latin America, Inc.; ScanSource Brazil Distribuidora de Technologias, Ltda.; SCANSOURCE DE MEXICO S. DE R.L. DE C.V.
+  - model quote (page 1): “Zebra Technologies International, LLC, with an office at 3 Overlook Point, Lincolnshire IL 60069 (“Zebra”); Zebra Technologies do Brasil - Comércio de Produtos de Informåtica Ltda., a company incorporated and organized under the laws of Brazil, with offices at Av. Magalhäes de Castro, 4800, sala 72-A, Cidade Jardim, CEP 05676-120, Säo Paulo, sp ("Zebra Brazil") Xplore Technologies Corporation of A [...]”
+  - labelled text: “ScanSource Brazil Distribuidora de Technologias, Ltda.” | “"Zebra" and the "Distributor" are referred to collectively as 'Parties" and individually as a "Party".” | “ScanSource Brazil” | “SCANSOURCE DE MEXICO S. DE R.L. DE C.V.” | “ScanSource, Inc.” | “(Collectively "Distributor')” | “collectively "Zebra"” | “Zebra Technologies do Brasil - Comércio de Produtos de Informåtica Ltda.” | “Zebra Technologies International, LLC” | “ScanSource” | “Xplore Technologies Corporation of America” | “ScanSource Mexico” | “ScanSource Latin America” | “ScanSource Latin America, Inc.” | “Zebra” | “Xplore” | “Zebra Brazil”
+- **wrong** SouthernStarEnergyInc_20051202_SB-2A_EX-9_801890_EX-9_Affiliate Agreement
+  - label: element 5; software publishers; web site owners
+  - model: element 5 GmbH
+  - model quote (page 1): “element 5 GmbH, Vogelsanger Strasse 78, 50823 Cologne, Germany”
+  - labelled text: “Software Publishers” | “element 5 GmbH, Vogelsanger Strasse 78, 50823 Cologne, Germany and its subsidiaries (together hereafter, "element 5")” | “Web site owners (hereafter, "Affiliates")” | “who wish to make use of the additional service provided by element 5 (hereafter, "Affiliate Management"”
+- **wrong** TALLGRASSENERGY,LP_02_20_2020-EX-99.26-JOINT FILING AGREEMENT
+  - label: bia gp; bip holdings manager; blackstone holdings iii; blackstone infrastructure associates; prairie eci acquiror; prairie non eci acquiror; prairie secondary acquiror; prairie secondary acquiror e; prairie vcoc acquiror
+  - model: PRAIRIE ECI ACQUIROR LP; PRAIRIE NON-ECI ACQUIROR LP; PRAIRIE VCOC ACQUIROR LP; PRAIRIE SECONDARY ACQUIROR LP; PRAIRIE SECONDARY ACQUIROR E LP; BIP HOLDINGS MANAGER L.L.C.; BLACKSTONE INFRASTRUCTURE ASSOCIATES L.P.; BIA GP L.P.; BIA GP L.L.C.; BLACKSTONE HOLDINGS III L.P.; BLACKSTONE HOLDINGS III GP L.P.; BLACKSTONE HOLDINGS III GP MANAGEMENT L.L.C.; BLACKSTONE HOLDINGS II L.P.; BLACKSTONE HOLDINGS I/II GP L.L.C.; THE BLACKSTONE GROUP INC.; BLACKSTONE GROUP MANAGEMENT L.L.C.; STEPHEN A. SCHWARZMAN
+  - model quote (page None): “PRAIRIE ECI ACQUIROR LP By: BIP Holdings Manager L.L.C., its general partner By: /s/ Sean Klimczak Name: Sean Klimczak Title: Senior Managing Director PRAIRIE NON-ECI ACQUIROR LP By: BIP Holdings Manager L.L.C., its general partner By: /s/ Sean Klimczak Name: Sean Klimczak Title: Senior Managing Director PRAIRIE VCOC ACQUIROR LP By: BIP Holdings Manager L.L.C., its general partner By: /s/ Sean Kli [...]”
+  - labelled text: “BLACKSTONE HOLDINGS III L.P.” | “PRAIRIE SECONDARY ACQUIROR E LP” | “PRAIRIE VCOC ACQUIROR LP” | “BIA GP L.L.C.” | “BLACKSTONE INFRASTRUCTURE ASSOCIATES L.P.” | “PRAIRIE NON-ECI ACQUIROR LP” | “PRAIRIE ECI ACQUIROR LP” | “PRAIRIE SECONDARY ACQUIROR LP” | “BIA GP L.P.” | “BIP HOLDINGS MANAGER L.L.C.”
+- **wrong** TRANSPHORM,INC_02_14_2020-EX-10.12(1)-JOINT VENTURE AGREEMENT
+  - label: aizufujitsu semiconductor; fujitsu semiconductor; transphorm
+  - model: Aizu Fujitsu Semiconductor Limited; Fujitsu Semiconductor Limited; Transphorm, Inc.
+  - model quote (page 1): “by and among Aizu Fujitsu Semiconductor Limited Fujitsu Semiconductor Limited and Transphorm, Inc.”
+  - labelled text: “Aizu Fujitsu Semiconductor Limited” | “FSL” | “Transphorm, Inc.” | “Japan, Fujitsu Semiconductor Limited” | “collectively referred to as the "Parties" and individually, a "Party"” | “AFSL” | “TPH”
+- **wrong** VERTICALNETINC_04_01_2002-EX-10.19-MAINTENANCE AND SUPPORT AGREEMENT
+  - label: converge; vertical enterprises; verticalnet
+  - model: VerticalNet, Inc.; VerticalNet Enterprises LLC; Converge, Inc.
+  - model quote (page 1): “by and between VerticalNet, Inc. ("VNI") and VerticalNet Enterprises LLC, formerly known as Tradeum, Inc. which d/b/a VerticalNet Solutions ("VNE"; collectively with VNI, "Vert"), on the one hand, and Converge, Inc. ("Converge") on the other hand.”
+  - labelled text: “VNI” | “VerticalNet, Inc.” | “VerticalNet Enterprises LLC” | “Converge” | “formerly known as Tradeum, Inc. which d/b/a VerticalNet Solutions” | “"VNE"; collectively with VNI, "Vert"” | “Converge, Inc.”
+- **wrong** VirtuosoSurgicalInc_20191227_1-A_EX1A-6 MAT CTRCT_11933379_EX1A-6 MAT CTRCT_License Agreement
+  - label: john hopkins university; virtuoso surgical
+  - model: The Johns Hopkins University; Virtuoso Surgical, Inc.
+  - model quote (page 1): “THE JOHNS HOPKINS UNIVERSITY & VIRTUOSO SURGICAL, INC.”
+  - labelled text: “The Johns Hopkins University” | “JHU” | “Virtuoso Surgical, Inc.” | “Company”
+- **wrong** XLITECHNOLOGIES,INC_12_11_2015-EX-10.1-Sponsorship Agreement
+  - label: bosch international llc xli technologies; rmf empire in
+  - model: RMF Empire, Inc. DBA West Coast Customs; Bosch International, LLC / XLI Technologies, Inc.
+  - model quote (page 1): “RMF Empire, Inc. DBA West Coast Customs, located at 2101 West Empire Avenue, Burbank, CA 91504 (hereinafter "WCC"), and Bosch International, LLC / XLI Technologies, Inc. located at 3753 Howard Hughes Parkway, Suite 200 Las Vegas, NV 89169 (hereinafter "XLI").”
+  - labelled text: “Bosch International, LLC / XLI Technologies, Inc.” | “WCC” | “RMF Empire, Inc. DBA West Coast Customs” | “XLI”
+
+---
+
+## cap on liability
+
+- **quote rejected** ETELOS,INC_03_09_2004-EX-10.8-DISTRIBUTOR AGREEMENT
+  - label: yes
+  - model: Yes
+  - model quote (page None): “Neither Tripath nor Distributor will be liable for any incidental or consequential damages”
+  - labelled text: “The foregoing provisions of this section 19 state the entire liability and obligations of Tripath and the exclusive remedy of Distributor and its customers, with respect to any actual or alleged intellectual property infringement by the Products.” | “Neither Tripath nor Distributor will be liable for any incidental or consequential” | “damages (including, without limitation, damages for loss of business profits, business interruption, loss of business information, or other pecuniary loss) arising out of this Agreement, even if advised of the possibility of such damages.”
+- **missed** INKTOMICORP_06_08_1998-EX-10.14-SOFTWARE HOSTING AGREEMENT
+  - label: yes
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “EXCEPT FOR [*] CAUSED BY A [*] OF” | “SECTION [*], NEITHER PARTY SHALL BE [*] (IN [*] WITH OR PURSUANT TO THIS AGREEMENT AND THE ANCILLARY AGREEMENTS TAKEN AS A WHOLE) FOR ANY [*], [*] OR [*] [*] (INCLUDING [*]) [*] OF [*] ([*]) [*] OF THE [*] OF [*], EVEN IF [*] HAD BEEN [*] OF THE [*] OF SUCH [*].”
+- **missed** INNOVIVA,INC_08_07_2014-EX-10.1-COLLABORATION AGREEMENT
+  - label: yes
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “The Party subject to the Force Majeure Event shall not be liable to the other Party for any direct, indirect, consequential, incidental, special, punitive, exemplary or other damages arising out of or relating to the suspension or termination of any of its obligations or duties under this Agreement by reason of the occurrence of a Force Majeure Event, provided such Party complies in all material r [...]”
+- **invented** INTERNATIONALFASTFOODCORP_04_04_1997-EX-99-FRANCHISE AGREEMENT
+  - label: null (absent)
+  - model: Yes
+  - model quote (page 22): “provided that the arbitrators shall not award exemplary or punitive damages.”
+  - labelled text: (none)
+- **invented** LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT
+  - label: null (absent)
+  - model: Yes
+  - model quote (page 3): “neither the Distributor nor the Company shall have a liability for consequential or liquidated damages pertaining to late delivery”
+  - labelled text: (none)
+- **invented** NETZEEINC_11_14_2002-EX-10.3-MAINTENANCE AGREEMENT
+  - label: null (absent)
+  - model: Yes
+  - model quote (page 1): “INCLUDING THE LIMITED WARRANTY AND DISCLAIMER AND LIMITATIONS OF LIABILITY PROVIDED THEREIN.”
+  - labelled text: (none)
+- **invented** NUVEEN - REMARKETING AGREEMENT
+  - label: null (absent)
+  - model: Yes
+  - model quote (page 16): “The Remarketing Agent shall incur no liability to the Fund, the Investment Adviser, the Calculation and Paying Agent or to any Beneficial Owner (or its Agent Member) or any Holder of the VRRM-MFP Shares in its individual capacity or as Remarketing Agent for any action or failure to act, in connection with its duties under this Agreement and the Supplement or otherwise, except as a result of bad fa [...]”
+  - labelled text: (none)
+- **invented** NeuroboPharmaceuticalsInc_20190903_S-4_EX-10.36_11802165_EX-10.36_Manufacturing Agreement_ Supply Agreement
+  - label: null (absent)
+  - model: Yes
+  - model quote (page 6): “8.2 (Limitation of Liability)”
+  - labelled text: (none)
+- **invented** ROCKYMOUNTAINCHOCOLATEFACTORY,INC_12_23_2019-EX-10.2-STRATEGIC ALLIANCE AGREEMENT
+  - label: null (absent)
+  - model: Yes
+  - model quote (page 24): “in no event shall any indemnity under this Section 6.8(b) exceed the net proceeds from the offering received by the Farids Group upon the sale of the Registrable Securities giving rise to such indemnification obligation.”
+  - labelled text: (none)
+- **invented** RareElementResourcesLtd_20171019_SC 13D_EX-99.4_10897534_EX-99.4_Intellectual Property Agreement
+  - label: null (absent)
+  - model: Yes
+  - model quote (page 8): “COMPANY WILL HAVE NO LIABILITY WHATSOEVER TO INVESTOR OR ANY OTHER PERSON FOR OR ON ACCOUNT OF ANY INJURY, LOSS OR DAMAGE OF ANY KIND OR NATURE”
+  - labelled text: (none)
+
+---
+
+## termination for convenience
+
+- **quote rejected** AzulSa_20170303_F-1A_EX-10.3_9943903_EX-10.3_Maintenance Agreement1
+  - label: yes
+  - model: Yes
+  - model quote (page None): “the Company may terminate this Agreement for convenience by way of Notice of termination; the Agreement shall be then terminated following a [*****] period as from the receipt of such Notice by the Repairer or any other lesser period to be granted by the Repairer.”
+  - labelled text: “the receipt of such Notice by the Repairer or any other lesser period to be granted by the Repairer.” | “Early termination fee: subject to not being in breach of any of its obligation under the Agreement, the Company may terminate this Agreement for convenience by way of Notice of termination; the Agreement shall be then terminated following a [*****] period as from”
+- **missed** BLUEROCKRESIDENTIALGROWTHREIT,INC_06_01_2016-EX-1.1-AGENCY AGREEMENT
+  - label: yes
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “Until the Settlement Date, this Agreement may be terminated by the Agent by giving notice (in the manner prescribed by Section 9 hereof) to the Company, if (i) the Company shall have failed, refused or been unable, at or prior to the Settlement Date, to perform any agreement on its part to be performed hereunder unless the failure to perform any agreement is due to the default or omission by the A [...]”
+- **missed** EbixInc_20010515_10-Q_EX-10.3_4049767_EX-10.3_Co-Branding Agreement
+  - label: yes
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “eBix may terminate this Agreement, [**] upon [**] to About; provided, however, that the termination is no earlier than [**] of the Effective Date of this Agreement.”
+- **missed** LinkPlusCorp_20050802_8-K_EX-10_3240252_EX-10_Affiliate Agreement
+  - label: yes
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “Axiometric will have the right to terminate the license to use the office space and to move out of the office space at any time upon two weeks notice.”
+- **missed** MRSFIELDSORIGINALCOOKIESINC_01_29_1998-EX-10-FRANCHISE AGREEMENT
+  - label: yes
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “Pretzel Time reserves the right to suspend contributions/fees and operations of the Advertising Fund for one or more periods, and the right to terminate the Advertising Fund, upon thirty (30) days' prior written notice to Franchisee.”
+- **invented** NUVEEN - REMARKETING AGREEMENT
+  - label: null (absent)
+  - model: Yes
+  - model quote (page 10): “The Remarketing Agent may resign and be discharged from its duties and obligations hereunder with respect to the VRRM-MFP Shares by giving 90 days’ prior written notice to the Fund and the Calculation and Paying Agent.”
+  - labelled text: (none)
+- **missed** PareteumCorp_20081001_8-K_EX-99.1_2654808_EX-99.1_Hosting Agreement
+  - label: yes
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “The Agreement may be terminated by both Parties with a notification period of *** before the end of the Initial Term of the Agreement.”
+- **missed** ROCKYMOUNTAINCHOCOLATEFACTORY,INC_12_23_2019-EX-10.2-STRATEGIC ALLIANCE AGREEMENT
+  - label: yes
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “If the Farids Group determines for any reason not to proceed with any proposed registration requested pursuant to Section 6.1, the Farids Group shall promptly notify the Company in writing.”
+- **missed** SouthernStarEnergyInc_20051202_SB-2A_EX-9_801890_EX-9_Affiliate Agreement
+  - label: yes
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “Either party may cancel this Agreement at any time, with or without supplying a reason, through written notification or by making suitable settings in the respective Control Panel.” | “The Software Publisher and element 5 are authorized to revoke the license granted to the Affiliate at any time by written notice.”
+- **quote rejected** ZogenixInc_20190509_10-Q_EX-10.2_11663313_EX-10.2_Distributor Agreement
+  - label: yes
+  - model: Yes
+  - model quote (page None): “At any time following the expiration of the Distribution Term, the Distributor may terminate this Agreement at will upon [***] prior written notice to Zogenix.”
+  - labelled text: “At any time following the expiration of the Distribution Term (as defined in Section 1.17), the Distributor may terminate this Agreement at will upon [***] prior written notice to Zogenix.” | “"Distribution Term" means the period commencing on the first Regulatory Approval of the Product in the Territory and continuing until [***], or if this Agreement is terminated earlier pursuant to Article 12, the effective date of such termination.”
+
+---
+
+## most favored nation
+
+No errors in this field.

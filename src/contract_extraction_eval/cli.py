@@ -151,6 +151,9 @@ def compare(config: ConfigOpt = DEFAULT_CONFIG) -> None:
     """Write fresh_comparison.json: Luna with Sol on the contracts both read."""
     s = load_settings(config)
     set_name = "test_fresh_sample"
+    for m in ("luna", "sol"):
+        if not (RESULTS / f"text_{PROMPT_VERSION}_{m}_{set_name}.json").exists():
+            raise typer.BadParameter(f"{m} has not run on {set_name} with {PROMPT_VERSION}")
     contracts, pages, texts = _load(s, set_name)
     runs = {m: _read(f"text_{PROMPT_VERSION}_{m}_{set_name}") for m in ("luna", "sol")}
     report = {

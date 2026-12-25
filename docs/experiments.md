@@ -1,7 +1,7 @@
 # Experiment log
 
 What was tried, what worked, what did not, and what it cost. Numbers come from `results/`; the
-cost of each paid run is in `results/spend_log.jsonl`. Rounds 1 to 3 are on dev, round 4 on test.
+cost of each paid run is in `results/spend_log.jsonl`. Rounds 1 to 3 are on dev, rounds 4 and 5 on test.
 
 ## Spend
 
@@ -12,7 +12,9 @@ cost of each paid run is in `results/spend_log.jsonl`. Rounds 1 to 3 are on dev,
 | After the corrections (prompt v2) | 1.39 |
 | Image route (prompt v2) | 3.45 |
 | Final run on test, text route | 3.83 |
-| **Total** | **10.04** |
+| Prompt v3 on dev, Luna | 0.08 |
+| Second test on unseen contracts, Luna | 0.47 |
+| **Total** | **10.59** |
 
 | Run | Model | Contracts | USD | Running total |
 |---|---|---:|---:|---:|
@@ -32,8 +34,12 @@ cost of each paid run is in `results/spend_log.jsonl`. Rounds 1 to 3 are on dev,
 | text_v2_luna_test_sample | gpt-6-luna | 100 | 0.1845 | 6.4283 |
 | text_v2_sol_test_rare | gpt-6.2-sol | 13 | 0.5429 | 6.9712 |
 | text_v2_sol_test_sample | gpt-6.2-sol | 100 | 3.0725 | 10.0437 |
+| text_v3_luna_dev_rare | gpt-6-luna | 7 | 0.0162 | 10.0598 |
+| text_v3_luna_dev_sample | gpt-6-luna | 40 | 0.0649 | 10.1248 |
+| text_v3_luna_test_fresh, stopped | gpt-6-luna | 226 | 0.3105 | 10.4353 |
+| text_v3_luna_test_fresh, finished | gpt-6-luna | 226 | 0.1560 | 10.5913 |
 
-Sol accounts for $9.49 of the total and Luna for $0.56. OpenAI lists a batch mode at half price. It was not
+Sol accounts for $9.49 of the total and Luna for $1.10. OpenAI lists a batch mode at half price. It was not
 used; it would suit runs that do not measure latency.
 
 Cost is computed from the tokens OpenAI reported, at standard prices, not read from an invoice.
@@ -203,6 +209,20 @@ the 226 test contracts that were never sent to a model (`test_fresh` in `data/sp
 - 33 of the 226 share a company with a contract of the first test.
 - No contract of the 226 has a most favored nation clause, since all of those were already used. For that
   field the run only shows invented values.
+
+### Result
+
+The table is in `README.md`. Luna did not pass the rule, because of governing law precision, so Sol did not run.
+
+- **Worked:** the other fields held, and prompt v3 no longer drops every party of a blank template.
+- **Did not work:** the scorer had one more gap, "United States of America". It caused 6 of the 12 governing law errors.
+- **The rule had a flaw:** most favored nation could only fail or be undefined, since no contract has the clause. Governing law
+  fails without it, so the outcome is the same.
+- **Interruption:** Windows ran short of memory and the run was stopped part way. It was finished from the cache with the same
+  code, and no saved answer was asked for twice. Up to 4 calls in progress may have been billed by OpenAI without being counted here,
+  less than $0.05.
+
+No change was made after seeing these results.
 
 ## Labels that look wrong
 

@@ -1,0 +1,431 @@
+# Errors to read
+
+---
+
+## governing law
+
+- **missed** BUFFALOWILDWINGSINC_06_05_1998-EX-10.3-FRANCHISE AGREEMENT
+  - label: state in which the franchised restaurant is located; united states trademark act of 1946
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “THIS AGREEMENT TAKES EFFECT UPON ITS ACCEPTANCE AND EXECUTION BY US, AND SHALL BE INTERPRETED AND CONSTRUED UNDER THE LAWS OF THE STATE IN WHICH THE FRANCHISED RESTAURANT IS LOCATED, EXCEPT TO THE EXTENT GOVERNED BY THE UNITED STATES TRADEMARK ACT OF 1946 (LANHAM ACT, 15, U.S.C. SECTIONS 1051 ET SEQ).”
+- **wrong** NANOPHASETECHNOLOGIESCORP_11_01_2005-EX-99.1-DISTRIBUTOR AGREEMENT
+  - label: delaware; illinois
+  - model: Delaware
+  - model quote (page 10): “This Agreement shall be governed by and interpreted under and in accordance with the laws of the State of Delaware”
+  - labelled text: “This Agreement shall be governed by and interpreted under and in accordance with the laws of the State of Delaware without regard to principles of conflicts of laws.” | “This agreement shall be governed by and subject to the internal laws (exclusive of the conflicts of law provisions) and decisions of the courts of the State of Illinois”
+- **missed** ZtoExpressCaymanInc_20160930_F-1_EX-10.10_9752871_EX-10.10_Transportation Agreement
+  - label: china
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: (none)
+
+---
+
+## agreement date
+
+- **wrong** CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement3
+  - label: 2011-03-04
+  - model: 2011-03-03
+  - model quote (page 1): “Addendum Effective Date March 3, 2011”
+  - labelled text: “3/4/11”
+- **wrong** DYNTEKINC_07_30_1999-EX-10-ONLINE HOSTING AGREEMENT
+  - label: 1999-06-01
+  - model: 1999-06-30
+  - model quote (page 5): “the parties hereto have executed this Agreement as of June 30, 1999.”
+  - labelled text: “1st day of June, 1999”
+- **wrong** FuelcellEnergyInc_20191106_8-K_EX-10.1_11868007_EX-10.1_Development Agreement
+  - label: 2019-11-05
+  - model: 2019-10-31
+  - model quote (page 28): ““Effective Date” means October 31, 2019.”
+  - labelled text: “November 5, 2019”
+- **invented** InmodeLtd_20190729_F-1A_EX-10.9_11743243_EX-10.9_Manufacturing Agreement
+  - label: null (absent)
+  - model: 2011-04-01
+  - model quote (page 1): “effective as of the 1.4.2011”
+  - labelled text: (none)
+- **invented** PRECIGEN,INC_01_22_2020-EX-99.1-JOINT FILING AGREEMENT
+  - label: null (absent)
+  - model: 2019-01-07
+  - model quote (page 1): “Dated: January 7, 2019”
+  - labelled text: (none)
+- **invented** PaperexchangeComInc_20000322_S-1A_EX-10.4_5202103_EX-10.4_Co-Branding Agreement
+  - label: null (absent)
+  - model: 1999-09-30
+  - model quote (page 1): “This Co-Branding Agreement (this "Agreement") dated September 30, 1999”
+  - labelled text: (none)
+- **invented** SLINGERBAGINC_05_27_2020-EX-10.7-CONSULTING AGREEMENT
+  - label: null (redacted)
+  - model: 2020-04-30
+  - model quote (page 9): “amended and restated service agreement dated 30 April 2020”
+  - labelled text: “30th day of April”
+- **invented** SLOVAKWIRELESSFINANCECOBV_03_28_2001-EX-4.(B)(II).3-Maintenance and support contract for SICAP(R) modules
+  - label: null (absent)
+  - model: 2000-10-10
+  - model quote (page 1): “dated 10 October 2000”
+  - labelled text: (none)
+- **invented** WHITESMOKE,INC_11_08_2011-EX-10.26-PROMOTION AND DISTRIBUTION AGREEMENT
+  - label: null (absent)
+  - model: 2011-08-01
+  - model quote (page 1): “effective as of 1 August 2011”
+  - labelled text: (none)
+- **invented** WatchitMediaInc_20061201_8-K_EX-10.1_4148672_EX-10.1_Content License Agreement
+  - label: null (absent)
+  - model: 2006-09-01
+  - model quote (page 1): “Effective Dates: September 1, 2006”
+  - labelled text: (none)
+
+---
+
+## expiration date
+
+- **invented** BONTONSTORESINC_04_20_2018-EX-99.3-AGENCY AGREEMENT
+  - label: null (absent)
+  - model: 2018-08-31
+  - model quote (page 18): “and shall end at each Store no later than August 31, 2018 (the “Sale Termination Date”, and the period from the Sale Commencement Date to the Sale Termination Date as to each Store being the “Sale Term”)”
+  - labelled text: (none)
+- **invented** BravatekSolutionsInc_20170418_8-K_EX-10.1_10205739_EX-10.1_Reseller Agreement
+  - label: null (absent)
+  - model: 2018-04-07
+  - model quote (page 1): “Agreement Term: 1 Year”
+  - labelled text: (none)
+- **wrong** EmeraldHealthBioceuticalsInc_20200218_1-A_EX1A-6 MAT CTRCT_11987205_EX1A-6 MAT CTRCT_Development Agreement
+  - label: 2018-12-31
+  - model: 2026-09-01
+  - model quote (page 3): “this Agreement shall remain in effect for ten years”
+  - labelled text: “Except as otherwise stated herein as pertaining only to a Services Term, this Agreement shall remain in effect for ten years, unless terminated in accordance with Sections 6.1 (a) or 6.2(b).” | “Dr. Murray's obligations set out herein shall be performed from the Effective Date until December 31, 2018 (the initial "Services Term").”
+- **missed** FIDELITYNATIONALINFORMATIONSERVICES,INC_08_05_2009-EX-10.3-INTELLECTUAL PROPERTY AGREEMENT
+  - label: perpetual
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: (none)
+- **missed** GSITECHNOLOGYINC_11_16_2009-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT between SONY ELECTRONICS INC. and GSI TECHNOLOGY, INC.
+  - label: perpetual
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “Unless earlier terminated as provided below, this IP Agreement shall extend until the last date of expiration of the SRAM Intellectual Property rights licensed under this IP Agreement.”
+- **missed** GWG HOLDINGS, INC. - ORDERLY MARKETING AGREEMENT
+  - label: 2019-12-27, computed
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “This OMA shall expire upon the earlier of (i) the first anniversary of the Effective Date and (ii) the date that all Shares of Stock of the Seller Trusts as set forth on Schedule A hereto have been sold (the "Term").”
+- **missed** MIDDLEBROOKPHARMACEUTICALS,INC_03_18_2010-EX-10.1-PROMOTION AGREEMENT
+  - label: 2013-02-03, computed
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “This Agreement shall commence as of the Effective Date and shall continue in full force and effect for an initial term of three (3) years from the Promotion Commencement Date, divided into three one-year periods.”
+- **missed** MPLXLP_06_17_2015-EX-10.1-TRANSPORTATION SERVICES AGREEMENT
+  - label: 2030-06-11, computed
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “The Agreement shall continue through the project's in-service date and for a period of fifteen (15) years after the project's in-service date ("Initial Term").”
+- **missed** NETGROCERINC_07_31_1998-EX-10.15-SPONSORSHIP AGREEMENT
+  - label: 1999-12-15
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “The term of this Agreement will begin on December 15, 1997 and will end the later of (i) December 15, 1999 or (ii) Excite's delivery of all of the guaranteed Click-throughs described in Section 1(f).”
+- **wrong** PaperexchangeComInc_20000322_S-1A_EX-10.4_5202103_EX-10.4_Co-Branding Agreement
+  - label: 2003-09-30, computed
+  - model: 2003-09-29
+  - model quote (page 1): “Initial Term shall mean the Effective Date through the day prior to the fourth anniversary of the Effective Date”
+  - labelled text: “Initial Term shall mean the Effective Date through the day prior to the fourth anniversary of the Effective Date, unless earlier terminated pursuant to Section 8”
+- **missed** PenntexMidstreamPartnersLp_20150416_S-1A_EX-10.4_9042833_EX-10.4_Transportation Agreement
+  - label: 2030-12-31, computed
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “This Agreement shall commence on the Effective Date and continue in full force and effect until the end of the fifteenth (15th) Contract Year, and shall continue in full force and effect thereafter until terminated by either Party by providing thirty (30) calendar days' prior written notice of termination to the other Party (such fifteen (15) Contract Year period, as may be further extended as pro [...]”
+- **missed** PhotronicsInc_20171219_10-QA_EX-10.28_10982650_EX-10.28_Outsourcing Agreement
+  - label: perpetual
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “This Agreement shall become effective as of the Effective Date and shall continue to be in full force and effect for so long as Photronics and DNP, or any of their Affiliates, each remains a Shareholder of the Company.”
+- **invented** Principal Life Insurance Company - Broker Dealer Marketing and Servicing Agreement
+  - label: null (absent)
+  - model: perpetual
+  - model quote (page 6): “Any Party hereto may terminate this Agreement at any time upon prior written notice.”
+  - labelled text: (none)
+- **invented** PrudentialBancorpInc_20170606_8-K_EX-10.4_10474434_EX-10.4_Endorsement Agreement
+  - label: null (absent)
+  - model: perpetual
+  - model quote (page 3): “This Agreement may be terminated at any time while the Employee is living by written notice thereof by either the Employer or the Employee to the other; and, in any event, this Agreement will terminate upon termination of the Employee's employment.”
+  - labelled text: (none)
+- **invented** SLINGERBAGINC_05_27_2020-EX-10.7-CONSULTING AGREEMENT
+  - label: null (redacted)
+  - model: 2023-04-30
+  - model quote (page 1): “this Agreement will commence on the Effective Date and will continue for a period of three (3) years therefrom”
+  - labelled text: “Unless terminated earlier in accordance with the provisions hereof, this Agreement will commence on the Effective Date and will continue for a period of three (3) years therefrom (the "Term").”
+- **missed** TRICITYBANKSHARESCORP_05_15_1998-EX-10-OUTSOURCING AGREEMENT
+  - label: 2006-11-16, computed
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “"Term" shall mean the period commencing on the Effective Date and terminating on the eighth anniversary of the Commencement Date, unless the Agreement is extended in accordance with its provisions.”
+- **missed** VAXCYTE,INC_05_22_2020-EX-10.19-SUPPLY AGREEMENT
+  - label: 2021-07-31
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “The term of this Supply Agreement shall begin on the Effective Date first set forth above and shall remain in effect until the later of (a) July 31, 2021 or (b) the date that the Parties enter into the Phase 3/Commercial Supply Agreement and Sutro is supplying to SutroVax each Product under the Phase 3/Commercial Supply Agreement (the "Term"), unless it is terminated earlier in accordance with Sec [...]”
+- **wrong** VIOLINMEMORYINC_12_12_2012-EX-10.14-SPONSORSHIP AGREEMENT
+  - label: 2022-06-13, computed
+  - model: 2024-02-29
+  - model quote (page 3): “This Agreement shall commence on the “Effective Date” and shall continue for ten (10) Contract Years”
+  - labelled text: “This Agreement shall commence on the "Effective Date" and shall continue for ten (10) Contract Years, unless terminated in accordance with the provisions of Section 6 of this Agreement or extended by renewal by written agreement of the Parties in accordance with the provisions of Section 13(o) of this Agreement (the "Term").”
+- **missed** WHITESMOKE,INC_11_08_2011-EX-10.26-PROMOTION AND DISTRIBUTION AGREEMENT
+  - label: 2013-07-31
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “"Term" means the earlier of: (a) the end of the two year period from the Effective Date to 31 July 2013; or (b) the last day of the calendar month within which the Maximum Distribution Commitment is reached.” | “This Agreement shall commence on the Effective Date and, unless earlier terminated as set out in this Agreement, shall continue for the Term.”
+- **invented** ZONDWINDSYSTEMPARTNERSLTDSERIES85-B_04_03_2006-EX-10-MANAGEMENT AND MAINTENANCE AGREEMENT
+  - label: null (absent)
+  - model: 2006-07-20
+  - model quote (page 1): “deleting the date "September 30, 2003" where it appears therein, and inserting in its place the date "July 20, 2006".”
+  - labelled text: (none)
+
+---
+
+## parties
+
+- **missed** BUFFALOWILDWINGSINC_06_05_1998-EX-10.3-FRANCHISE AGREEMENT
+  - label: bw 3 franchise systems
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “bw-3 FRANCHISE SYSTEMS, INC.” | “you” | “FRANCHISEE” | “FRANCHISOR” | “"we" or "us"”
+- **wrong** Columbia Laboratories, (Bermuda) Ltd. - AMEND NO. 2 TO MANUFACTURING AND SUPPLY AGREEMENT
+  - label: columbia laboratories; fleet laboratories
+  - model: Columbia Laboratories (Bermuda), Ltd.; Fleet Laboratories Limited
+  - model quote (page 13): “COLUMBIA LABORATORIES (BERMUDA), LTD. By: /s/ Alicia Secor ____________________________ Name: Alicia Secor_______________________________ Title: Chief Executive Officer_______________________ FLEET LABORATORIES LIMITED”
+  - labelled text: “Fleet Laboratories Limited” | “Columbia” | “Columbia Laboratories, (Bermuda) Ltd.” | “Fleet”
+- **wrong** GWG HOLDINGS, INC. - ORDERLY MARKETING AGREEMENT
+  - label: gwg holdings; trust advisors to the seller trusts
+  - model: GWG Holdings, Inc.; the Trust Advisors to the Seller Trusts listed on Schedule A
+  - model quote (page 2): “GWG Holdings, Inc., a Delaware corporation (“GWG”), and the Trust Advisors to the Seller Trusts listed on Schedule A hereto”
+  - labelled text: “Trust Advisors” | “GWG Holdings, Inc.” | “GWG” | “Each of GWG and the Trust Advisors may be referred to herein as a "Party" and collectively as the "Parties."” | “Trust Advisors to the Seller Trusts”
+- **wrong** IMAGEWARESYSTEMSINC_12_20_1999-EX-10.22-MAINTENANCE AGREEMENT
+  - label: sagem; ximage
+  - model: SAGEM S.A., Departement MORPHO Systemes; XIMAGE corporation
+  - model quote (page 1): “SAGEM S.A., Departement MORPHO Systemes whose address is 33, route de la Bonne Dame, 77300 FONTAINEBLEAU, FRANCE (hereinafter referred to as MORPHO) and XIMAGE corporation”
+  - labelled text: “MORPHO” | “XIMAGE” | “XIMAGE corporation” | “SAGEM S.A.”
+- **wrong** IntegrityFunds_20200121_485BPOS_EX-99.E UNDR CONTR_11948727_EX-99.E UNDR CONTR_Service Agreement
+  - label: integrity funds integrity funds distributor; integrity short term government fund
+  - model: Integrity Short Term Government Fund; Integrity Funds Distributor, LLC
+  - model quote (page 8): “Integrity Short Term Government Fund By: /s/ Shannon D. Radke Shannon D. Radke - President Accepted: Integrity Funds Distributor, LLC”
+  - labelled text: “Integrity Short Term Government Fund” | “Integrity” | “Integrity Funds Distributor, LLC” | “Fund”
+- **wrong** MOVADOGROUPINC_04_30_2003-EX-10.28-ENDORSEMENT AGREEMENT
+  - label: movado group; trustees of the grinberg family trust
+  - model: Movado Group, Inc.; The Grinberg Family Trust
+  - model quote (page 1): “Movado Group, Inc. (the "Company") and the Trustees of the Grinberg Family Trust”
+  - labelled text: “Movado Group, Inc.” | “Trust” | “Trustees of the Grinberg Family Trust” | “Company”
+- **wrong** NEONSYSTEMSINC_03_01_1999-EX-10.5-DISTRIBUTOR AGREEMENT_Amendment
+  - label: neon systems; peregrine bridge transfer
+  - model: Peregrine/Bridge Transfer Corporation; NEON Systems, Inc.; Skunkware, Inc.
+  - model quote (page 5): “Skunkware, Inc., a Delaware corporation, hereby joins in that certain Distributor Agreement dated as of January 1, 1996, between Peregrine/Bridge Transfer Corporation ("PBTC") and NEON Systems, Inc.”
+  - labelled text: “NEON Systems, Inc.” | “Licensor” | “Licensee” | “Peregrine/Bridge Transfer Corporation”
+- **wrong** NEXSTARFINANCEHOLDINGSINC_03_27_2002-EX-10.26-OUTSOURCING AGREEMENT
+  - label: peoria; wyzz inc and wyzz licensee
+  - model: WYZZ, Inc.; WYZZ Licensee, Inc.; Nexstar Broadcasting of Peoria, L.L.C.
+  - model quote (page 1): “WYZZ, Inc. and WYZZ Licensee, Inc. (collectively "WYZZ") and Nexstar Broadcasting of Peoria, L.L.C.”
+  - labelled text: “WYZZ, Inc.” | “NEXSTAR” | “Nexstar Broadcasting of Peoria, L.L.C.” | “WYZZ and Nexstar are sometimes referred to herein individually as a "Party" and collectively as the "Parties".” | “WYZZ Licensee, Inc.” | “WYZZ”
+- **wrong** NakedBrandGroupInc_20150731_POS AM (on S-1)_EX-10.75_9196027_EX-10.75_Endorsement Agreement
+  - label: naked brands group; wade enterprises; wade enterprises athlete and togetherwith naked
+  - model: Naked Brand Group, Inc.; Wade Enterprises, LLC; Dwyane Wade
+  - model quote (page 1): “between The Naked Brands Group, Inc., a Delaware corporation (“Naked”), and Wade Enterprises, LLC (“Wade Enterprises”), an Alaska limited liability company f/s/o Dwyane Wade”
+  - labelled text: “The Naked Brands Group, Inc.” | “Athlete” | “Wade Enterprises, LLC” | “"Athlete" and together with Wade Enterprises, collectively "Wade")” | “Wade Enterprises” | “Naked” | “f/s/o Dwyane Wade” | “Wade Enterprises, Athlete and together with Naked, are each referred to herein as a "Party" and collectively, the "Parties".”
+- **wrong** PRECIGEN,INC_01_22_2020-EX-99.1-JOINT FILING AGREEMENT
+  - label: ares trading; merck kgaa darmstadt germany; merck serono sa coinsins switzerland an affiliate of merck kgaa darmstadt germany
+  - model: Merck Serono SA; Merck KGaA; Ares Trading SA
+  - model quote (page 1): “Additional Reporting Person (a): Merck Serono SA Address: Zone Industrielle 1267 Coinsins, Switzerland Additional Reporting Person (b): Merck KGaA Address: Frankfurter Str. 250 64293 Darmstadt, Germany Designated Filer: Ares Trading SA”
+  - labelled text: “ARES TRADING SA” | “MERCK SERONO SA, COINSINS, SWITZERLAND, AN AFFILIATE OF MERCK KGAA, DARMSTADT, GERMANY” | “MERCK KGAA, DARMSTADT, GERMANY”
+- **wrong** PhotronicsInc_20171219_10-QA_EX-10.28_10982650_EX-10.28_Outsourcing Agreement
+  - label: dai nippon printing; phototronics and dnp; photronics; photronics dnp photomask; xiamen american japan photronics mask
+  - model: Photronics, Inc.; Dai Nippon Printing Co., Ltd.; Photronics DNP Photomask Corporation; Xiamen American Japan Photronics Mask Co., Ltd.
+  - model quote (page 1): “Photronics, Inc., a Connecticut corporation with its principal place of business at 15 Secor Road, Brookfield, Connecticut, U.S.A (“Photronics”), Dai Nippon Printing Co., Ltd., a Japanese corporation with its principal place of business at 1-1, Ichigaya Kagacho 1-chome, Shinjuku-ku, Tokyo, Japan (“DNP”), Photronics DNP Photomask Corporation, a company limited by shares organized and formed under t [...]”
+  - labelled text: “PDMC” | “Photronics” | “Company” | “Photronics, Inc.” | “Dai Nippon Printing Co., Ltd.” | “Photronics DNP Photomask Corporation” | “DNP” | “Xiamen American Japan Photronics Mask Co., Ltd.” | “Each of Photronics and DNP is hereinafter referred to as a "Shareholder" and collectively as the "Shareholders", each of the Shareholders and PDMC is hereinafter referred to as a "Supplier" and collectively as the "Suppliers", and each of the Suppliers and the Company is hereinafter referred to as a "Party" and collectively as the "Parties."”
+- **wrong** SEPARATEACCOUNTIIOFAGL_05_02_2011-EX-99.(J)(4)-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT
+  - label: american general life insurance; american international group
+  - model: American International Group, Inc.; American General Life Insurance Company of Delaware
+  - model quote (page 1): “American International Group, Inc., a corporation organized under the laws of the State of Delaware ("AIG"), and American General Life Insurance Company of Delaware”
+  - labelled text: “American General Life Insurance Company” | “AIG” | “American International Group, Inc.” | “Company”
+- **wrong** SLOVAKWIRELESSFINANCECOBV_03_28_2001-EX-4.(B)(II).3-Maintenance and support contract for SICAP(R) modules
+  - label: eurotel; sicap
+  - model: EuroTel Bratislava a.s.; Sicap Ltd
+  - model quote (page 1): “EuroTel Bratislava a.s., Stefanikova 17, PO Box 54, 838 01 Bratislava 38, Slovakia and Sicap Ltd”
+  - labelled text: “EuroTel” | “Sicap Ltd”
+- **missed** SPORTHALEYINC_09_29_1997-EX-10.2-10-ENDORSEMENT AGREEMENT
+  - label: sport haley
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “SPORT-HALEY, INC.” | “_________________” | “Professional” | “Company”
+- **missed** ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor Agreement2
+  - label: cisco systems
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “Customer” | “Cisco” | “Cisco Systems, Inc. or its subsidiary licensing the Software instead of Cisco Systems, Inc. ("Cisco"),”
+- **missed** StaarSurgicalCompany_20180801_10-Q_EX-10.37_11289449_EX-10.37_Distributor Agreement
+  - label: starar surgical
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “Distributor” | “STAAR SURGICAL AG” | “STAAR”
+- **wrong** VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement
+  - label: cellco partnership; verizon abs; verizon owner trust
+  - model: Verizon Owner Trust 2020-A; Verizon ABS LLC; Cellco Partnership d/b/a Verizon Wireless
+  - model quote (page 5): “among VERIZON OWNER TRUST 2020-A, a Delaware statutory trust, as issuer (the “Issuer”), VERIZON ABS LLC, a Delaware limited liability company, as depositor (the “Depositor”), and Cellco Partnership d/b/a Verizon Wireless”
+  - labelled text: “Servicer” | “Marketing Agent” | “Depositor” | “Issuer” | “VERIZON ABS LLC” | “Custodian” | “VERIZON OWNER TRUST 2020-A” | “Cellco Partnership d/b/a Verizon Wireless” | “Cellco”
+- **wrong** ZONDWINDSYSTEMPARTNERSLTDSERIES85-B_04_03_2006-EX-10-MANAGEMENT AND MAINTENANCE AGREEMENT
+  - label: sagebrush; sagebrush partners; toyowest management
+  - model: Sagebrush; all Sagebrush partners; ToyoWest Management Inc.
+  - model quote (page 1): “Sagebrush, a California general partnership ("Partnership"), the undersigned partners of the Partnership, being all of the Sagebrush partners ("Partners"), and ToyoWest Management Inc.”
+  - labelled text: “Sagebrush” | “Sagebrush partners” | “Partners” | “ToyoWest Management Inc.” | “Partnership” | “Manager”
+
+---
+
+## cap on liability
+
+- **invented** AMBASSADOREYEWEARGROUPINC_11_17_1997-EX-10.28-ENDORSEMENT AGREEMENT
+  - label: null (absent)
+  - model: Yes
+  - model quote (page 2): “shall not preclude KI, Inc. from questioning the correctness of such statements or payments, provided all such questions are raised with Diplomat within two years of the date of KI Inc's receipt of the statement or payment in question.”
+  - labelled text: (none)
+- **invented** BONTONSTORESINC_04_20_2018-EX-99.3-AGENCY AGREEMENT
+  - label: null (absent)
+  - model: Yes
+  - model quote (page 35): “only upon entry of a final and non-appealable order of the Bankruptcy Court determining that such failure was the result of Purchaser’s sole, material, non-excusable breach of this Agreement, then Merchant shall be entitled to retain the Deposit as liquidated damages as Merchant’s sole remedy for such breach.”
+  - labelled text: (none)
+- **invented** BUFFALOWILDWINGSINC_06_05_1998-EX-10.3-FRANCHISE AGREEMENT
+  - label: null (absent)
+  - model: Yes
+  - model quote (page 23): “The parties (and their respective owners) agree to waive, to the fullest extent permitted by law, the right to or claim for any punitive or exemplary damages against the other and agree that in the event of a dispute between them, each will be limited to the recovery of actual damages sustained.”
+  - labelled text: (none)
+- **missed** BravatekSolutionsInc_20170418_8-K_EX-10.1_10205739_EX-10.1_Reseller Agreement
+  - label: yes
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “EXCEPT FOR IN THE EVENT OF WILLFUL MISCONDUCT OR GROSS NEGLIGENCE, THE RESELLER AND ITS AFFILIATES SHALL NOT BE LIABLE TO THE COMPANY, AND SHALL HAVE NO OBLIGATION TO INDEMNIFY OR HOLD HARMLESS THE COMPANY, WITH RESPECT TO OR IN CONNECTION WITH ANY LOSS RESULTING FROM OR CAUSED BY THE COMPANY PRODUCTS.”
+- **invented** Columbia Laboratories, (Bermuda) Ltd. - AMEND NO. 2 TO MANUFACTURING AND SUPPLY AGREEMENT
+  - label: null (absent)
+  - model: Yes
+  - model quote (page 5): “Claims relating to quantity, weight and loss or damage to any Product sold under this Agreement shall be waived by Columbia unless made within [***] of receipt of Product by Columbia.”
+  - labelled text: (none)
+- **invented** ELECTRAMECCANICA VEHICLES CORP. - Manufacturing Agreement
+  - label: null (absent)
+  - model: Yes
+  - model quote (page 11): “EMV has the right to examine the goods on arrival and has Fifteen (15) business days to notify Manufacturer of any claim for damages on account of the condition, grade or quality of the goods, or non-conformity to the Specifications.”
+  - labelled text: (none)
+- **invented** FuseMedicalInc_20190321_10-K_EX-10.43_11575454_EX-10.43_Distributor Agreement
+  - label: null (absent)
+  - model: Yes
+  - model quote (page 13): “Each party agrees that its only liability in respect of those representations and warranties that are set out in this agreement (whether made innocently or negligently) shall be for breach of contract.”
+  - labelled text: (none)
+- **invented** GWG HOLDINGS, INC. - ORDERLY MARKETING AGREEMENT
+  - label: null (absent)
+  - model: Yes
+  - model quote (page 7): “under no circumstances shall the Trust Advisors be personally liable for the payment of any indebtedness or expenses or be liable for the breach or failure of any obligation, representation, warranty or covenant made or undertaken under this Agreement, all such recourse being strictly to the Seller Trust Assets.”
+  - labelled text: (none)
+- **invented** IntegrityMediaInc_20010329_10-K405_EX-10.17_2373875_EX-10.17_Co-Branding Agreement
+  - label: null (absent)
+  - model: Yes
+  - model quote (page 4): “such party may file an action regarding same within two (2) years and six (6) months after the applicable statement is rendered, after which time any such action will be deemed barred.”
+  - labelled text: (none)
+- **missed** PFSFUNDS_06_26_2020-EX-99.H OTH MAT CONT-SERVICES AGREEMENT
+  - label: yes
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “Except as may otherwise be required by the Act or the rules thereunder, neither the Adviser nor its directors, officers, employees, shareholders, agents, control persons or affiliates of any thereof (collectively, the "Adviser Employees") shall be subject to any liability for, or any damages, expenses or losses incurred by the Trust in connection with any error of judgment, mistake of law, any act [...]” | “acting on any business of the Trust (other than services or business in connection with the Adviser's duties hereunder), to be rendering such services to or acting solely for the Trust and not as a director, officer, employee, shareholder or agent, or one under the control or direction of the Adviser, even though paid by it.”
+- **invented** PhoenixNewMediaLtd_20110421_F-1_EX-10.17_6958322_EX-10.17_Content License Agreement
+  - label: null (absent)
+  - model: Yes
+  - model quote (page 8): “which losses shall include only direct losses, reasonable expenses and reasonable attorney fees.”
+  - labelled text: (none)
+- **missed** SEPARATEACCOUNTIIOFAGL_05_02_2011-EX-99.(J)(4)-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT
+  - label: yes
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “This Agreement does not provide, and is not intended to be construed or deemed to provide, any policyholder of the Company with recourse to or against any of the assets of AIG.” | “This Agreement is not, and nothing herein contained and nothing done pursuant hereto by AIG shall constitute or be construed or deemed to constitute, an evidence of indebtedness or an obligation or liability of AIG as guarantor, endorser, surety or otherwise in respect of any obligation, indebtedness or liability, of any kind whatsoever, of the Company.”
+
+---
+
+## termination for convenience
+
+- **missed** DIVERSINETCORP_03_01_2012-EX-4-RESELLER AGREEMENT
+  - label: yes
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “After the first year and upon 180 days written notice, Reseller may terminate the AMC.”
+- **invented** FuseMedicalInc_20190321_10-K_EX-10.43_11575454_EX-10.43_Distributor Agreement
+  - label: null (absent)
+  - model: Yes
+  - model quote (page 10): “indefinitely after that until terminated by either party giving at least twelve (12) months' prior written notice to expire on or after the expiry date of the initial term.”
+  - labelled text: (none)
+- **missed** GWG HOLDINGS, INC. - ORDERLY MARKETING AGREEMENT
+  - label: yes
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “Notwithstanding the foregoing, this OMA may be terminated with or without cause at any time after the Effective Date and without liability or continuing obligation by any of the Parties hereto (i) by mutual written agreement of all of the Parties; and (ii) in writing by the Trust Advisors in their sole discretion.” | “The Engagement Letter shall provide that the Bank may terminate its engagement at any time upon not less than 45 days' prior written notice to the other Parties.”
+- **invented** IntegrityFunds_20200121_485BPOS_EX-99.E UNDR CONTR_11948727_EX-99.E UNDR CONTR_Service Agreement
+  - label: null (absent)
+  - model: Yes
+  - model quote (page 7): “This Agreement is terminable with respect to the Fund, without penalty, (a) on 60 days’ written notice, by vote of a majority of the Qualified Trustees or by vote of a majority (as defined in the 1940 Act) of the outstanding voting securities of the Fund or (b) on 90 days’ written notice by Integrity.”
+  - labelled text: (none)
+- **missed** MorganStanleyDirectLendingFund_20191119_10-12GA_EX-10.5_11898508_EX-10.5_Trademark License Agreement
+  - label: yes
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “Licensor reserves the right to terminate this Agreement immediately upon written notice for any reason, including if the usage of the Brand is not in compliance with the standards and policies.”
+- **invented** PenntexMidstreamPartnersLp_20150416_S-1A_EX-10.4_9042833_EX-10.4_Transportation Agreement
+  - label: null (absent)
+  - model: Yes
+  - model quote (page 17): “until the end of the fifteenth (15th) Contract Year, and shall continue in full force and effect thereafter until terminated by either Party by providing thirty (30) calendar days’ prior written notice of termination to the other Party”
+  - labelled text: (none)
+- **missed** PrudentialBancorpInc_20170606_8-K_EX-10.4_10474434_EX-10.4_Endorsement Agreement
+  - label: yes
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “This Agreement may be terminated at any time while the Employee is living by written notice thereof by either the Employer or the Employee to the other; and, in any event, this Agreement will terminate upon termination of the Employee's employment.”
+- **missed** SEPARATEACCOUNTIIOFAGL_05_02_2011-EX-99.(J)(4)-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT
+  - label: yes
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “AIG shall have the absolute right to terminate this Agreement upon thirty (30) days' prior written notice to the Company, which notice shall state the effective date of termination (the "Termination Date"); PROVIDED, HOWEVER, that AIG agrees not to terminate this Agreement unless (a) AIG significantly modifies the corporate structure or ownership of the Company, or (b) AIG sells the Company to an  [...]”
+- **missed** ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor Agreement2
+  - label: yes
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “Customer may terminate this Agreement and the license at any time by destroying all copies of Software including any Documentation.”
+- **missed** SightLife Surgical, Inc. - STRATEGIC SALES _ MARKETING AGREEMENT
+  - label: yes
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “Either party shall have the right to terminate this Agreement at any time for any reason.”
+- **missed** TRICITYBANKSHARESCORP_05_15_1998-EX-10-OUTSOURCING AGREEMENT
+  - label: yes
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “M&I may, at any time, withdraw any of the Services (other than the Core Services) upon providing ninety (90) days' prior written notice to Customer.” | “Customer may terminate this Agreement during the Term upon at least one (1) years' written notice to M&I, provided that Customer pays M&I an early termination fee ("Termination for Convenience Fee") in an amount equal to REDACTED of the Estimated Remaining Value.”
+
+---
+
+## most favored nation
+
+- **invented** AMBASSADOREYEWEARGROUPINC_11_17_1997-EX-10.28-ENDORSEMENT AGREEMENT
+  - label: null (absent)
+  - model: Yes
+  - model quote (page 5): “Diplomat agrees to sell to KI, Inc. such quantities of the products at as low a rate and on as good terms as Diplomat sells similar quantities of the products to the general trade.”
+  - labelled text: (none)
+- **missed** IntegrityMediaInc_20010329_10-K405_EX-10.17_2373875_EX-10.17_Co-Branding Agreement
+  - label: yes
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “If for any reason, Integrity and TL are subject to lower "free goods" limits by any third party license, the foregoing shall be adjusted to comply with any such license(s).”
+- **missed** MPLXLP_06_17_2015-EX-10.1-TRANSPORTATION SERVICES AGREEMENT
+  - label: yes
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “Upon termination of this Agreement for reasons other than a default by Shipper, pursuant to any provisions of this Agreement or any other termination of this Agreement initiated by Shipper pursuant to Section 5, Shipper shall have the right to require MPL to enter into a new transportation service agreement with Shipper that (a) is consistent with the terms and objectives set forth in this Agreeme [...]”
+- **missed** NEXSTARFINANCEHOLDINGSINC_03_27_2002-EX-10.26-OUTSOURCING AGREEMENT
+  - label: yes
+  - model: None
+  - model quote (page None): (none)
+  - labelled text: “In addition to the other restrictions contained herein, Nexstar shall not enter into any material contractual obligation with respect to WYZZ-TV without first consulting with WYZZ to determine whether or not WYZZ (or its affiliates) is able to obtain more favorable terms with respect to the subject matter of such contract.”
+- **invented** Sonos, Inc. - Manufacturing Agreement 
+  - label: null (absent)
+  - model: Yes
+  - model quote (page 13): “Sonos shall receive at least the same priority, with respect to IAC’s allocation of production capacity and Components, as any other IAC customer.”
+  - labelled text: (none)

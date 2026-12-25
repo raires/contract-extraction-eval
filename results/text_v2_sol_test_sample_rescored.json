@@ -1,0 +1,4220 @@
+{
+ "route": "pypdf text",
+ "prompt": "v2",
+ "model": "gpt-6.2-sol",
+ "quote_check": "letters, digits and decimal points, in order; at least 4",
+ "provider": "openai responses, store=false",
+ "settings": {
+  "effort": "medium",
+  "max_output_tokens": 16000,
+  "max_attempts": 3
+ },
+ "dataset": "theatticusproject/cuad",
+ "dataset_revision": "a3c393f5d103fd0c516374e4fdff676c8176dcb1",
+ "date": "2026-12-23",
+ "set": "test_sample",
+ "contracts": 100,
+ "schema_retries": 0,
+ "contracts_without_valid_output": 0,
+ "usd_total": 3.07245,
+ "usd_per_contract": 0.0307245,
+ "tokens_in": 1354780,
+ "tokens_out": 36289,
+ "latency_s_p50": 4.669622899964452,
+ "latency_s_p95": 7.1244270000606775,
+ "fields": {
+  "governing_law": {
+   "contracts": 99,
+   "present": 85,
+   "tp": 82,
+   "fp": 1,
+   "fn": 3,
+   "tn": 14,
+   "invented": 0,
+   "redacted": 0,
+   "redacted_filled": 0,
+   "doubtful": 1,
+   "quote_rejected": 0,
+   "not_in_quote": 2,
+   "computed": 0,
+   "computed_right": 0,
+   "quote_overlap": 0,
+   "precision": 0.9879518072289156,
+   "precision_95": [
+    0.9620253164556962,
+    1.0
+   ],
+   "recall": 0.9647058823529412,
+   "recall_95": [
+    0.9176470588235294,
+    1.0
+   ]
+  },
+  "agreement_date": {
+   "contracts": 99,
+   "present": 79,
+   "tp": 76,
+   "fp": 10,
+   "fn": 3,
+   "tn": 13,
+   "invented": 7,
+   "redacted": 9,
+   "redacted_filled": 1,
+   "doubtful": 1,
+   "quote_rejected": 0,
+   "not_in_quote": 3,
+   "computed": 0,
+   "computed_right": 0,
+   "quote_overlap": 0,
+   "precision": 0.8837209302325582,
+   "precision_95": [
+    0.8181818181818182,
+    0.9444444444444444
+   ],
+   "recall": 0.9620253164556962,
+   "recall_95": [
+    0.9166666666666666,
+    1.0
+   ]
+  },
+  "expiration_date": {
+   "contracts": 86,
+   "present": 71,
+   "tp": 57,
+   "fp": 9,
+   "fn": 14,
+   "tn": 9,
+   "invented": 6,
+   "redacted": 3,
+   "redacted_filled": 1,
+   "doubtful": 14,
+   "quote_rejected": 0,
+   "not_in_quote": 0,
+   "computed": 37,
+   "computed_right": 30,
+   "quote_overlap": 0,
+   "precision": 0.8636363636363636,
+   "precision_95": [
+    0.7794117647058824,
+    0.9384615384615385
+   ],
+   "recall": 0.8028169014084507,
+   "recall_95": [
+    0.7066666666666667,
+    0.8888888888888888
+   ]
+  },
+  "parties": {
+   "contracts": 100,
+   "present": 100,
+   "tp": 195,
+   "fp": 17,
+   "fn": 20,
+   "tn": 0,
+   "invented": 0,
+   "redacted": 0,
+   "redacted_filled": 0,
+   "doubtful": 0,
+   "quote_rejected": 0,
+   "not_in_quote": 2,
+   "computed": 0,
+   "computed_right": 0,
+   "quote_overlap": 0,
+   "precision": 0.9198113207547169,
+   "precision_95": [
+    0.8709677419354839,
+    0.9620853080568721
+   ],
+   "recall": 0.9069767441860465,
+   "recall_95": [
+    0.8609865470852018,
+    0.9471153846153846
+   ]
+  },
+  "cap_on_liability": {
+   "contracts": 100,
+   "present": 52,
+   "tp": 49,
+   "fp": 9,
+   "fn": 3,
+   "tn": 39,
+   "invented": 9,
+   "redacted": 0,
+   "redacted_filled": 0,
+   "doubtful": 0,
+   "quote_rejected": 0,
+   "not_in_quote": 0,
+   "computed": 0,
+   "computed_right": 0,
+   "quote_overlap": 30,
+   "precision": 0.8448275862068966,
+   "precision_95": [
+    0.746268656716418,
+    0.9285714285714286
+   ],
+   "recall": 0.9423076923076923,
+   "recall_95": [
+    0.8723404255319149,
+    1.0
+   ]
+  },
+  "termination_for_convenience": {
+   "contracts": 100,
+   "present": 41,
+   "tp": 33,
+   "fp": 3,
+   "fn": 8,
+   "tn": 56,
+   "invented": 3,
+   "redacted": 0,
+   "redacted_filled": 0,
+   "doubtful": 0,
+   "quote_rejected": 0,
+   "not_in_quote": 0,
+   "computed": 0,
+   "computed_right": 0,
+   "quote_overlap": 30,
+   "precision": 0.9166666666666666,
+   "precision_95": [
+    0.813953488372093,
+    1.0
+   ],
+   "recall": 0.8048780487804879,
+   "recall_95": [
+    0.6764705882352942,
+    0.92
+   ]
+  },
+  "most_favored_nation": {
+   "contracts": 100,
+   "present": 7,
+   "tp": 4,
+   "fp": 2,
+   "fn": 3,
+   "tn": 91,
+   "invented": 2,
+   "redacted": 0,
+   "redacted_filled": 0,
+   "doubtful": 0,
+   "quote_rejected": 0,
+   "not_in_quote": 0,
+   "computed": 0,
+   "computed_right": 0,
+   "quote_overlap": 4,
+   "precision": 0.6666666666666666,
+   "precision_95": [
+    0.2,
+    1.0
+   ],
+   "recall": 0.5714285714285714,
+   "recall_95": [
+    0.16666666666666666,
+    1.0
+   ]
+  }
+ },
+ "extractions": {
+  "ACCELERATEDTECHNOLOGIESHOLDINGCORP_04_24_2003-EX-10.13-JOINT VENTURE AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Pennsylvania",
+     "quote": "construed under the laws of the Commonwealth of Pennsylvania",
+     "page": 2
+    },
+    "agreement_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "expiration_date": {
+     "value": "2004-02-28",
+     "quote": "shall be effective until February 28, 2004",
+     "page": 2
+    },
+    "parties": {
+     "value": "Collectible Concepts Group, Inc.; Pivotal Self Service Tech, Inc.",
+     "quote": "Collectible Concepts Group, Inc. (\"CCGI\") and Pivotal Self Service Tech, Inc.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT(1)": {
+   "fields": {
+    "governing_law": {
+     "value": "California",
+     "quote": "This Agreement shall be construed and enforced in accordance with the laws of the State of California",
+     "page": 3
+    },
+    "agreement_date": {
+     "value": "2020-06-01",
+     "quote": "Agreement (“Agreement”) dated June 1, 2020",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2020-12-31",
+     "quote": "shall continue until December 31, 2020",
+     "page": 1
+    },
+    "parties": {
+     "value": "Aduro Biotech, Inc.; IREYA B.V",
+     "quote": "Aduro Biotech, Inc., with a place of business at 740 Heinz Avenue, Berkeley, CA 94710 (“Aduro”) and IREYA B.V",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "Either party may terminate this Agreement at any time on prior written notice to the other.",
+     "page": 1
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "AIRSPANNETWORKSINC_04_11_2000-EX-10.5-Distributor Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "South Dakota",
+     "quote": "21.4 This Agreement shall be construed in accordance with and governed by\nthe laws of the State of South Dakota.",
+     "page": 13
+    },
+    "agreement_date": {
+     "value": "2000-03-31",
+     "quote": "made effective as of the 31st\nday of March, 2000",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2005-03-31",
+     "quote": "This Agreement shall remain in effect for sixty (60) months from\nthe Effective Date",
+     "page": 9
+    },
+    "parties": {
+     "value": "Airspan Networks Incorporated; GLS LLC",
+     "quote": "by and between Airspan Networks\nIncorporated, a company incorporated under the laws of the State of Washington\nhaving its principal office at 777 108th Avenue NE, Suite 1895, Bellevue,\nWashington 98004 (\"Airspan\") and GLS LLC",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "Airspan's obligation and Distributor's sole remedy under this warranty\nare limited to the replacement or repair, at Airspan's option, of the defective\nEquipment or Software within the Initial Warranty Period.",
+     "page": 10
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": "Yes",
+     "quote": "Airspan warrants that during the term of this Agreement, the prices at\n     which Airspan sells to Distributor products supplied under this Agreement\n     shall be no less favorable to the Distributor than those prices at which\n     Airspan sells, at substantially the same time in the United States, similar\n     products and pursuant to similar terms and conditions as those by which\n     Airspan sells Products to the Distributor under this Agreement.",
+     "page": 4
+    }
+   },
+   "attempts": 1
+  },
+  "AMBASSADOREYEWEARGROUPINC_11_17_1997-EX-10.28-ENDORSEMENT AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "California",
+     "quote": "This Agreement shall be governed by and\n      construed in accordance with the laws of the State of California without\n      regard to conflict of law principles.",
+     "page": 7
+    },
+    "agreement_date": {
+     "value": "1995-08-24",
+     "quote": "This Endorsement Agreement (\"Agreement\") is made and entered into as\nof August 24, 1995",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2000-01-30",
+     "quote": "The term of the license hereby granted shall\ncommence August 1, 1995 and continue until January 30, 2000",
+     "page": 1
+    },
+    "parties": {
+     "value": "Kathy Ireland, Inc.; The Sterling/Winters Co.; Diplomat Ambassador Eyewear Group",
+     "quote": "(a) Kathy Ireland, Inc. (\"KI Inc.\"), furnishing the services\n      of Kathy Ireland (\"KI\"), c/o The Sterling/Winters Co., 1900 Avenue of the\n      Stars, Suite #1640, Los Angeles, California 90067;\n                  (b) The Sterling/Winters Co. (\"SW\"), 1900 Avenue of the Stars,\n      Suite #1640, Los Angeles, California 90067; and\n                  (c) Diplomat Ambassador Eyewear Group",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "shall not\npreclude KI, Inc. from questioning the correctness of such statements or\npayments, provided all such questions are raised with Diplomat within two years\nof the date of KI Inc's receipt of the statement or payment in question.",
+     "page": 2
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": "Yes",
+     "quote": "Diplomat agrees to sell to KI, Inc. such quantities of the\n      products at as low a rate and on as good terms as Diplomat sells similar\n      quantities of the products to the general trade.",
+     "page": 5
+    }
+   },
+   "attempts": 1
+  },
+  "ASPIRITYHOLDINGSLLC_05_07_2012-EX-10.6-OUTSOURCING AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Minnesota",
+     "quote": "This Agreement shall be governed by and construed in accordance with the laws of the State of \nMinnesota, without regard to conflict of law principles.",
+     "page": 23
+    },
+    "agreement_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "expiration_date": {
+     "value": "perpetual",
+     "quote": "shall \ncontinue in full force and effect until terminated as provided below.",
+     "page": 21
+    },
+    "parties": {
+     "value": "Twin Cities Power Holdings, LLC; Redwater LLC",
+     "quote": "Twin Cities Power Holdings, LLC, a \nMinnesota limited liability company (the “Company”), and Redwater LLC",
+     "page": 6
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "The Company will have the ability to terminate this Agreement by giving 60 days’ prior \nwritten notice to the Contractor. The Contractor will have the ability to terminate this Agreement by giving 90 days’ prior written notice to the \nCompany.",
+     "page": 21
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "BIOCEPTINC_08_19_2013-EX-10-COLLABORATION AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "California",
+     "quote": "shall be governed by and\nconstrued in accordance with the laws of the State of California, USA",
+     "page": 23
+    },
+    "agreement_date": {
+     "value": "2012-11-02",
+     "quote": "is entered into as of November 2, 2012",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2015-11-02",
+     "quote": "The term of this Agreement will commence on the Effective Date and continue for a period of three (3) years\nafter the Effective Date",
+     "page": 21
+    },
+    "parties": {
+     "value": "Biocept, Inc.; Life Technologies Corporation",
+     "quote": "BIOCEPT, INC.   LIFE TECHNOLOGIES CORPORATION",
+     "page": 26
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "NEITHER PARTY SHALL BE ENTITLED TO RECOVER FROM THE OTHER PARTY\nANY SPECIAL, INCIDENTAL, CONSEQUENTIAL OR PUNITIVE DAMAGES IN CONNECTION WITH THIS\nAGREEMENT OR ANY LICENSE GRANTED HEREUNDER",
+     "page": 19
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "Both parties shall have the right to terminate this Agreement at any time, for any\nor for no reason, upon one hundred twenty (120) days written notice to the other party.",
+     "page": 21
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "BOLIVARMININGCORP_05_23_2003-EX-2.1-VISP WEB SITE BUILDING AND HOSTING AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "shall be governed by the laws of\nthe state of New York.",
+     "page": 2
+    },
+    "agreement_date": {
+     "value": "2003-05-12",
+     "quote": "This Agreement is made on this 12th day of May 2003",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2008-05-12",
+     "quote": "This agreement shall be for a term of five years from the date of this document.",
+     "page": 1
+    },
+    "parties": {
+     "value": "YourNetPlus.com, Inc.; Kingdom Connect, Inc.",
+     "quote": "YourNetPlus.com, Inc., a New York Corporation; with its principle office located\nat 501 Route 208, Monroe, NY 10950 (\"Provider\") and Kingdom Connect, Inc.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "BONTONSTORESINC_04_20_2018-EX-99.3-AGENCY AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Delaware",
+     "quote": "This Agreement shall be governed by and interpreted in accordance with the laws of the State of Delaware",
+     "page": 33
+    },
+    "agreement_date": {
+     "value": "2018-04-18",
+     "quote": "This Agency Agreement (“Agreement”) is made as of April 18, 2018",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2018-08-31",
+     "quote": "and shall end at each Store no later than August\n31, 2018 (the “Sale Termination Date”, and the period from the Sale Commencement Date to the Sale Termination Date as to each Store being the “Sale Term”)",
+     "page": 18
+    },
+    "parties": {
+     "value": "The Bon-Ton Stores, Inc.; GA Retail, Inc.; Tiger Capital Group, LLC; Wilmington Savings Fund Society, FSB",
+     "quote": "The Bon-Ton Stores, Inc. and its associated chapter 11 debtors in\npossession (collectively, “Merchant”),1 on the one hand, and (a) a contractual joint venture comprised of GA Retail, Inc. (“GA”) and Tiger Capital Group, LLC\n(“Tiger” and collectively with GA, the “Agent”) and (b) Wilmington Savings Fund Society, FSB",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "only upon entry of a final and non-appealable order of the\nBankruptcy Court determining that such failure was the result of Purchaser’s sole, material, non-excusable breach of this Agreement, then Merchant shall be\nentitled to retain the Deposit as liquidated damages as Merchant’s sole remedy for such breach.",
+     "page": 35
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "Agent may, in its discretion, earlier terminate the GOB Sale on a Store-by-\nStore basis upon not less than seven (7) days’ prior written notice (a “Vacate Notice”) to Merchant",
+     "page": 18
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "BUFFALOWILDWINGSINC_06_05_1998-EX-10.3-FRANCHISE AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "agreement_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "The parties (and their respective owners) agree to waive, to the\nfullest extent permitted by law, the right to or claim for any punitive or\nexemplary damages against the other and agree that in the event of a dispute\nbetween them, each will be limited to the recovery of actual damages sustained.",
+     "page": 23
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "BellringBrandsInc_20190920_S-1_EX-10.12_11817081_EX-10.12_Manufacturing Agreement2": {
+   "fields": {
+    "governing_law": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "agreement_date": {
+     "value": "2018-06-11",
+     "quote": "effective as of June 11, 2018 (“Amendment Effective Date”)",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "Stremick’s Heritage Foods, LLC; Premier Nutrition Corporation",
+     "quote": "Premier Nutrition Corporation Stremick’s Heritage Foods, LLC",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "BerkshireHillsBancorpInc_20120809_10-Q_EX-10.16_7708169_EX-10.16_Endorsement Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "Connecticut",
+     "quote": "This Agreement shall be governed by and construed in accordance with the laws of the State of Connecticut.",
+     "page": 8
+    },
+    "agreement_date": {
+     "value": "2012-05-17",
+     "quote": "/s/ Geno Auriemma \n \n  \n  5/17/12",
+     "page": 11
+    },
+    "expiration_date": {
+     "value": "2016-05-31",
+     "quote": "“CONTRACT PERIOD” means that period of time commencing upon the full execution of this Agreement by both Parties and \nterminating on May 31, 2016 unless sooner terminated under this Agreement.",
+     "page": 1
+    },
+    "parties": {
+     "value": "Geno Auriemma; Berkshire Bank",
+     "quote": "by and between GENO AURIEMMA (“Auriemma”) and BERKSHIRE BANK",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "BloomEnergyCorp_20180321_DRSA (on S-1)_EX-10_11240356_EX-10_Maintenance Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "THIS AGREEMENT SHALL BE GOVERNED BY AND INTERPRETED IN ACCORDANCE\nWITH THE LAWS OF THE STATE OF NEW YORK",
+     "page": 31
+    },
+    "agreement_date": {
+     "value": "2012-04-13",
+     "quote": "dated as of April 13, 2012",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "Diamond State Generation Partners, LLC; Bloom Energy Corporation",
+     "quote": "DIAMOND STATE GENERATION PARTNERS, LLC\nand\nBLOOM ENERGY CORPORATION",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "in no event shall a Party be liable to the other Party for an aggregate amount\nin excess of the Maximum Liability",
+     "page": 26
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "BravatekSolutionsInc_20170418_8-K_EX-10.1_10205739_EX-10.1_Reseller Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "Virginia",
+     "quote": "This Agreement shall be governed by and construed under the laws of the Commonwealth of Virginia",
+     "page": 5
+    },
+    "agreement_date": {
+     "value": "2017-04-07",
+     "quote": "the 7th day of April, 2017",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2018-04-07",
+     "quote": "Agreement Term: 1 Year",
+     "page": 1
+    },
+    "parties": {
+     "value": "i3 Integrative Creative Solutions, LLC; Bravatek Solutions, Inc.",
+     "quote": "i3 Integrative Creative Solutions, LLC (“i3 ICS”), a Virginia limited liability company, having its offices at\n6564 Loisdale Court Suite 1010B, Springfield, VA 22150 (“Reseller”) and the company set forth below (“Company”) (each,\nindividually, a “party” and collectively, “parties”):\n \nCompany: Bravatek Solutions, Inc.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "Either Party may terminate this agreement for\nnon-cause with a sixty (60) written notice.",
+     "page": 1
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement1": {
+   "fields": {
+    "governing_law": {
+     "value": "North Carolina",
+     "quote": "This Agreement shall be governed by the internal laws, and not by the laws regarding conflicts of laws, of the State of North Carolina.",
+     "page": 29
+    },
+    "agreement_date": {
+     "value": "2010-11-04",
+     "quote": "Effective Date:  11/4/10",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "perpetual",
+     "quote": "This Agreement shall apply and remain in effect from the Effective Date and perpetually thereafter unless terminated pursuant to the Section\nentitled “Termination.”",
+     "page": 9
+    },
+    "parties": {
+     "value": "Bank of America, N.A.; Cardlytics, Inc.",
+     "quote": "Company Name:  Cardlytics, Inc.\nCompany Address:  621 North Avenue NE\n Suite C-30\n Atlanta, GA 30308\nCompany Telephone:  888.798.5802\n  \nThis SOFTWARE LICENSE, CUSTOMIZATION AND MAINTENANCE AGREEMENT (“Agreement”) is entered into as of the Effective Date by\nand between Bank of America, N.A. (“Bank of America”), a national banking association, and the above-named Supplier, a corporation",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "Neither Party shall be liable to the other for any special, indirect, incidental, consequential, punitive or exemplary damages",
+     "page": 26
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "Bank of America may terminate this Agreement, an Order and/or any Customization Schedule(s) for its convenience, without cause, at any\ntime without further charge or expense upon at least forty-five (45) calendar days prior written notice to Supplier.",
+     "page": 9
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement3": {
+   "fields": {
+    "governing_law": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "agreement_date": {
+     "value": "2011-03-03",
+     "quote": "Addendum Effective Date  March 3, 2011",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "Cardlytics, Inc.; Bank of America, N.A.",
+     "quote": "Cardlytics, Inc.\n(“Supplier”)  \nBank of America, N.A.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "CcRealEstateIncomeFundadv_20181205_POS 8C_EX-99.(H)(3)_11447739_EX-99.(H)(3)_Marketing Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "Colorado",
+     "quote": "This Agreement and the application and interpretation hereof shall be governed\nexclusively by the laws of the State of Colorado.",
+     "page": 10
+    },
+    "agreement_date": {
+     "value": "2018-08-24",
+     "quote": "effective as of the 24th day of August 2018",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "perpetual",
+     "quote": "The term of this Agreement shall commence on the Effective Date and shall end on the 60th day following a\nwritten notice from one party to the other of its decision to terminate this Agreement at the end of such 60-day period or upon termination of the\napplicable Distribution Agreement with respect to a Fund.",
+     "page": 3
+    },
+    "parties": {
+     "value": "ALPS Distributors, Inc.; S2K Financial LLC",
+     "quote": "ALPS Distributors, Inc., a Colorado\ncorporation (the “Distributor”) and S2K Financial LLC",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "In no event shall any party be\nresponsible to the other for indirect, special or consequential damages.",
+     "page": 7
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "shall end on the 60th day following a\nwritten notice from one party to the other of its decision to terminate this Agreement at the end of such 60-day period",
+     "page": 3
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "ClickstreamCorp_20200330_1-A_EX1A-6 MAT CTRCT_12089935_EX1A-6 MAT CTRCT_Development Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "Florida",
+     "quote": "This Agreement shall be governed by the laws of the state of Florida.",
+     "page": 7
+    },
+    "agreement_date": {
+     "value": "2020-03-20",
+     "quote": "entered into as of March 20, 2020",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "InfinixSoft Global LLC; Clickstream Corporation",
+     "quote": "InfinixSoft Global LLC, a Florida Limited Liability Company, with its principal office located at 360 NE 75 St Miami, Suite\n#127, 33138, Miami, Florida (the “Developer”) and Clickstream Corporation",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "Client has the unilateral right to cancel this agreement at any time within a 7-day notice period.",
+     "page": 1
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "Columbia Laboratories, (Bermuda) Ltd. - AMEND NO. 2 TO MANUFACTURING AND SUPPLY AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "England",
+     "quote": "shall be governed by and construed in accordance with the laws of England.",
+     "page": 13
+    },
+    "agreement_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "expiration_date": {
+     "value": "2024-12-31",
+     "quote": "initial term of this Agreement shall expire on 31 December 2024",
+     "page": 9
+    },
+    "parties": {
+     "value": "Columbia Laboratories (Bermuda), Ltd.; Fleet Laboratories Limited",
+     "quote": "COLUMBIA LABORATORIES (BERMUDA), LTD.\nBy: /s/ Alicia Secor ____________________________\nName: Alicia Secor_______________________________\nTitle: Chief Executive Officer_______________________\nFLEET LABORATORIES LIMITED",
+     "page": 13
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "Claims relating to quantity, weight and\nloss or damage to any Product sold under this Agreement shall be waived by Columbia unless made\nwithin [***] of receipt of Product by Columbia.",
+     "page": 5
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "CytodynInc_20200109_10-Q_EX-10.5_11941634_EX-10.5_License Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "governed by and\nconstrued in accordance with the laws of the State of New York",
+     "page": 41
+    },
+    "agreement_date": {
+     "value": "2019-12-17",
+     "quote": "made effective as of December 17, 2019",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "Vyera Pharmaceuticals, LLC; CytoDyn Inc.",
+     "quote": "Vyera Pharmaceuticals, LLC, a Delaware limited liability company (“Vyera”), and CytoDyn Inc., a Delaware corporation (“CytoDyn”).",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "IN NO EVENT WILL EITHER PARTY BE LIABLE TO THE OTHER PARTY (OR THE OTHER PARTY’S AFFILIATES OR\nSUBLICENSEES) IN CONNECTION WITH THIS AGREEMENT FOR LOST REVENUE, LOST PROFITS, LOST ROYALTIES, LOST SAVINGS, LOSS OF\nUSE, DAMAGE TO GOODWILL, OR ANY CONSEQUENTIAL, INCIDENTAL, SPECIAL, EXEMPLARY, PUNITIVE OR INDIRECT DAMAGES",
+     "page": 40
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "at any time following the second (2nd) anniversary of the First Commercial Sale of the Licensed Product, for any reason or no reason, upon\none hundred eighty (180) days’ written notice to CytoDyn.",
+     "page": 32
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "DIVERSINETCORP_03_01_2012-EX-4-RESELLER AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Ontario, Canada",
+     "quote": "This Agreement shall be governed by the laws of the province of Ontario, Canada",
+     "page": 6
+    },
+    "agreement_date": {
+     "value": "2011-01-11",
+     "quote": "dated as of January 11, 2011",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2016-01-11",
+     "quote": "The term of this Agreement shall begin on the Effective Date and continue in effect for a period of five (5) years",
+     "page": 1
+    },
+    "parties": {
+     "value": "Diversinet Corp.; 2205925 Ontario Limited",
+     "quote": "Diversinet Corp. (“Diversinet”), an Ontario corporation \nwith its principal place of business located at 2235 Sheppard Avenue East, Suite 1700, Toronto, Ontario, Canada M2J 5B5, and 2205925 Ontario \nLimited",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "IN NO EVENT SHALL DIVERSINET’S LIABILITY RELATING TO THIS AGREEMENT (OR THE \nBUNDLED PRODUCT) EXCEED ONE HUNDRED PERCENT (100%) OF THE AGGREGATE AMOUNT OF THE LICENSE FEES, ROYALTIES \nAND SUPPORT FEES PAID BY RESELLER IN THE TWELVE (12) MONTH PERIOD PRECEDING THE EVENT OR CIRCUMSTANCE \nGIVING RISE TO THE ALLEGED LIABILITY ON THE PART OF DIVERSINET.",
+     "page": 5
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "DYNTEKINC_07_30_1999-EX-10-ONLINE HOSTING AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "This Agreement shall be governed by and construed in\naccordance with the internal laws of the State of New York",
+     "page": 4
+    },
+    "agreement_date": {
+     "value": "1999-06-30",
+     "quote": "the parties hereto have executed this Agreement as\nof June 30, 1999.",
+     "page": 5
+    },
+    "expiration_date": {
+     "value": "2000-06-01",
+     "quote": "The term of this Agreement shall begin on the date hereof\n(the \"Effective Date\") and shall continue for a period of 12 months thereafter",
+     "page": 1
+    },
+    "parties": {
+     "value": "Diplomat Direct Marketing Corporation; Tadeo E-Commerce Corp.",
+     "quote": "Diplomat Direct Marketing Corporation, a Delaware corporation (\"Diplomat\"), and\nTadeo E-Commerce Corp., a Delaware corporation (\"Tadeo\").",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "Upon Tadeo giving Diplomat at least sixty (60)\ndays advance written notice of termination of this Agreement.",
+     "page": 2
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "ELECTRAMECCANICA VEHICLES CORP. - Manufacturing Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "Hong Kong",
+     "quote": "This Agreement shall be governed by and construed under the laws of Hong\nKong without regard to choice of laws principles.",
+     "page": 16
+    },
+    "agreement_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "ELECTRAMECCANICA VEHICLES CORP.; CHONGQING ZONGSHEN AUTOMOBILE INDUSTRY CO., LTD.",
+     "quote": "ELECTRAMECCANICA VEHICLES CORP.\n \ns/ Jerry Kroll\nName: Jerry Kroll\nTitle: CEO and General Manager\n \nCHONGQING ZONGSHEN AUTOMOBILE INDUSTRY CO., LTD.",
+     "page": 18
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "EMV has the right to examine the goods on arrival and has Fifteen (15) business days to notify Manufacturer of any claim for damages on account\nof the condition, grade or quality of the goods, or non-conformity to the Specifications.",
+     "page": 11
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT": {
+   "fields": {
+    "governing_law": {
+     "value": "Texas",
+     "quote": "This contract shall be governed by and construed in accordance with the\nlaws of the State of Texas",
+     "page": 3
+    },
+    "agreement_date": {
+     "value": "1998-06-01",
+     "quote": "Date: June 1, 1998",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "1999-06-01",
+     "quote": "This contract shall be for a term of one year commencing on the date\nfirst above written",
+     "page": 1
+    },
+    "parties": {
+     "value": "Enterprise Transportation Company; Enterprise Products Operating L.P.",
+     "quote": "ENTERPRISE PRODUCTS OPERATING L.P.  ENTERPRISE TRANSPORTATION COMPANY",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "In no event shall Carrier be\nliable for any lost profits or special, indirect or consequential damages.",
+     "page": 2
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "thereafter, it shall automatically continue until\nterminated by either party upon not less than thirty (30) days prior written\nnotice to the other party.",
+     "page": 1
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "EUROPEANMICROHOLDINGSINC_03_06_1998-EX-10.6-DISTRIBUTOR AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Washington",
+     "quote": "This Agreement will be governed by and interpreted in\n     accordance with the local laws of the State of Washington, U.S.A.",
+     "page": 11
+    },
+    "agreement_date": {
+     "value": "1997-11-05",
+     "quote": "This Agreement is made and entered into effective as of November 5, 1997",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "1997-09-30",
+     "quote": "TERMINATION DATE:                                           September 30, 1997",
+     "page": 6
+    },
+    "parties": {
+     "value": "WatchGuard Technologies, Inc.; European Micro",
+     "quote": "by and between WatchGuard Technologies, Inc., a Delaware\ncorporation (\"WGT\"), and European Micro (\"Distributor\").",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "18.  Limitations of Liability. EXCEPT AS PROVIDED IN PARAGRAPH 15, WGT'S\n     LIABILITY(WHETHER IN CONTRACT, WARRANTY, TORT (INCLUDING NEGLIGENCE WHETHER\n     ACTIVE, PASSIVE, IMPUTED), PRODUCT LIABILITY, STRICT LIABILITY OR OTHER\n     THEORY) UNDER THIS AGREEMENT OR WITH REGARD TO ANY PRODUCT OR OTHER ITEMS\n     FURNISHED UNDER THIS AGREEMENT WILL IN NO EVENT EXCEED THE COMPENSATION\n     PAID TO WGT CONCERNING SUCH PRODUCT UNDER THIS AGREEMENT.",
+     "page": 10
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "(g)  WGT giving Distributor ninety (90) days' advance written notice of\n     termination at any time after the expiration of the Initial Term.",
+     "page": 4
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "EmeraldHealthBioceuticalsInc_20200218_1-A_EX1A-6 MAT CTRCT_11987205_EX1A-6 MAT CTRCT_Development Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "Arizona",
+     "quote": "This Agreement shall be governed by and construed and enforced in\naccordance with the laws of the State of Arizona",
+     "page": 4
+    },
+    "agreement_date": {
+     "value": "2016-09-01",
+     "quote": "entered into this 1st day of September 2016",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2026-09-01",
+     "quote": "this Agreement shall remain in effect for ten years",
+     "page": 3
+    },
+    "parties": {
+     "value": "Emerald Health Sciences Inc.; Emerald Health Nutraceuticals Inc.; Michael T. Murray, N.D.",
+     "quote": "Emerald Health Sciences Inc. (“EHS”), Emerald Health Nutraceuticals Inc. (“EHN”), and Michael T. Murray, N.D.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "EHS or EHN, on the one hand, and Dr. Murray, on the other, may terminate any Services Term of this Agreement by delivering 60 days\nwritten notice to the other party.",
+     "page": 3
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "EmmisCommunicationsCorp_20191125_8-K_EX-10.6_11906433_EX-10.6_Marketing Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "Indiana",
+     "quote": "This Agreement will be construed in accordance with the laws of the State of Indiana",
+     "page": 4
+    },
+    "agreement_date": {
+     "value": "2019-11-25",
+     "quote": "is made as of November\n25, 2019",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2022-12-31",
+     "quote": "will continue until the earlier of (i) December 31, 2022",
+     "page": 1
+    },
+    "parties": {
+     "value": "MediaCo Holding Inc.; WBLS-WLIB LLC",
+     "quote": "by and between MediaCo Holding Inc., an Indiana corporation (the “Licensee”), and WBLS-WLIB LLC",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_AMENDMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Pennsylvania",
+     "quote": "governed by and construed in accordance with the laws of the Commonwealth of Pennsylvania",
+     "page": 1
+    },
+    "agreement_date": {
+     "value": "2009-03-30",
+     "quote": "dated and effective as of March 30, 2009",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "FEDERATED INVESTMENT MANAGEMENT COMPANY; FEDERATED ADVISORY SERVICES COMPANY",
+     "quote": "between FEDERATED INVESTMENT MANAGEMENT COMPANY, a Delaware statutory trust (the “Adviser”), and\nFEDERATED ADVISORY SERVICES COMPANY",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_POWEROF": {
+   "fields": {
+    "governing_law": {
+     "value": "Pennsylvania",
+     "quote": "This Limited Power of Attorney shall be governed and construed in accordance with the laws of the Commonwealth of\nPennsylvania without reference to principles of conflicts of laws.",
+     "page": 2
+    },
+    "agreement_date": {
+     "value": "2004-01-01",
+     "quote": "KNOW ALL MEN BY THESE PRESENTS, dated as of January 1, 2004",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "perpetual",
+     "quote": "This Limited Power of Attorney shall be\nrevoked and terminated automatically upon the cancellation or termination of the Services Agreement or as to any Fund upon the\ncancellation or termination of the Adviser’s Investment Advisory Contract for such Fund.",
+     "page": 2
+    },
+    "parties": {
+     "value": "FEDERATED INVESTMENT MANAGEMENT COMPANY; FEDERATED ADVISORY SERVICES COMPANY",
+     "quote": "FEDERATED INVESTMENT MANAGEMENT COMPANY\nBy: /s/ Keith M. Schappert\nName Keith M. Schappert\nTitle: President\nAccepted and agreed to this\nJanuary 1, 2004\nFEDERATED ADVISORY SERVICES COMPANY",
+     "page": 3
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "FIDELITYNATIONALINFORMATIONSERVICES,INC_08_05_2009-EX-10.3-INTELLECTUAL PROPERTY AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Georgia",
+     "quote": "laws of the State of Georgia",
+     "page": 20
+    },
+    "agreement_date": {
+     "value": "2001-06-30",
+     "quote": "dated as of June 30,\n2001",
+     "page": 2
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "Equifax Inc.; Certegy Inc.",
+     "quote": "entered into by Equifax Inc., a Georgia corporation (\"Equifax\"), and\nCertegy Inc., a Georgia corporation (\"Certegy\").",
+     "page": 2
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "for any punitive, consequential, indirect, exemplary, special or\nincidental loss or damage suffered by the other arising from or related to this\nAgreement",
+     "page": 15
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "FOUNDATIONMEDICINE,INC_02_02_2015-EX-10.2-Collaboration Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "This Agreement shall be governed by and construed in accordance with the laws of New York, US",
+     "page": 58
+    },
+    "agreement_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "Foundation Medicine, Inc.; F. Hoffmann-La Roche Ltd; Hoffmann-La Roche Inc.",
+     "quote": "Foundation Medicine, Inc.\n/s/ Steven J. Kafka\nName: Steven J. Kafka\nTitle: Chief Operating Officer\n \nF. Hoffmann-La Roche Ltd\n/s/ Jason Coloma /s/ Stefan Arnold\nName: Jason Coloma Name: Stefan Arnold\nTitle: Global Head of Venture & Innovation, Roche Partnering Title: Head Legal Pharma\n \nHoffmann-La Roche Inc.",
+     "page": 63
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "IN NO EVENT SHALL EITHER FMI OR ROCHE BE LIABLE FOR SPECIAL, INDIRECT, INCIDENTAL\nOR CONSEQUENTIAL DAMAGES ARISING OUT OF THIS AGREEMENT BASED ON CONTRACT, TORT OR ANY OTHER LEGAL THEORY.",
+     "page": 50
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "Roche shall have the right to terminate the Agreement in its entirety, or on a Work Stream-by-Work Stream basis, except for the ctDNA Work\nStream, upon […***…] prior written notice, without cause.",
+     "page": 54
+    },
+    "most_favored_nation": {
+     "value": "Yes",
+     "quote": "If FMI enters into any subsequent agreement with another customer or collaborator which\nprovides for pricing terms for substantially the same product or services at substantially the same (or a lesser) scale, which pricing terms are more\nfavorable than those contained herein, then FMI shall notify Roche and Roche will have the right to modify this agreement to provide Roche with\nthose more favorable pricing terms.",
+     "page": 31
+    }
+   },
+   "attempts": 1
+  },
+  "FuelcellEnergyInc_20191106_8-K_EX-10.1_11868007_EX-10.1_Development Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "governed by the laws of the State of New York",
+     "page": 19
+    },
+    "agreement_date": {
+     "value": "2019-10-31",
+     "quote": "“Effective Date” means October 31, 2019.",
+     "page": 28
+    },
+    "expiration_date": {
+     "value": "2021-10-31",
+     "quote": "beginning on the\nEffective Date and ending two (2) years thereafter",
+     "page": 16
+    },
+    "parties": {
+     "value": "FuelCell Energy, Inc.; ExxonMobil Research and Engineering Company",
+     "quote": "FUELCELL ENERGY, INC.\nand\nEXXONMOBIL RESEARCH AND ENGINEERING COMPANY",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "In no event will either Party be liable to the other Party under this Agreement for any\nconsequential, indirect, special, incidental, punitive or exemplary loss or damage",
+     "page": 16
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "either Party may terminate this Agreement or all/part of a Project for any reason and at any time\nupon giving the other Party sixty (60) days prior written notice.",
+     "page": 16
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "FuseMedicalInc_20190321_10-K_EX-10.43_11575454_EX-10.43_Distributor Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "Ohio",
+     "quote": "shall be governed by and construed in accordance with Ohio\nlaw",
+     "page": 15
+    },
+    "agreement_date": {
+     "value": "2018-03-29",
+     "quote": "Dated 29/3/18",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2019-03-29",
+     "quote": "This agreement begins on the Commencement Date and, subject to clause 11.2, shall continue for an initial\nterm of one (1) years (Initial Term)",
+     "page": 10
+    },
+    "parties": {
+     "value": "Signature Orthopaedics Pty Ltd; CPM Medical Consultants, LLC",
+     "quote": "Signature Orthopaedics Pty Ltd (ACN 106 702 416) , 7 Sirius Road, Lane Cove, NSW\n(2) CPM Medical Consultants, LLC",
+     "page": 2
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "Each party agrees\nthat its only liability in respect of those representations and warranties that are set out in this agreement\n(whether made innocently or negligently) shall be for breach of contract.",
+     "page": 13
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "indefinitely after that until terminated by either party giving at least\ntwelve (12) months' prior written notice to expire on or after the expiry date of the initial term.",
+     "page": 10
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "GALACTICOMMTECHNOLOGIESINC_11_07_1997-EX-10.46-WEB HOSTING AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "agreement_date": {
+     "value": "1997-09-09",
+     "quote": "9/9/97",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "Galacticomm, Inc.; Horst Entertainment Inc.",
+     "quote": "Galacticomm, Inc. chooses to terminate this agreement, Horst\nEntertainment Inc.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "GSITECHNOLOGYINC_11_16_2009-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT between SONY ELECTRONICS INC. and GSI TECHNOLOGY, INC.": {
+   "fields": {
+    "governing_law": {
+     "value": "California",
+     "quote": "substantive Laws of the State of California",
+     "page": 19
+    },
+    "agreement_date": {
+     "value": "2009-08-28",
+     "quote": "made and entered into as of August 28, 2009",
+     "page": 4
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "GSI Technology, Inc.; Sony Electronics Inc.",
+     "quote": "GSI Technology, Inc., a Delaware \ncorporation (“PURCHASER”), on the one hand, and Sony Electronics Inc.",
+     "page": 4
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "GWG HOLDINGS, INC. - ORDERLY MARKETING AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "governed by the law of the State of New York",
+     "page": 6
+    },
+    "agreement_date": {
+     "value": "2018-12-27",
+     "quote": "entered into on December 27, 2018",
+     "page": 2
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "GWG Holdings, Inc.; the Trust Advisors to the Seller Trusts listed on Schedule A",
+     "quote": "GWG Holdings, Inc., a Delaware corporation (“GWG”), and the Trust Advisors to the Seller Trusts listed on Schedule A hereto",
+     "page": 2
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "under no circumstances shall the Trust Advisors be personally\nliable for the payment of any indebtedness or expenses or be liable for the breach or failure of any obligation, representation, warranty or covenant\nmade or undertaken under this Agreement, all such recourse being strictly to the Seller Trust Assets.",
+     "page": 7
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "HC2HOLDINGS,INC_05_14_2020-EX-10.1-COOPERATION AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Delaware",
+     "quote": "THIS AGREEMENT WILL BE GOVERNED IN\nALL RESPECTS, INCLUDING VALIDITY, INTERPRETATION AND EFFECT, BY THE LAWS OF THE STATE OF DELAWARE",
+     "page": 8
+    },
+    "agreement_date": {
+     "value": "2020-05-13",
+     "quote": "This Cooperation Agreement (this “Agreement”), dated as of May 13, 2020",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "MG Capital Management Ltd.; Percy Rockdale LLC; Rio Royal LLC; HC2 Holdings, Inc.",
+     "quote": "MG Capital Management Ltd., a Cayman\nIslands company limited by shares (“MG Capital”), Percy Rockdale LLC, a Michigan limited liability company (“Percy Rockdale”), Rio Royal LLC, a\nMichigan limited liability company (“Rio Royal”, and together with MG Capital and Percy Rockdale, the “MG Capital Parties”) and HC2 Holdings,\nInc.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "IMAGEWARESYSTEMSINC_12_20_1999-EX-10.22-MAINTENANCE AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "agreement_date": {
+     "value": "1994-01-31",
+     "quote": "This Agreement is entered into this 31 January, 1994",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "1994-12-10",
+     "quote": "\"Effective Date\" and, unless sooner terminated as provided herein, shall\n     remain in full force and effect for at least one year thereafter.",
+     "page": 2
+    },
+    "parties": {
+     "value": "SAGEM S.A., Departement MORPHO Systemes; XIMAGE corporation",
+     "quote": "SAGEM\nS.A., Departement MORPHO Systemes whose address is 33, route de la Bonne Dame,\n77300 FONTAINEBLEAU, FRANCE (hereinafter referred to as MORPHO) and XIMAGE\ncorporation",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "IN NO EVENT SHALL, XIMAGE BE LIABLE TO MORPHO FOR ANY INCIDENTAL,\n     CONSEQUENTIAL, SPECIAL OR INDIRECT DAMAGES",
+     "page": 5
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "IMMUNOMEDICSINC_08_07_2019-EX-10.1-PROMOTION AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "shall be governed in accordance with the substantive laws of the State of New York",
+     "page": 48
+    },
+    "agreement_date": {
+     "value": "2019-04-05",
+     "quote": "Dated as of: April 5, 2019",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2020-03-31",
+     "quote": "“Expiration Date” means March 31, 2020.",
+     "page": 8
+    },
+    "parties": {
+     "value": "Janssen Biotech, Inc.; Immunomedics, Inc.",
+     "quote": "JANSSEN BIOTECH, INC.\nand\nIMMUNOMEDICS, INC.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "NO PARTY OR ANY OF ITS\nAFFILIATES WILL BE LIABLE TO THE OTHER PARTY OR ITS AFFILIATES UNDER ANY CONTRACT, WARRANTY,\nNEGLIGENCE, TORT, STRICT LIABILITY OR OTHER LEGAL OR EQUITABLE THEORY FOR ANY SPECIAL,\nINDIRECT, INCIDENTAL, PUNITIVE, MULTIPLIED OR CONSEQUENTIAL DAMAGES",
+     "page": 42
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "IPAYMENT,INC_05_14_2007-EX-10.1-SPONSORSHIP AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "This Agreement shall be governed by and construed in accordance with the laws of the State of New York",
+     "page": 32
+    },
+    "agreement_date": {
+     "value": "2007-01-29",
+     "quote": "dated as of January 29, 2007",
+     "page": 2
+    },
+    "expiration_date": {
+     "value": "2010-06-30",
+     "quote": "The initial term of this Agreement shall be four (4) Processing Years commencing on the Effective Date of this Agreement and\nending on June 30, 2010",
+     "page": 24
+    },
+    "parties": {
+     "value": "iPayment, Inc.; First Data Merchant Services Corporation; Wells Fargo Bank, N.A.",
+     "quote": "is by and between iPayment, Inc. (“ISO”), First\nData Merchant Services Corporation (“FDMS”), and Wells Fargo Bank, N.A. (“Bank”).",
+     "page": 2
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "in no event shall any party hereto, their respective Affiliates or any of\ntheir respective directors, officers, employees, agents or subcontractors, be liable under any theory of tort, contract, strict liability or\nother legal theory for lost profits, lost revenues, lost business opportunities, exemplary, punitive, special, incidental, indirect or\nconsequential damages",
+     "page": 29
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "At any time upon one hundred eighty (180) days prior written notice to the SERVICERS with no penalty.",
+     "page": 27
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "IdeanomicsInc_20160330_10-K_EX-10.26_9512211_EX-10.26_Content License Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "This Agreement shall be governed by and construed in all respects in\naccordance with the laws of the State of New York",
+     "page": 13
+    },
+    "agreement_date": {
+     "value": "2015-12-21",
+     "quote": "dated as of December 21, 2015",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2035-12-21",
+     "quote": "shall commence on the Effective Date listed above\nand continue for twenty (20) years",
+     "page": 7
+    },
+    "parties": {
+     "value": "Beijing Sun Seven Stars Culture Development Limited; YOU ON DEMAND HOLDINGS, INC.",
+     "quote": "Beijing Sun Seven Stars Culture Development Limited, a\nP.R.C. company with an address at Eastern Fangzheng Road, Southern Dongying Village, Hancunhe\nTown, Fangshan District, Beijing City, P.R.C. (“Licensor”), and YOU ON DEMAND HOLDINGS, INC.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "EXCEPT FOR THE ABOVE INDEMNIFICATION OBLIGATIONS AND FOR BREACHES OF SECTION 14, NEITHER\nPARTY SHALL BE LIABLE TO THE OTHER FOR ANY INCIDENTAL, CONSEQUENTIAL, SPECIAL OR PUNITIVE DAMAGES\nARISING OUT OF THIS AGREEMENT",
+     "page": 13
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "ImineCorp_20180725_S-1_EX-10.5_11275970_EX-10.5_Distributor Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "Indiana",
+     "quote": "This Agreement shall be governed by and construed pursuant to the laws of the\nState of Indiana, U.S.A.",
+     "page": 8
+    },
+    "agreement_date": {
+     "value": "2018-07-19",
+     "quote": "made and entered into as of this 19th day of July 2018",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2020-07-19",
+     "quote": "This Agreement shall become effective upon the date first written above and shall remain in full force and effect\nfor a period of two years (2)",
+     "page": 6
+    },
+    "parties": {
+     "value": "Sunwai Technology; iMine Corporation",
+     "quote": "Sunwai Technology iMine Corporation",
+     "page": 9
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "IN NO EVENT SHALL JRVS’S LIABILITY ARISING OUT OF THIS AGREEMENT EXCEED\nTHE AMOUNT RECEIVED BY JRVS FROM THE DISTRIBUTOR HEREUNDER FOR THE PRODUCT GIVING RISE TO THE\nLIABILITY.",
+     "page": 7
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "This Agreement may be terminated by either party for any reason or no reason, whether\nor not extended beyond the initial term, by giving the other party written notice ninety (90) days in advance.",
+     "page": 6
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "InmodeLtd_20190729_F-1A_EX-10.9_11743243_EX-10.9_Manufacturing Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "Israel",
+     "quote": "law of the State of Israel",
+     "page": 12
+    },
+    "agreement_date": {
+     "value": "2011-04-01",
+     "quote": "effective as of the 1.4.2011",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2012-04-01",
+     "quote": "This Agreement shall commence on the Effective Date and shall continue for an initial term of year as of the Effective Date.",
+     "page": 1
+    },
+    "parties": {
+     "value": "INVASIX LTD.; FLEXTRONICS ISRAEL LTD.",
+     "quote": "INVASIX LTD., with a principal place of business at Tavor Building, Shaar Yokneam, POB 533, Yokneam 20692, Israel. Hereinafter referred to as\n“Customer”\nAnd\nFLEXTRONICS ISRAEL LTD.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "IN NO EVENT SHALL EITHER PARTY BE LIABLE TO THE OTHER FOR ANY INCIDENTAL, CONSEQUENTIAL,\nSPECIAL OR PUNITIVE DAMAGES OF ANY KIND OR NATURE ARISING OUT OF THIS AGREEMENT OR THE SALE OF PRODUCTS",
+     "page": 11
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "either party may terminate this Agreement at any time without cause by\ngiving to the other party, not less than four (4) months written notice.",
+     "page": 9
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "InnerscopeHearingTechnologiesInc_20181109_8-K_EX-10.6_11419704_EX-10.6_Distributor Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "United States; Florida",
+     "quote": "This Agreement shall be governed in all respects by the laws of the United States\nand the State of Florida, except for conflict of laws provisions.",
+     "page": 5
+    },
+    "agreement_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "Erchonia Corporation; InnerScope Hearing Technologies Inc",
+     "quote": "Erchonia Corporation. (“Erchonia”) whose address\nis 650 Atlantis Rd., Melbourne, Florida, USA, 32904 and InnerScope Hearing Technologies Inc",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "IN NO EVENT SHALL Erchonia BE LIABLE FOR ANY LOSS OF PROFIT OR ANY OTHER\nCOMMERCIAL DAMAGE, INCLUDING BUT NOT LIMITED TO SPECIAL, INCIDENTAL,\nCONSEQUENTIAL OR OTHER INDIRECT DAMAGES UNDER ANY CAUSE OF ACTION ARISING\nOUT OF OR RELATING TO THIS AGREEMENT",
+     "page": 4
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "IntegrityFunds_20200121_485BPOS_EX-99.E UNDR CONTR_11948727_EX-99.E UNDR CONTR_Service Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "Kansas",
+     "quote": "This Agreement shall be construed in accordance with the laws of the State of Kansas.",
+     "page": 8
+    },
+    "agreement_date": {
+     "value": "2020-01-18",
+     "quote": "Dated: January 18, 2020",
+     "page": 8
+    },
+    "expiration_date": {
+     "value": "2022-01-18",
+     "quote": "This Agreement shall continue until January 18, 2022",
+     "page": 7
+    },
+    "parties": {
+     "value": "Integrity Short Term Government Fund; Integrity Funds Distributor, LLC",
+     "quote": "Integrity Short Term Government Fund\nBy: /s/ Shannon D. Radke\nShannon D. Radke - President\nAccepted:\nIntegrity Funds Distributor, LLC",
+     "page": 8
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "This Agreement is terminable with respect to the Fund, without penalty, (a) on 60 days’\nwritten notice, by vote of a majority of the Qualified Trustees or by vote of a majority (as defined in the 1940 Act) of the\noutstanding voting securities of the Fund or (b) on 90 days’ written notice by Integrity.",
+     "page": 7
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "IntegrityMediaInc_20010329_10-K405_EX-10.17_2373875_EX-10.17_Co-Branding Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "Tennessee",
+     "quote": "the validity, interpretation and legal effect\n                  of this Agreement will be governed by the laws of the State of\n                  Tennessee",
+     "page": 6
+    },
+    "agreement_date": {
+     "value": "2000-01-10",
+     "quote": "This Agreement, entered into this the 10th day of January 2000",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2004-12-31",
+     "quote": "shall Continue through December 31, 2004 (\"the Term\").",
+     "page": 4
+    },
+    "parties": {
+     "value": "INTEGRITY INCORPORATED; TIME LIFE, INC.",
+     "quote": "INTEGRITY INCORPORATED                      TIME LIFE, INC.",
+     "page": 6
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "such party may file an action regarding same\n         within two (2) years and six (6) months after the applicable statement\n         is rendered, after which time any such action will be deemed barred.",
+     "page": 4
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "LECLANCHÉ S.A. - JOINT DEVELOPMENT AND MARKETING AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Switzerland",
+     "quote": "This Agreement shall be governed by and construed in accordance with\nSwiss law.",
+     "page": 9
+    },
+    "agreement_date": {
+     "value": "2014-04-06",
+     "quote": "This AGREEMENT is made on April 6, 2014",
+     "page": 2
+    },
+    "expiration_date": {
+     "value": "2015-04-06",
+     "quote": "this Agreement shall remain in force for an Initial\nPeriod of 1 year",
+     "page": 9
+    },
+    "parties": {
+     "value": "Leclanché S.A.; Oak Ridge Energy Technologies, Inc.",
+     "quote": "LECLANCHÉ SA\nAND\nOAK RIDGE ENERGY TECHNOLOGIES, INC.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "This Agreement will be governed by and construed in accordance with the laws of the State of New York",
+     "page": 13
+    },
+    "agreement_date": {
+     "value": "2019-12-23",
+     "quote": "is entered into as of\n12-23-2019 , 2019 (the “Effective Date”).",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2024-12-23",
+     "quote": "The Term shall commence upon the Effective Date and shall continue for an initial term of five (5) years.",
+     "page": 9
+    },
+    "parties": {
+     "value": "Legacy Education Alliance Holdings, Inc.; T&B Seminars, Inc.",
+     "quote": "Legacy Education Alliance Holdings, Inc. T&B Seminars, Inc.",
+     "page": 13
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "NEITHER PARTY WILL, UNDER ANY CIRCUMSTANCES, BE LIABLE TO THE OTHER PARTY FOR ANY LOST PROFITS\nOR ANY OTHER SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES ARISING OUT OF OR RELATING TO THIS AGREEMENT",
+     "page": 11
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "MANAKOASERVICESCORP_11_21_2007-EX-7.5-STRATEGIC ALLIANCE AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "agreement_date": {
+     "value": "2006-06-14",
+     "quote": "14 day of June 2006",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2007-06-14",
+     "quote": "The term of the Agreement will be for 12 months unless terminated sooner.",
+     "page": 3
+    },
+    "parties": {
+     "value": "UTEK Corporation; Manakoa Services Corporation",
+     "quote": "UTEK Corporation     Manakoa Services Corporation",
+     "page": 5
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "Either party may terminate this Agreement at any time with 30 days written notice.",
+     "page": 3
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "MARTINMIDSTREAMPARTNERSLP_01_23_2004-EX-10.3-TRANSPORTATION SERVICES AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Texas",
+     "quote": "governed by and construed in accordance with the laws of the State of\nTexas.",
+     "page": 2
+    },
+    "agreement_date": {
+     "value": "2003-12-23",
+     "quote": "executed this 23rd day of December, 2003",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2006-12-23",
+     "quote": "The initial term of this Agreement shall be for 3 years (the “Initial Term”) commencing on the date\nfirst set forth above",
+     "page": 1
+    },
+    "parties": {
+     "value": "Martin Operating Partnership L.P.; Midstream Fuel Service LLC",
+     "quote": "Martin\nOperating Partnership L.P., a Delaware limited partnership (“Owner”), and Midstream Fuel Service LLC",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "The foregoing indemnities shall expressly exclude any liability for consequential, punitive, special or similar damages, including, without limitation,\nlost profits.",
+     "page": 4
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "MIDDLEBROOKPHARMACEUTICALS,INC_03_18_2010-EX-10.1-PROMOTION AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "North Carolina",
+     "quote": "laws of the State of North Carolina",
+     "page": 13
+    },
+    "agreement_date": {
+     "value": "2010-02-03",
+     "quote": "entered into as of February 3, 2010",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "MiddleBrook Pharmaceuticals, Inc.; DoctorDirectory.com, Inc.",
+     "quote": "MiddleBrook Pharmaceuticals, Inc. (“MBRK”), a Delaware corporation with offices at 7 Village Circle, Suite 100, \nWestlake, TX 76262 and DoctorDirectory.com, Inc.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "NEITHER PARTY SHALL BE LIABLE TO THE OTHER PARTY, UNDER \nANY LEGAL OR EQUITABLE THEORY, FOR ANY INCIDENTAL, SPECIAL OR INDIRECT DAMAGES OF ANY KIND",
+     "page": 12
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "MOSSIMOINC_04_14_2000-EX-10.14-ENDORSEMENT AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Ohio",
+     "quote": "This agreement shall be governed by, and\nits provisions enforced in accordance with, the laws of the State of Ohio",
+     "page": 4
+    },
+    "agreement_date": {
+     "value": "2000-01-01",
+     "quote": "THIS AGREEMENT, made and entered into as of this 1st day of January,\n2000",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2003-12-31",
+     "quote": "\"Contract Period\" shall mean that period of time commencing on\n                  January 1, 2000 and concluding December 31, 2003",
+     "page": 1
+    },
+    "parties": {
+     "value": "MOSSIMO, INC.; DAVID DUVAL ENTERPRISES, INC.",
+     "quote": "MOSSIMO, INC.                                  DAVID DUVAL ENTERPRISES, INC.",
+     "page": 5
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "Licensor's\nliability to Company shall not exceed the remuneration, excluding reimbursement\nof expenses, actually paid to Licensor by Company.",
+     "page": 4
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "MOVADOGROUPINC_04_30_2003-EX-10.28-ENDORSEMENT AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "all rights\nhereunder shall be governed by and construed in accordance with the laws of the\nState of New York",
+     "page": 2
+    },
+    "agreement_date": {
+     "value": "2003-04-04",
+     "quote": "the parties hereto have executed this Agreement\nas of this 4th day of April, 2003.",
+     "page": 3
+    },
+    "expiration_date": {
+     "value": "perpetual",
+     "quote": "this Agreement shall terminate upon the Trust's payment to the\nCompany of the sum of the aggregate amount of the premiums paid under the Policy\nsince inception",
+     "page": 2
+    },
+    "parties": {
+     "value": "Movado Group, Inc.; The Grinberg Family Trust",
+     "quote": "Movado Group, Inc. (the \"Company\") and the Trustees of the\nGrinberg Family Trust",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "MPLXLP_06_17_2015-EX-10.1-TRANSPORTATION SERVICES AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Ohio",
+     "quote": "This Agreement shall be construed and interpreted in accordance with the laws of the State of Ohio",
+     "page": 14
+    },
+    "agreement_date": {
+     "value": "2015-06-11",
+     "quote": "is dated as of June 11, 2015",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "Marathon Petroleum Company LP; Marathon Pipe Line LLC",
+     "quote": "Marathon Petroleum\nCompany LP (“Shipper”) and Marathon Pipe Line LLC",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "in the event of any breach of a term or condition of this Agreement by either Party, the\nother Party’s remedy shall be limited to the direct damages caused thereby",
+     "page": 12
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "If MPL is in compliance with the terms and conditions of this Agreement, and Shipper decides to\nterminate this Agreement after the Effective Date but prior to the commencement of transportation service on the Pipeline, Shipper shall\nnotify MPL of its decision to terminate within one hundred and eighty (180) days of the Project’s in-service date",
+     "page": 12
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "MTITECHNOLOGYCORP_11_16_2004-EX-10.102-Reseller Agreement Premier Addendum": {
+   "fields": {
+    "governing_law": {
+     "value": "Colorado",
+     "quote": "This Agreement shall be governed by and construed in\naccordance with the laws of the State of Colorado",
+     "page": 4
+    },
+    "agreement_date": {
+     "value": "2004-09-29",
+     "quote": "THE EFFECTIVE DATE OF THIS RESELLER AGREEMENT SHALL BE: Sept 29, 2004",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2005-09-29",
+     "quote": "The initial term of this Agreement shall be for a period of one (1) year from\nthe Effective Date",
+     "page": 6
+    },
+    "parties": {
+     "value": "McDATA Corporation; MTI Technology Corporation",
+     "quote": "McDATA CORPORATION(McDATA)            RESELLER MTI TECHNOLOGY CORPORATION",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "IN NO EVENT WILL EITHER\nPARTY BE LIABLE FOR ANY INDIRECT, PUNITIVE, SPECIAL, INCIDENTAL, EXEMPLARY OR\nCONSEQUENTIAL DAMAGES",
+     "page": 4
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "Either party may terminate this Agreement without\ncause upon sixty (60) days prior written notice to the other party.",
+     "page": 2
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "MidwestEnergyEmissionsCorp_20080604_8-K_EX-10.2_3093976_EX-10.2_Content License Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "California",
+     "quote": "This Agreement is to be governed by and construed in accordance with the Laws of the State of California",
+     "page": 8
+    },
+    "agreement_date": {
+     "value": "2008-06-02",
+     "quote": "THIS AGREEMENT is made as of this 2nd day of June, 2008",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2010-06-02",
+     "quote": "effect commencing on the date of execution by both Parties and shall extend for an initial term of two\n(2) years.",
+     "page": 4
+    },
+    "parties": {
+     "value": "Digicorp, Inc.; New China Media, LLC; YGP, LLC; TWK Holdings, LLC",
+     "quote": "DIGICORP, INC.\nAND\nNEW CHINA MEDIA, LLC; YGP, LLC and TWK HOLDINGS, LLC",
+     "page": 10
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "IN NO EVENT WILL CONTENT PROVIDER BE LIABLE TO COMPANY NOR WILL\nCOMPANY BE LIABLE TO CONTENT PROVIDER FOR ANY SPECIAL, INCIDENTAL\nOR CONSEQUENTIAL DAMAGES, WHETHER BASED ON BREACH OF CONTRACT,\nTORT (INCLUDING NEGLIGENCE) OR OTHERWISE",
+     "page": 7
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "COMPANY may, in its unfettered discretion, terminate this Agreement at any time after first giving CONTENT PROVIDER ten (10) days advance notice thereof.",
+     "page": 4
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "MorganStanleyDirectLendingFund_20191119_10-12GA_EX-10.5_11898508_EX-10.5_Trademark License Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "THIS AGREEMENT SHALL BE GOVERNED BY, AND CONSTRUED AND INTERPRETED IN ACCORDANCE\nWITH, THE LAW OF THE STATE OF NEW YORK.",
+     "page": 5
+    },
+    "agreement_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "expiration_date": {
+     "value": "perpetual",
+     "quote": "The term of this Agreement commences on the Effective Date and continues in perpetuity",
+     "page": 2
+    },
+    "parties": {
+     "value": "Morgan Stanley Investment Management Inc.; Morgan Stanley Direct Lending Fund",
+     "quote": "Morgan Stanley Investment Management Inc. (“Licensor”), and Morgan Stanley Direct Lending Fund",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "EXCEPT WITH RESPECT TO LICENSEE’S INDEMNIFICATION OBLIGATIONS UNDER SECTION 7, NEITHER PARTY WILL\nBE LIABLE TO THE OTHER PARTY FOR SPECIAL, INDIRECT, CONSEQUENTIAL, EXEMPLARY, PUNITIVE OR INCIDENTAL DAMAGES",
+     "page": 3
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "NANOPHASETECHNOLOGIESCORP_11_01_2005-EX-99.1-DISTRIBUTOR AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Delaware",
+     "quote": "This Agreement shall be governed by and interpreted under and in accordance with the laws of the State of Delaware",
+     "page": 10
+    },
+    "agreement_date": {
+     "value": "2005-10-24",
+     "quote": "THIS AGREEMENT, dated as of October 24, 2005",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2010-10-24",
+     "quote": "The initial term of this Agreement shall be for a period of five (5) years from the date first set forth above",
+     "page": 8
+    },
+    "parties": {
+     "value": "Johnson Matthey Catalog Company, Inc.; Nanophase Technologies Corporation",
+     "quote": "JOHNSON MATTHEY CATALOG COMPANY, INC., a Delaware corporation, d/b/a\nALFA AESAR (hereinafter referred to as “ALFA AESAR”), having a mailing address of 30 Bond Street, Ward Hill, MA 01835-8099 and Nanophase\nTechnologies Corporation",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "THE CORRECTION OF SUCH DEFECT BY REPAIR OR CREDITING ALFA AESAR’S ACCOUNT FOR THE COST OF THE\nPRODUCT IN THE MANNER SET FORTH ABOVE SHALL CONSTITUTE THE SOLE AND EXCLUSIVE REMEDY OF DISTRIBUTOR WITH\nRESPECT TO ANY WARRANTY GIVEN HEREIN RELATING TO ANY PRODUCT SOLD OR DELIVERED HEREUNDER.",
+     "page": 7
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "By either party for any reason by providing six (6) months prior written notice expressly terminating this Agreement.",
+     "page": 8
+    },
+    "most_favored_nation": {
+     "value": "Yes",
+     "quote": "NTC agrees that the Product Prices, benefits and allowances offered to ALFA AESAR shall not be less favorable than those offered on Products\nprovided to agents, distributors or marketed directly by NTC to any customers, other than the Product Prices existing as of the date of this\nAgreement with NTC’s commercial partners.",
+     "page": 2
+    }
+   },
+   "attempts": 1
+  },
+  "NEONSYSTEMSINC_03_01_1999-EX-10.5-DISTRIBUTOR AGREEMENT_Amendment": {
+   "fields": {
+    "governing_law": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "agreement_date": {
+     "value": "1999-01-01",
+     "quote": "THIS FIRST AMENDMENT TO DISTRIBUTOR AGREEMENT (this \"Amendment\") is made\nand entered into as of the 1st day of January, 1999",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2004-03-31",
+     "quote": "This Agreement shall be effective\n          through and including March 31, 2004.",
+     "page": 2
+    },
+    "parties": {
+     "value": "Peregrine/Bridge Transfer Corporation; NEON Systems, Inc.; Skunkware, Inc.",
+     "quote": "Skunkware, Inc., a Delaware corporation, hereby joins in that certain\nDistributor Agreement dated as of January 1, 1996, between Peregrine/Bridge\nTransfer Corporation (\"PBTC\") and NEON Systems, Inc.",
+     "page": 5
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "NETGROCERINC_07_31_1998-EX-10.15-SPONSORSHIP AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "California",
+     "quote": "This Agreement will be governed by and\n                  construed in accordance with the laws of the State of\n                  California",
+     "page": 8
+    },
+    "agreement_date": {
+     "value": "1997-12-15",
+     "quote": "This agreement (\"Agreement\") is entered into as of the 15th day of December,\n1997",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "Excite, Inc.; NetGrocer, Inc.",
+     "quote": "Excite, Inc., a California corporation,\nlocated at 555 Broadway, Redwood City, California 94063 (\"Excite\"), and\nNetGrocer, Inc.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "EXCEPT UNDER SECTION 11(a), IN NO EVENT WILL EITHER PARTY BE LIABLE TO\n         THE OTHER FOR ANY SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES",
+     "page": 7
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "NEXSTARFINANCEHOLDINGSINC_03_27_2002-EX-10.26-OUTSOURCING AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Maryland",
+     "quote": "This Agreement shall be governed and construed in\naccordance with the laws of Maryland, without regard to its choice of law rules.",
+     "page": 10
+    },
+    "agreement_date": {
+     "value": "2001-11-28",
+     "quote": "(this \"Agreement\") dated November 28, 2001.",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2008-11-28",
+     "quote": "Unless earlier terminated in accordance with\nthe terms hereof, the term of this Agreement shall end on the seventh\nanniversary of the date hereof.",
+     "page": 4
+    },
+    "parties": {
+     "value": "WYZZ, Inc.; WYZZ Licensee, Inc.; Nexstar Broadcasting of Peoria, L.L.C.",
+     "quote": "WYZZ, Inc. and WYZZ Licensee, Inc. (collectively \"WYZZ\") and Nexstar\nBroadcasting of Peoria, L.L.C.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "Nexstar may not assert consequential, special or punitive\ndamages or any claim for lost profits",
+     "page": 13
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "This Agreement may be terminated by Nexstar by\nwritten notice to WYZZ (i) any time upon six (6) months prior notice",
+     "page": 11
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "NakedBrandGroupInc_20150731_POS AM (on S-1)_EX-10.75_9196027_EX-10.75_Endorsement Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "be governed by and construed exclusively in accordance with the laws of the State of New York.",
+     "page": 13
+    },
+    "agreement_date": {
+     "value": "2015-06-15",
+     "quote": "is dated as of this 15th day of June, 2015",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2019-06-15",
+     "quote": "The initial term of this Agreement shall be for a period of four (4) years, commencing on the Effective Date",
+     "page": 1
+    },
+    "parties": {
+     "value": "Naked Brand Group, Inc.; Wade Enterprises, LLC; Dwyane Wade",
+     "quote": "between The Naked Brands Group, Inc., a Delaware corporation (“Naked”), and Wade Enterprises, LLC (“Wade Enterprises”), an Alaska limited\nliability company f/s/o Dwyane Wade",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "PFSFUNDS_06_26_2020-EX-99.H OTH MAT CONT-SERVICES AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Massachusetts",
+     "quote": "governed by the laws of the State of\nMassachusetts.",
+     "page": 3
+    },
+    "agreement_date": {
+     "value": "2020-06-24",
+     "quote": "AGREEMENT dated as of June 24, 2020",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2022-06-24",
+     "quote": "The term of this Services Agreement shall begin on the date of execution and shall continue in effect for a\nperiod of two years.",
+     "page": 2
+    },
+    "parties": {
+     "value": "PFS Funds; Potomac Fund Management, Inc.",
+     "quote": "between PFS Funds (the “Trust”), a Massachusetts business trust, and Potomac Fund\nManagement, Inc.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "This Agreement may be terminated without the payment of any penalty by either party upon sixty (60) days’ written\nnotice to the other party.",
+     "page": 2
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "PRECIGEN,INC_01_22_2020-EX-99.1-JOINT FILING AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "agreement_date": {
+     "value": "2019-01-07",
+     "quote": "Dated: January 7, 2019",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "Merck Serono SA; Merck KGaA; Ares Trading SA",
+     "quote": "Additional Reporting Person (a): Merck Serono SA\nAddress: Zone Industrielle\n1267 Coinsins, Switzerland\nAdditional Reporting Person (b): Merck KGaA\nAddress: Frankfurter Str. 250\n64293 Darmstadt, Germany\nDesignated Filer: Ares Trading SA",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "PROFOUNDMEDICALCORP_08_29_2019-EX-4.5-SUPPLY AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Netherlands",
+     "quote": "will be governed by and construed in accordance with the Laws of the Netherlands.",
+     "page": 25
+    },
+    "agreement_date": {
+     "value": "2017-07-31",
+     "quote": "THIS AGREEMENT is made July 31, 2017",
+     "page": 2
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "PROFOUND MEDICAL INC.; PHILIPS MEDICAL SYSTEMS NEDERLAND B.V.",
+     "quote": "PROFOUND MEDICAL INC.\nand\nPHILIPS MEDICAL SYSTEMS NEDERLAND B.V.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "Customer, in its sole discretion, may terminate this Agreement, without cause, by providing six (6) months prior written notice to Philips.",
+     "page": 14
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "PaperexchangeComInc_20000322_S-1A_EX-10.4_5202103_EX-10.4_Co-Branding Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "Pennsylvania",
+     "quote": "This Agreement shall be governed by and interpreted\nunder the laws of the Commonwealth of Pennsylvania",
+     "page": 9
+    },
+    "agreement_date": {
+     "value": "1999-09-30",
+     "quote": "This Co-Branding Agreement (this \"Agreement\") dated September 30, 1999",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2003-09-29",
+     "quote": "Initial Term shall mean the Effective Date through the day prior to\nthe fourth anniversary of the Effective Date",
+     "page": 1
+    },
+    "parties": {
+     "value": "VerticalNet, Inc.; PaperExchange.com, LLC",
+     "quote": "VERTICALNET, INC.                           PAPEREXCHANGE.COM, LLC",
+     "page": 11
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "EACH PARTY'S\nLIABILITY FOR DAMAGES HEREUNDER SHALL NOT EXCEED $1,000,000.",
+     "page": 9
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement1": {
+   "fields": {
+    "governing_law": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "agreement_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "SEATTLE SOFTWARE DEVELOPERS, Inc.; PELICAN DELIVERS INC.",
+     "quote": "SEATTLE SOFTWARE\nDEVELOPERS, Inc.\nBy: /s/ Julian Valentine\nJulian Valentine, VP\nAcceptance by Client:\nPELICAN DELIVERS INC.",
+     "page": 11
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "PenntexMidstreamPartnersLp_20150416_S-1A_EX-10.4_9042833_EX-10.4_Transportation Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "Texas",
+     "quote": "shall be governed, interpreted and construed in accordance with the laws\nof the State of Texas",
+     "page": 15
+    },
+    "agreement_date": {
+     "value": "2015-04-14",
+     "quote": "made and entered into on the 14th day of April, 2015",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "PennTex North Louisiana Operating, LLC; MRD Operating LLC",
+     "quote": "PennTex North Louisiana Operating, LLC, a Delaware limited liability company (“Transporter”), and MRD Operating LLC",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "NO PARTY SHALL BE LIABLE FOR CONSEQUENTIAL, INCIDENTAL, PUNITIVE, EXEMPLARY OR INDIRECT DAMAGES",
+     "page": 14
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "until the end of the fifteenth\n(15th) Contract Year, and shall continue in full force and effect thereafter until terminated by either Party by providing thirty (30) calendar days’ prior\nwritten notice of termination to the other Party",
+     "page": 17
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "PhoenixNewMediaLtd_20110421_F-1_EX-10.17_6958322_EX-10.17_Content License Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "People's Republic of China",
+     "quote": "The execution, validity, interpretation, enforcement and dispute resolution of this Agreement shall be governed by the PRC Law.",
+     "page": 9
+    },
+    "agreement_date": {
+     "value": "2009-11-24",
+     "quote": "This Program Content License Agreement (“Agreement”) is entered into between the following two parties on November 24, 2009 in Beijing:",
+     "page": 2
+    },
+    "expiration_date": {
+     "value": "2014-11-24",
+     "quote": "have a term of five (5) years commencing as of the effective date hereof.",
+     "page": 8
+    },
+    "parties": {
+     "value": "Phoenix Satellite Television Company Limited; Beijing Tianying Jiuzhou Network Technology Co., Ltd.",
+     "quote": "Party A: Phoenix Satellite Television Company Limited \n  \n  \nParty B: Beijing Tianying Jiuzhou Network Technology Co., Ltd.",
+     "page": 11
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "which losses shall \ninclude only direct losses, reasonable expenses and reasonable attorney fees.",
+     "page": 8
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "PhotronicsInc_20171219_10-QA_EX-10.28_10982650_EX-10.28_Outsourcing Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "agreement_date": {
+     "value": "2017-05-16",
+     "quote": "made and entered into as of the 16th day of May, 2017",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "Photronics, Inc.; Dai Nippon Printing Co., Ltd.; Photronics DNP Photomask Corporation; Xiamen American Japan Photronics Mask Co., Ltd.",
+     "quote": "Photronics, Inc., a Connecticut corporation with its principal place of business at 15 Secor Road, Brookfield, Connecticut, U.S.A\n(“Photronics”),\nDai Nippon Printing Co., Ltd., a Japanese corporation with its principal place of business at 1-1, Ichigaya Kagacho 1-chome,\nShinjuku-ku, Tokyo, Japan (“DNP”),\nPhotronics DNP Photomask Corporation, a company limited by shares organized and formed under the Company Act of the\nRepublic of China with its principal place of business at 4f, #2, Li-Hsin Road, Science Park, Hsinchu, Taiwan, ROC (“PDMC”), and\nXiamen American Japan Photronics Mask Co., Ltd.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "IN NO EVENT SHALL A PARTY’S CUMULATIVE\nLIABILITY ARISING OUT OF THIS AGREEMENT EXCEED THE AMOUNTS ACTUALLY PAID, PAYABLE, RECEIVED OR RECEIVABLE BY\nSUCH PARTY FOR THE PRODUCTS CONCERNED THEREWITH HEREUNDER PURSUANT TO THIS AGREEMENT DURING THE TWELVE (12)\nMONTHS PRIOR TO THE OCCURRENCE OF THE INITIAL EVENT FOR WHICH A PARTY RECOVERS DAMAGES HEREUNDER.",
+     "page": 7
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "Principal Life Insurance Company - Broker Dealer Marketing and Servicing Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "Iowa",
+     "quote": "This Agreement shall be governed by and construed in accordance with the laws of the State of Iowa.",
+     "page": 6
+    },
+    "agreement_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "expiration_date": {
+     "value": "perpetual",
+     "quote": "Any Party hereto may terminate this Agreement at any time upon prior written notice.",
+     "page": 6
+    },
+    "parties": {
+     "value": "ABC Company; Princor Financial Services Corporation; Principal Life Insurance Company",
+     "quote": "ABC Company, Broker Dealer  \n  \n  \nBy: ____________________________  \n  \n_______________________________  \nPlease type or print name  \n  \n_______________________________  \nPlease type or print Title  \n  \nDate: __________________________  \n  \n \n  \nPrincor Financial Services Corporation  \n  \nBy: _______________________________________  \nMarty Richardson  \nOperations Officer  \n  \nDate: ____________________________________  \n  \nPrincipal Life Insurance Company",
+     "page": 7
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "Any Party hereto may terminate this Agreement at any time upon prior written notice.",
+     "page": 6
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "PrudentialBancorpInc_20170606_8-K_EX-10.4_10474434_EX-10.4_Endorsement Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "Pennsylvania",
+     "quote": "This Agreement will be governed by the laws of the State of Pennsylvania.",
+     "page": 4
+    },
+    "agreement_date": {
+     "value": "2017-06-01",
+     "quote": "THIS AGREEMENT is made and entered into this 1st day of June, 2017",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "perpetual",
+     "quote": "This Agreement may be terminated at any time while the Employee is living by written notice thereof by either the Employer or the Employee to the\nother; and, in any event, this Agreement will terminate upon termination of the Employee's employment.",
+     "page": 3
+    },
+    "parties": {
+     "value": "Prudential Bank; Jeffrey Hanuscin",
+     "quote": "Prudential Bank (hereinafter referred to as the\n\"Employer\"), located in Philadelphia, Pennsylvania and Jeffrey Hanuscin",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "REGANHOLDINGCORP_03_31_2008-EX-10-LICENSE AND HOSTING AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Georgia",
+     "quote": "RATHER THESE RIGHTS AND OBLIGATIONS SHALL BE GOVERNED BY THE\nLAWS, OTHER THAN CHOICE OF LAW RULES, OF THE STATE OF GEORGIA.",
+     "page": 17
+    },
+    "agreement_date": {
+     "value": "2007-10-17",
+     "quote": "made effective as of the 17th day of October, 2007",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "Transaction Applications Group, Inc.; Legacy Marketing Group, Inc.",
+     "quote": "Transaction Applications Group, Inc., a Nebraska corporation (“TAG”), and Legacy Marketing Group, Inc.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "Neither party shall be liable to the other pursuant to this Agreement for any amounts representing loss of profit,\nloss of business or indirect, consequential, exemplary, or punitive damages of the other party.",
+     "page": 9
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "RgcResourcesInc_20151216_8-K_EX-10.3_9372751_EX-10.3_Franchise Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "agreement_date": {
+     "value": "2015-11-17",
+     "quote": "17th day of November, 2015",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2036-01-01",
+     "quote": "twenty (20) years, commencing on January 1, 2016",
+     "page": 1
+    },
+    "parties": {
+     "value": "Town of Vinton, Virginia; Roanoke Gas Company",
+     "quote": "TOWN OF VINTON, VIRGINIA, a Virginia municipal corporation (“Grantor”), and ROANOKE GAS COMPANY",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "SEPARATEACCOUNTIIOFAGL_05_02_2011-EX-99.(J)(4)-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "This Agreement shall be governed by and construed in accordance with the\n       laws of New York",
+     "page": 4
+    },
+    "agreement_date": {
+     "value": "2011-03-30",
+     "quote": "entered into and effective as of March 30, 2011",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "perpetual",
+     "quote": "Unless earlier terminated in accordance with this paragraph 8, this\n       Agreement shall continue indefinitely.",
+     "page": 3
+    },
+    "parties": {
+     "value": "American International Group, Inc.; American General Life Insurance Company of Delaware",
+     "quote": "American\nInternational Group, Inc., a corporation organized under the laws of the State\nof Delaware (\"AIG\"), and American General Life Insurance Company of Delaware",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "SLINGERBAGINC_05_27_2020-EX-10.7-CONSULTING AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "This Agreement will be construed and interpreted in accordance with the laws of the State of New York",
+     "page": 8
+    },
+    "agreement_date": {
+     "value": "2020-04-30",
+     "quote": "amended and restated service agreement\ndated 30 April 2020",
+     "page": 9
+    },
+    "expiration_date": {
+     "value": "2023-04-30",
+     "quote": "this Agreement will commence on the Effective Date\nand will continue for a period of three (3) years therefrom",
+     "page": 1
+    },
+    "parties": {
+     "value": "Slinger Bag Inc.; Aitan Zacharin",
+     "quote": "between Slinger Bag Inc., a Nevada company (the “Company”) and Aitan\nZacharin",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "Without Cause. The Company may terminate Consultant’s engagement at any time by giving Consultant 60 days prior\nwritten Notice of the termination.",
+     "page": 4
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "SLOVAKWIRELESSFINANCECOBV_03_28_2001-EX-4.(B)(II).3-Maintenance and support contract for SICAP(R) modules": {
+   "fields": {
+    "governing_law": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "agreement_date": {
+     "value": "2000-10-10",
+     "quote": "dated 10 October 2000",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2002-10-06",
+     "quote": "It shall be effective on 06 October 2000 and shall have a duration of two\n      years.",
+     "page": 8
+    },
+    "parties": {
+     "value": "EuroTel Bratislava a.s.; Sicap Ltd",
+     "quote": "EuroTel\n Bratislava a.s., Stefanikova 17, PO Box 54, 838 01 Bratislava 38, Slovakia and\n          Sicap Ltd",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "Sicap Ltd's liability for indirect loss, including consequential loss,\n      loss of profit, lost savings and loss caused by interruption of operations\n      is excluded.",
+     "page": 8
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "SPORTHALEYINC_09_29_1997-EX-10.2-10-ENDORSEMENT AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Colorado",
+     "quote": "governed by the laws of the State of Colorado",
+     "page": 2
+    },
+    "agreement_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "STAMPSCOMINC_06_24_1999-EX-10.18-SPONSORSHIP AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "California",
+     "quote": "shall be governed by and construed in\n     accordance with the laws of the State of California, U.S.A.",
+     "page": 8
+    },
+    "agreement_date": {
+     "value": "1999-05-14",
+     "quote": "entered into as of the 14th day of\nMay, 1999",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "Stamps.com Inc.; Intuit Inc.",
+     "quote": "Client:  Stamps.com Inc.                 Intuit Inc.",
+     "page": 8
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "THE LIABILITY OF EITHER PARTY FOR DAMAGES OR ALLEGED DAMAGES\n     HEREUNDER (EXCEPT UNDER SECTIONS 15 AND 16), WHETHER IN CONTRACT, TORT OR\n     ANY OTHER LEGAL THEORY, IS LIMITED TO, AND WILL NOT EXCEED, THE AMOUNTS TO\n     BE PAID BY CLIENT TO INTUIT HEREUNDER.",
+     "page": 7
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor Agreement1": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "The validity, interpretation, and performance of this Agreement shall be controlled by and construed under the laws of the\nState of New York",
+     "page": 12
+    },
+    "agreement_date": {
+     "value": "2007-01-22",
+     "quote": "Date: January 22, 2007",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2009-01-22",
+     "quote": "This Agreement shall commence on the Effective Date and continue thereafter for a period of two (2) years",
+     "page": 9
+    },
+    "parties": {
+     "value": "ScanSource, Inc.; Cisco Systems, Inc.",
+     "quote": "between ScanSource, Inc., a South Carolina corporation, with its principal\nplace of business at 6 Logue Court, Greenville, South Carolina, 29615 (\"Distributor\"), and Cisco Systems, Inc.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "This Section states the entire obligation of Cisco and its suppliers, and the exclusive remedy of Distributor, in respect of any infringement or\nalleged infringement of any intellectual property rights or proprietary rights.",
+     "page": 8
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "Either party may terminate this Agreement, without cause, by giving the other party [*****] days prior written\nnotice.",
+     "page": 9
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor Agreement2": {
+   "fields": {
+    "governing_law": {
+     "value": "California",
+     "quote": "The Warranty and the Software License shall be governed by and construed in accordance with the laws of the State of California",
+     "page": 3
+    },
+    "agreement_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "expiration_date": {
+     "value": "perpetual",
+     "quote": "This Agreement and the license granted herein shall remain effective until terminated.",
+     "page": 2
+    },
+    "parties": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "In\nno event shall Cisco's or its suppliers' or licensors' liability to Customer, whether in contract, tort (including negligence), or otherwise, exceed the\nprice paid by Customer for the Software that gave rise to the claim or if the Software is part of another Product, the price paid for such other\nProduct.",
+     "page": 3
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "SightLife Surgical, Inc. - STRATEGIC SALES _ MARKETING AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "California",
+     "quote": "This Agreement shall be governed by and construed in accordance with the laws of the State of California",
+     "page": 5
+    },
+    "agreement_date": {
+     "value": "2017-04-28",
+     "quote": "Date: 4/26/2017   Date: 4/28/2017",
+     "page": 7
+    },
+    "expiration_date": {
+     "value": "2020-04-28",
+     "quote": "shall continue in effect for thirty six (36) months following the Effective Date",
+     "page": 10
+    },
+    "parties": {
+     "value": "Imprimis Pharmaceuticals, Inc.; SightLife Surgical, Inc.",
+     "quote": "IMPRIMIS PHARMACEUTICALS, INC.   SIGHTLIFE SURGICAL, INC.",
+     "page": 7
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "Sonos, Inc. - Manufacturing Agreement ": {
+   "fields": {
+    "governing_law": {
+     "value": "California",
+     "quote": "This Agreement shall be governed by the law of California, U.S.A.",
+     "page": 25
+    },
+    "agreement_date": {
+     "value": "2014-09-04",
+     "quote": "effective as of September 4, 2014 (“Effective Date”)",
+     "page": 3
+    },
+    "expiration_date": {
+     "value": "2017-09-04",
+     "quote": "Unless terminated earlier as provided herein, this Agreement shall terminate on the date three (3) years from the Effective Date.",
+     "page": 23
+    },
+    "parties": {
+     "value": "Sonos, Inc.; Inventec Appliances Corporation",
+     "quote": "Sonos, Inc. (hereinafter “Sonos”) and Inventec Appliances Corporation",
+     "page": 39
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "UNDER NO\nCIRCUMSTANCES WILL EITHER PARTY BE LIABLE TO THE OTHER UNDER ANY CONTRACT, STRICT LIABILITY, NEGLIGENCE OR OTHER\nLEGAL OR EQUITABLE THEORY, FOR ANY INCIDENTAL OR CONSEQUENTIAL DAMAGES OR LOST PROFITS IN CONNECTION WITH THE\nSUBJECT MATTER OF THIS AGREEMENT.",
+     "page": 22
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "Either Party may terminate this Agreement hereunder for any reason at its convenience upon one hundred\neighty (180) days prior written notice.",
+     "page": 23
+    },
+    "most_favored_nation": {
+     "value": "Yes",
+     "quote": "Sonos shall receive at least the same priority, with respect to IAC’s allocation of production\ncapacity and Components, as any other IAC customer.",
+     "page": 13
+    }
+   },
+   "attempts": 1
+  },
+  "StaarSurgicalCompany_20180801_10-Q_EX-10.37_11289449_EX-10.37_Distributor Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "California",
+     "quote": "shall be governed by and construed in accordance with the laws of the State of California",
+     "page": 14
+    },
+    "agreement_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "NEITHER PARTY SHALL BE LIABLE FOR ANY INDIRECT, INCIDENTAL,\nCONSEQUENTIAL, PUNITIVE OR SPECIAL DAMAGES",
+     "page": 10
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "either party shall have the right to terminate this Agreement, without cause, upon\nno less than ninety (90) days’ prior written notice to the other party.",
+     "page": 10
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "TEARDROPGOLFCO_10_23_1996-EX-10.12-ENDORSEMENT AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Virginia",
+     "quote": "This Agreement shall be governed by and construed in\naccordance with the laws of the Commonwealth of Virginia",
+     "page": 6
+    },
+    "agreement_date": {
+     "value": "1996-01-01",
+     "quote": "This Endorsement Agreement is made and entered into this first (1st) \nday of January, 1996",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "1998-12-31",
+     "quote": "shall continue for a period of three (3) years, concluding December\n31, 1998.",
+     "page": 5
+    },
+    "parties": {
+     "value": "Teardrop Putter Corporation; Consolidated Artists, Inc.",
+     "quote": "foregoing Agreement between Teardrop Putter Corporation (\"TPC\") and Consolidated\nArtists, Inc.",
+     "page": 6
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "TRICITYBANKSHARESCORP_05_15_1998-EX-10-OUTSOURCING AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Wisconsin",
+     "quote": "governed by the internal laws of the State of Wisconsin, excluding its\nprinciples of conflict of laws.",
+     "page": 19
+    },
+    "agreement_date": {
+     "value": "1998-02-16",
+     "quote": "DATED AS OF \nFebruary 16, 1998",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "Tri City National Bank; Marshall & Ilsley Corporation",
+     "quote": "Tri City National Bank, a Wisconsin\ncorporation (including its Affiliates, \"Customer\") and Marshall & Ilsley\nCorporation",
+     "page": 3
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "M&I's total liability under this Agreement shall not exceed\npayments made to M&I by Customer under this Agreement during the three (3)\nmonths prior to the event.",
+     "page": 13
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "TheglobeComInc_19990503_S-1A_EX-10.20_5416126_EX-10.20_Co-Branding Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "This Agreement will be governed and construed in\naccordance with the laws of the State of New York",
+     "page": 5
+    },
+    "agreement_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "theglobe.com, Inc.; The Boxlot Company",
+     "quote": "THEGLOBE.COM, INC.:                 THE BOXLOT COMPANY:",
+     "page": 6
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "NEITHER PARTY SHALL BE LIABLE FOR LOST PROFITS OR\nSPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES",
+     "page": 4
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": "Yes",
+     "quote": "All Users shall be treated at least as favorable in all respects\n(including without limitation with respect to pricing, quality of service, and\ncustomer support responsiveness) as Boxlot treats users of the Boxlot Site.",
+     "page": 2
+    }
+   },
+   "attempts": 1
+  },
+  "UnionDentalHoldingsInc_20050204_8-KA_EX-10_3345577_EX-10_Affiliate Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "agreement_date": {
+     "value": "2005-01-28",
+     "quote": "dated  January  28,  2005",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "perpetual",
+     "quote": "shall  continue in effect until  either  Party  informs the other Party\n     with thirty (30) day prior written notice of termination of this Agreement.",
+     "page": 2
+    },
+    "parties": {
+     "value": "Dr. George D. Green; UNION DENTAL CORP.",
+     "quote": "Dr. George D. Green (the \"Business Affiliate\") and UNION DENTAL CORP.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "shall  continue in effect until  either  Party  informs the other Party\n     with thirty (30) day prior written notice of termination of this Agreement.",
+     "page": 2
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "VARIABLESEPARATEACCOUNT_04_30_2014-EX-13.C-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "This Agreement shall be governed by and construed in accordance with the laws of New York",
+     "page": 5
+    },
+    "agreement_date": {
+     "value": "2014-02-18",
+     "quote": "effective as of February\n18, 2014",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "perpetual",
+     "quote": "Unless earlier terminated in accordance with this paragraph 7, this Agreement shall continue indefinitely.",
+     "page": 3
+    },
+    "parties": {
+     "value": "American International Group, Inc.; American General Life Insurance Company",
+     "quote": "AMERICAN INTERNATIONAL GROUP, INC.\nAND\nAMERICAN GENERAL LIFE INSURANCE COMPANY",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "VAXCYTE,INC_05_22_2020-EX-10.19-SUPPLY AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "California",
+     "quote": "This Supply Agreement shall be governed by, and construed and enforced in accordance with, the laws of the State of California",
+     "page": 29
+    },
+    "agreement_date": {
+     "value": "2018-05-29",
+     "quote": "is made as of May 29, 2018",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "Sutro Biopharma, Inc.; SutroVax, Inc.",
+     "quote": "SUTRO BIOPHARMA, INC. SUTROVAX, INC.",
+     "page": 30
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "NEITHER PARTY SHALL BE LIABLE TO THE OTHER PARTY FOR ANY INDIRECT, INCIDENTAL, CONSEQUENTIAL, SPECIAL OR PUNITIVE\nDAMAGES",
+     "page": 24
+    },
+    "termination_for_convenience": {
+     "value": "Yes",
+     "quote": "by SutroVax upon [***] days’ prior written notice to Sutro\nfor any reason.",
+     "page": 25
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "VIOLINMEMORYINC_12_12_2012-EX-10.14-SPONSORSHIP AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "California",
+     "quote": "This Agreement shall be governed by and construed in accordance with the laws of the State of California",
+     "page": 13
+    },
+    "agreement_date": {
+     "value": "2012-06-13",
+     "quote": "is made and entered into as of June 13, 2012",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2024-02-29",
+     "quote": "This Agreement shall commence on the “Effective Date” and shall continue for ten (10) Contract Years",
+     "page": 3
+    },
+    "parties": {
+     "value": "Forty Niners SC Stadium Company LLC; Violin Memory, Inc.",
+     "quote": "Forty Niners SC Stadium Company LLC, a Delaware limited liability company (“Forty Niners SC”) having its principal place of business\nat 4949 Centennial Boulevard, Santa Clara, CA 95054, and Violin Memory, Inc.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "In the event that the opening of the Stadium occurs after the Scheduled Opening Date, then Sponsor\nagrees that its sole remedies shall be as set forth in this Section 7.",
+     "page": 6
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "GOVERNED BY, AND CONSTRUED IN ACCORDANCE WITH, THE INTERNAL LAWS OF THE STATE OF NEW YORK",
+     "page": 49
+    },
+    "agreement_date": {
+     "value": "2020-01-29",
+     "quote": "TRANSFER AND SERVICING AGREEMENT, dated as of January 29, 2020",
+     "page": 5
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "Verizon Owner Trust 2020-A; Verizon ABS LLC; Cellco Partnership d/b/a Verizon Wireless",
+     "quote": "among VERIZON OWNER TRUST 2020-A,\na Delaware statutory trust, as issuer (the “Issuer”), VERIZON ABS LLC, a Delaware limited liability company, as depositor (the “Depositor”), and\nCellco Partnership d/b/a Verizon Wireless",
+     "page": 5
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "The sole remedy of the Depositor, the Issuer or the Indenture Trustee for a breach of any\nEligibility Representation is to require the related Originator or the Servicer, as applicable, to reacquire or acquire, respectively, the Receivable under\nSection 3.4 of the applicable Receivables Transfer Agreement.",
+     "page": 10
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "VertexEnergyInc_20200113_8-K_EX-10.1_11943624_EX-10.1_Marketing Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "Alabama",
+     "quote": "This Agreement shall be governed, interpreted and construed in accordance with the laws of the State of Alabama",
+     "page": 11
+    },
+    "agreement_date": {
+     "value": "2020-01-10",
+     "quote": "is made and entered into this 10th day of January, 2020",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2029-04-30",
+     "quote": "and ends at April 30, 2029 (the “Term”)",
+     "page": 8
+    },
+    "parties": {
+     "value": "Bunker One (USA) Inc.; Vertex Energy Operating, LLC",
+     "quote": "Bunker One (USA) Inc., with principal offices located at 107 St.\nFrancis Street, Mobile, AL 36602 (”Bunker One\"), and Vertex Energy Operating, LLC",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "WHITESMOKE,INC_11_08_2011-EX-10.26-PROMOTION AND DISTRIBUTION AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "England",
+     "quote": "This Agreement is governed by English law",
+     "page": 14
+    },
+    "agreement_date": {
+     "value": "2011-08-01",
+     "quote": "effective as of 1 August 2011",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "Whitesmoke Inc.; Google Inc",
+     "quote": "Whitesmoke Inc., with registered offices/principle place of business at 501 Silverside Road, Suite 105, \nWilmington DE 19809, USA, (“Distributor”), and Google Inc",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "9.3 Subject to Clauses 9.1 and 9.2, neither party shall be liable under this Agreement (whether in contract, tort or otherwise) for any: \n  (a) loss of anticipated savings;",
+     "page": 11
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "WatchitMediaInc_20061201_8-K_EX-10.1_4148672_EX-10.1_Content License Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "agreement_date": {
+     "value": "2006-09-01",
+     "quote": "Effective Dates: September 1, 2006",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2006-12-31",
+     "quote": "This agreement will be in effect until the end of 2006",
+     "page": 1
+    },
+    "parties": {
+     "value": "Oceanic Time Warner Cable; Watchit Media",
+     "quote": "Oceanic Time Warner Cable and Watchit Media",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "WaterNowInc_20191120_10-Q_EX-10.12_11900227_EX-10.12_Distributor Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "Texas",
+     "quote": "LAWS OF THE STATE OF TEXAS, U.S.A. WITHOUT REGARD TO ITS PRINCIPLES OF CONFLICTS OF LAWS.",
+     "page": 13
+    },
+    "agreement_date": {
+     "value": "2019-11-12",
+     "quote": "12th\nday of November, 2019",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2024-11-12",
+     "quote": "The initial term of this Agreement shall commence on the Effective Date and end on the five (5) year anniversary\nof the Effective Date",
+     "page": 10
+    },
+    "parties": {
+     "value": "WATER NOW, INC.; Hydraspin USA, Inc.; BESTEV MANAGEMENT, LLC",
+     "quote": "WATER NOW, INC., a Texas corporation (“Water Now”),\nHydraspin USA, Inc., a Texas corporation and a subsidiary of Water Now (the “Subsidiary,” and collectively with Water\nNow, “Hydraspin”) and BESTEV MANAGEMENT, LLC",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "The arbitrator shall not award\nany Party punitive, exemplary, multiplied or consequential damages, and each Party hereby irrevocably waives any right to seek such\ndamages in arbitration or in judicial proceedings.",
+     "page": 13
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "XLITECHNOLOGIES,INC_12_02_2015-EX-10.02-STRATEGIC ALLIANCE AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "agreement_date": {
+     "value": "2015-12-01",
+     "quote": "1st day of December, 2015",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "parties": {
+     "value": "BOSCH INTERNATIONAL, LLC; BOSCH TECHNOLOGIES, LLC",
+     "quote": "BOSCH INTERNATIONAL, LLC BOSCH TECHNOLOGIES, LLC",
+     "page": 2
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "XYBERNAUTCORP_07_12_2002-EX-4-SPONSORSHIP AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": "Virginia",
+     "quote": "governed by and construed in  accordance  with the laws\nof the Commonwealth of Virginia",
+     "page": 7
+    },
+    "agreement_date": {
+     "value": "2002-05-01",
+     "quote": "dated as of May 1, 2002",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2002-10-12",
+     "quote": "terminate at the\nend of the Season which is scheduled to end on October 12, 2002",
+     "page": 4
+    },
+    "parties": {
+     "value": "Xybernaut Corporation; Alex Job Racing, Inc.",
+     "quote": "XYBERNAUT  CORPORATION,  a Virginia  corporation  (\"XC\"),  and ALEX JOB\nRACING, INC.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "AJR's liability\nunder  this  Section  11 shall not exceed One  Hundred  Fifty  Thousand  Dollars\n($150,000).",
+     "page": 7
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "XpresspaGroupInc_20190401_10-K_EX-10.28_11599457_EX-10.28_Marketing Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": "New York",
+     "quote": "This Agreement shall be governed by, and construed in accordance with the law of the State of New York.",
+     "page": 16
+    },
+    "agreement_date": {
+     "value": "2018-11-12",
+     "quote": "is made this 12th day of November, 2018",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2019-07-31",
+     "quote": "shall continue until July 31, 2019 (the “Initial Term”)",
+     "page": 1
+    },
+    "parties": {
+     "value": "Calm.com, Inc.; XpresSpa Group, Inc.",
+     "quote": "Calm.com, Inc., a Delaware corporation, having offices at 140 2nd Street, 3rd Floor, San Francisco, California 94105 (“Calm”)\nand XpresSpa Group, Inc.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": "Yes",
+     "quote": "THE MAXIMUM LIABILITY\nOF EACH PARTY IN ANY WAY RELATED TO THIS AGREEMENT SHALL NOT EXCEED $2,000,000.00",
+     "page": 12
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "ZONDWINDSYSTEMPARTNERSLTDSERIES85-B_04_03_2006-EX-10-MANAGEMENT AND MAINTENANCE AGREEMENT": {
+   "fields": {
+    "governing_law": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "agreement_date": {
+     "value": "1990-12-01",
+     "quote": "is made and entered into as of December 1, 1990",
+     "page": 1
+    },
+    "expiration_date": {
+     "value": "2006-07-20",
+     "quote": "deleting the date \"September 30, 2003\" where it appears therein, and inserting\nin its place the date \"July 20, 2006\".",
+     "page": 1
+    },
+    "parties": {
+     "value": "Sagebrush; all Sagebrush partners; ToyoWest Management Inc.",
+     "quote": "Sagebrush, a California general partnership (\"Partnership\"), the undersigned\npartners of the Partnership, being all of the Sagebrush partners (\"Partners\"),\nand ToyoWest Management Inc.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  },
+  "ZtoExpressCaymanInc_20160930_F-1_EX-10.10_9752871_EX-10.10_Transportation Agreement": {
+   "fields": {
+    "governing_law": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "agreement_date": {
+     "value": "2014-12-22",
+     "quote": "Date: December 22, 2014",
+     "page": 4
+    },
+    "expiration_date": {
+     "value": "perpetual",
+     "quote": "this Agreement is valid for an indefinite term.",
+     "page": 1
+    },
+    "parties": {
+     "value": "ZTO Express Co., Ltd.; Tonglu Tongze Logistics Ltd.",
+     "quote": "Party A (Shipper): ZTO Express Co., Ltd.\nAddress: Building 1, No. 1685, Huazhi Road, Huaxin Twon, Qingpu District, Shanghai\n \nParty B (Carrier): Tonglu Tongze Logistics Ltd.",
+     "page": 1
+    },
+    "cap_on_liability": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "termination_for_convenience": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "most_favored_nation": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "attempts": 1
+  }
+ },
+ "rescored_from": "text_v2_sol_test_sample",
+ "scorer": 2
+}

@@ -25,9 +25,11 @@ uv run contracteval profile    # results/dataset_profile.json
 uv run contracteval run luna   # text route on dev: cost estimate only
 uv run contracteval run luna --route image   # the same with page images
 uv run contracteval run luna --pay   # calls OpenAI, key in OPENAI_API_KEY
-uv run contracteval compare    # route and model comparisons from the saved runs, no paid call
 uv run pytest
 ```
+
+`route_comparison.json` and `final_comparison.json` use the first scorer. To rebuild them, check out `f925a1e`
+and run `uv run contracteval compare`.
 
 ## Decisions (2026-12-22)
 
@@ -55,7 +57,8 @@ uv run pytest
 
 A value counts only if its quote is in the contract text: the same letters and
 digits in the same order, ignoring case, spaces and punctuation. Otherwise it is treated as `null`
-and counted as a rejected quote. The first runs used a check that ignored only spaces.
+and counted as a rejected quote. The first runs used a check that ignored only spaces. Since the second test,
+decimal points must also match and a quote needs at least 4 letters or digits.
 
 **Doubtful labels**, settled before any model output:
 
@@ -138,7 +141,8 @@ No loss of recall is outside the 95% interval either, so the clear difference is
 ## Final run on test (2026-12-23)
 
 The text route on 100 contracts of the test sample. None had been sent to a model in this project before,
-and prompt, models and scorer were fixed before the run and have not changed since. One caveat: the rules that clean
+and prompt, models and scorer were fixed before the run. They changed later, for the
+[second test](#second-test-on-unseen-contracts-2026-12-25). One caveat: the rules that clean
 company names were written in milestone 1 from the labels of all 510 contracts, test included, before
 any model output. The image route was not run on
 test, because it showed no advantage on dev. 95% bootstrap intervals; `results/text_v2_*_test_*.json`
@@ -177,9 +181,46 @@ and `results/final_comparison.json`.
   In the templates, prompt v2 asks for null when a value is blank "even in part", so both models also
   dropped the party that was filled in.
 
+## Second test on unseen contracts (2026-12-25)
+
+After the first test, known limits of the scorer, the quote check and the prompt were fixed (prompt v3,
+scorer 2). The same 100 contracts could not show whether that helped, because their errors had been read. So Luna
+ran once on the 226 test contracts that no model had read here. Code, prompt, contracts and a pass rule
+were committed first, in `e8b8a69`. The numbers are in `results/text_v3_luna_test_fresh.json`.
+
+| Field | Have it | Precision, first test | Precision, second test | Recall, first test | Recall, second test | Invented |
+|---|---:|---:|---:|---:|---:|---:|
+| governing law | 191 | 0.99 | 0.94 (0.90-0.97) | 0.96 | 0.94 (0.90-0.97) | 0 of 32 |
+| agreement date | 189 | 0.90 | 0.95 (0.92-0.98) | 0.97 | 0.97 (0.94-0.99) | 5 of 34 |
+| expiration date | 140 | 0.87 | 0.89 (0.83-0.94) | 0.77 | 0.81 (0.73-0.87) | 9 of 48 |
+| parties | 226 | 0.82 | 0.87 (0.82-0.91) | 0.90 | 0.88 (0.85-0.92) | - |
+| cap on liability | 123 | 0.83 | 0.89 (0.84-0.94) | 0.96 | 0.95 (0.91-0.98) | 14 of 103 |
+| termination for convenience | 80 | 0.91 | 0.89 (0.81-0.95) | 0.78 | 0.78 (0.68-0.86) | 8 of 146 |
+| most favored nation | 0 | 1.00 | - | 0.43 | - | 1 of 226 |
+
+Cost per contract was $0.0021 and p95 latency 12.8 s. Every output fitted the schema and 5 quotes were rejected.
+
+**Luna did not pass the rule.** The rule failed if the whole 95% interval of a field was below the first test.
+Governing law precision fell from 0.99 to 0.94. (Most favored nation also fails on paper, but no contract
+here has the clause, so its precision can only be 0 or undefined.) Sol was to run only if Luna passed, so it has not run.
+
+- **Governing law:** of the 12 errors, 6 are a gap in the scorer. It ignores "United States" next to a state but not
+  "United States of America", and does not treat the two as the same place. This was found after the run, so it
+  was **not** fixed and the 0.94 stands.
+- **The other fields held**, and both agreement date and cap on liability have higher precision than in the first test.
+  With different contracts, prompt and scorer, the cause cannot be separated.
+- **Prompt v3:** no contract lost all its parties. In the first test, 3 blank templates did.
+- **Parties** are fully right in 171 of 226 contracts. Many of the others are typos in the labels, such as "Pifzer".
+- **Values not stated in their quote:** 13. Of these, 9 are right, as in "Italian Law" for Italy, so this is a reason to
+  look and not proof of an error.
+- **Not independent of everything before:** 33 of the 226 share a company with a contract of the first test, and the
+  name rules of milestone 1 were written from the labels of all 510 contracts.
+- **The scorer change hardly moves the first test.** On its 100 contracts, parties precision goes from 0.82 to 0.81 for Luna and
+  stays at 0.92 for Sol (`results/text_v2_*_test_sample_rescored.json`). The first test above keeps its original scores.
+
 ### Choice per field
 
-Decided by Rodrigo on 2026-12-23, from the test results above.
+Decided by Rodrigo on 2026-12-23, from the first test. The second test does not change it.
 
 | Field | Pipeline |
 |---|---|
@@ -192,7 +233,7 @@ Decided by Rodrigo on 2026-12-23, from the test results above.
 No mix of routes or models is justified by the numbers. On clean digital PDFs, page images were not worth
 their price for any field. Sol makes sense only if latency matters more than cost.
 
-The final run cost $3.83, which makes $10.04 for the whole project.
+The first test cost $3.83 and the second $0.47. The whole project cost $10.59.
 
 ## Known limits
 
@@ -200,12 +241,10 @@ The final run cost $3.83, which makes $10.04 for the whole project.
 - Some labels look wrong. They are listed in `docs/experiments.md` and were not changed.
 - Removing suffixes makes "X LLC" and "X Limited" the same party.
 - Three governing law labels list something that is not a place, such as a UN convention.
-- The scorer removes text in parentheses, so "Flextronics (Israel)" loses "Israel"; it drops a company
-  with the word "party" in its name; and it counts one blank line in a label as a party.
-- The quote check does not test that the value follows from the quote. It ignores punctuation, so "1.5"
-  matches "15", and it has no minimum length.
-- These scorer and quote check limits can be fixed. They were left alone because changing the scorer
-  after seeing the test results would make those results less trustworthy.
+- The scorer does not treat "United States of America" as "United States", and reads "Republic of China" (Taiwan)
+  as China. Both were found in the second test and left alone, because there are no unseen contracts left to test a fix.
+- The quote check counts values that their quote does not state, but does not reject them. For expiration dates and
+  yes/no fields, code cannot tell whether the value follows from the quote.
 - Each contract ran once per model, so variation between runs was not measured.
 
 ## License
