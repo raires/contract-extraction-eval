@@ -1,5 +1,5 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-25",
  "model": [
   "gpt-6-luna",
   "gpt-6.2-sol"
@@ -7,7 +7,7 @@
  "dataset": "theatticusproject/cuad",
  "dataset_revision": "a3c393f5d103fd0c516374e4fdff676c8176dcb1",
  "quote_check": "letters and digits, in order",
- "settings": "Prompt v2. strict: the check that ignored only white space, from the first scoring of each run. loose: the current check, from the *_rescored files. recall_change_95: image minus text with the current check, paired bootstrap by contract, 1000 draws. Made with a script outside the repository.",
+ "settings": "Prompt v2. strict: the check that ignored only white space, from the first scoring of each run. loose: the current check, from the *_rescored files. recall_change_95: image minus text with the current check, paired bootstrap by contract, 1000 draws.",
  "sets": {
   "dev_sample": {
    "contracts": 40,

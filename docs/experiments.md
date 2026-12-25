@@ -166,6 +166,12 @@ The full table is in `README.md`. Estimate 4.36, real cost 3.83.
 
 No change was made after seeing these results.
 
+**Review (2026-12-25), cost 0.00.** Every saved run was scored again and the published numbers came out the
+same. The comparison files, first made with scripts outside the repository, now come from
+`contracteval compare`. `scripts/compare_parsers.py` repeats the parser comparison: same passage counts, but
+10.7 s and 525.0 s on a busy machine, so the first timing was kept. The README gained the caveats that were missing: how many contracts lack each
+field, pages without text, test labels used to write the name rules, and limits of the scorer.
+
 **Decision (Rodrigo, 2026-12-23):** the text route with Luna, with human review where `README.md` says so.
 
 ## Labels that look wrong

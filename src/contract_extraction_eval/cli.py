@@ -1,4 +1,4 @@
-"""Command line: download, split, profile, run, rescore."""
+"""Command line: download, split, profile, run, rescore, compare."""
 
 from __future__ import annotations
 
@@ -6,10 +6,11 @@ import json
 from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
 import typer
 
+from contract_extraction_eval.compare import compare_models, compare_routes, text_coverage
 from contract_extraction_eval.config import DEFAULT_CONFIG, Settings, load_settings
 from contract_extraction_eval.data import Contract, download_pdfs, load_contracts, pdf_path
 from contract_extraction_eval.data import download as run_download
@@ -117,7 +118,7 @@ def _write(name: str, report: dict[str, object], errors: str) -> None:
 @app.command()
 def rescore(name: str, config: ConfigOpt = DEFAULT_CONFIG) -> None:
     """Score the saved answers of a run with the current scorer. No model is called."""
-    old = json.loads((RESULTS / f"{name}.json").read_text(encoding="utf-8"))
+    old = _read(name)
     contracts, pages, texts = _load(load_settings(config), old["set"])
     nothing = {"tokens_in": 0, "tokens_out": 0, "usd": 0, "latency_s": 0}
     results = {
@@ -138,6 +139,67 @@ def rescore(name: str, config: ConfigOpt = DEFAULT_CONFIG) -> None:
     _write(f"{name}_rescored", report, error_list(contracts, results, texts))
 
 
+def _read(name: str) -> dict[str, Any]:
+    report: dict[str, Any] = json.loads((RESULTS / f"{name}.json").read_text(encoding="utf-8"))
+    return report
+
+
+@app.command()
+def compare(config: ConfigOpt = DEFAULT_CONFIG) -> None:
+    """Write route_comparison.json (dev) and final_comparison.json (test) from the saved runs."""
+    s = load_settings(config)
+    head = {
+        "date": datetime.now(UTC).date().isoformat(),
+        "model": [s.models[m].model for m in ("luna", "sol")],
+        "dataset": s.dataset.name,
+        "dataset_revision": s.dataset.revision,
+        "quote_check": QUOTE_CHECK,
+    }
+    checks = {"strict": "", "loose": "_rescored"}
+    routes, final = {}, {}
+    for set_name in ("dev_sample", "dev_rare"):
+        contracts, _, texts = _load(s, set_name)
+        models = {
+            m: compare_routes(
+                contracts,
+                texts,
+                {
+                    f"{route}_{check}": _read(f"{route}_v2_{m}_{set_name}{suffix}")
+                    for route in ("text", "image")
+                    for check, suffix in checks.items()
+                },
+            )
+            for m in ("luna", "sol")
+        }
+        routes[set_name] = {"contracts": len(contracts), "models": models}
+    for set_name in ("test_sample", "test_rare"):
+        contracts, pages, texts = _load(s, set_name)
+        runs = {m: _read(f"text_v2_{m}_{set_name}") for m in ("luna", "sol")}
+        final[set_name] = {
+            "contracts": len(contracts),
+            "pdf_text": text_coverage(contracts, pages),
+            "fields": compare_models(contracts, texts, runs),
+        }
+    route_settings = (
+        "Prompt v2. strict: the check that ignored only white space, from the first scoring of "
+        "each run. loose: the current check, from the *_rescored files. recall_change_95: image "
+        "minus text with the current check, paired bootstrap by contract, 1000 draws."
+    )
+    final_settings = (
+        "Text route, prompt v2. fully_right: scored contracts where the field has no error. "
+        "without_the_field: scored contracts where null is right. sol_minus_luna_95: paired "
+        "bootstrap by contract, 1000 draws. without_gwg: parties without the GWG Holdings "
+        "contract, chosen after seeing the results."
+    )
+    for name, settings, sets in (
+        ("route_comparison", route_settings, routes),
+        ("final_comparison", final_settings, final),
+    ):
+        text = json.dumps(head | {"settings": settings, "sets": sets}, indent=1) + "\n"
+        (RESULTS / f"{name}.json").write_text(text, encoding="utf-8")
+        typer.echo(f"wrote {RESULTS / name}.json")
+
+
 @app.command()
 def run(
     model: str,
@@ -151,6 +213,10 @@ def run(
     if set_name.startswith("test") and not final:
         raise typer.BadParameter("test sets are for the final comparison; pass --final")
     s = load_settings(config)
+    sets = ("dev_sample", "dev_rare", "test_sample", "test_rare")
+    for given, known in ((model, s.models), (set_name, sets)):
+        if given not in known:
+            raise typer.BadParameter(f"{given!r} is not one of: {', '.join(known)}")
     e, chosen = s.extraction, s.models[model]
     contracts, pages, texts = _load(s, set_name)
     images: dict[str, list[str]] = {}

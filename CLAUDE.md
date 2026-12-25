@@ -98,6 +98,8 @@ Commands (`python -m uv` if `uv` is not on PATH):
 - `uv run contracteval run luna|sol [--set dev_rare] [--route image]` prints a cost estimate; `--pay` calls OpenAI.
   Test sets also need `--final`. Run one at a time: the spend cap is safe only inside one process.
 - `uv run contracteval rescore NAME` scores saved answers again with the current scorer, for free.
+- `uv run contracteval compare` rebuilds `results/route_comparison.json` and `results/final_comparison.json`
+  from the saved runs, for free. `scripts/compare_parsers.py` rebuilds the parser comparison.
 - Record every experiment in `docs/experiments.md`: what worked, what did not, corrections and
   spend before and after. Paid runs add themselves to `results/spend_log.jsonl`.
 - Checks: `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src`,

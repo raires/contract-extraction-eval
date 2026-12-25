@@ -209,6 +209,12 @@ def test_test_sets_are_refused_before_any_work(monkeypatch):
     assert result.exit_code == 2
 
 
+@pytest.mark.parametrize("args", [["foo"], ["luna", "--set", "foo"], ["luna", "--set", "seed"]])
+def test_unknown_names_are_refused(args):
+    result = CliRunner().invoke(cli.app, ["run", *args])
+    assert result.exit_code == 2 and "is not one of" in result.output
+
+
 def test_percentile():
     assert percentile([float(n) for n in range(1, 101)], 0.95) == 95
     assert percentile([3.0], 0.5) == 3

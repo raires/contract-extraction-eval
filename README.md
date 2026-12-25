@@ -1,14 +1,19 @@
 # contract-extraction-eval
 
-Status: done. The answer is under "Choice per field".
-
 **Question:** to turn contracts into validated JSON, when is a multimodal model worth its
 price over OCR plus a text model, and for which fields?
+
+**Answer:** on clean digital PDFs, for none of the seven fields tested. Page images cost more than
+twice as much as the PDF text and found no more. The expensive model cost 17 times more than the cheap
+one, with no measurable gain. The choice is PDF text plus the cheap model at $0.0018 per contract, with
+a person checking four of the seven fields. This does not cover scanned contracts, and a parser read the
+text layer, so no OCR engine was tested. Details under [Choice per field](#choice-per-field).
 
 Every pipeline is scored per field on [CUAD](https://www.atticusprojectai.org/cuad), a set
 of commercial contracts labelled by legal experts, by The Atticus Project
 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Files in `results/` quote short passages
-of the contracts and show the labels in a normalized form. The contracts are public and may be in the training data of the models compared.
+of the contracts and show the labels in a normalized form. The contracts are public and may be in the
+training data of the models compared.
 
 ## Run
 
@@ -20,6 +25,7 @@ uv run contracteval profile    # results/dataset_profile.json
 uv run contracteval run luna   # text route on dev: cost estimate only
 uv run contracteval run luna --route image   # the same with page images
 uv run contracteval run luna --pay   # calls OpenAI, key in OPENAI_API_KEY
+uv run contracteval compare    # route and model comparisons from the saved runs, no paid call
 uv run pytest
 ```
 
@@ -43,7 +49,7 @@ uv run pytest
 | Field | Rule |
 |---|---|
 | Dates | Same date. Two-digit years: 00-49 are 20xx, 50-99 are 19xx. "Perpetual" is a value |
-| Governing law | Same set of places, after removing "State of", country suffixes and the like . "United States" next to a state is ignored |
+| Governing law | Same set of places, after removing "State of", country suffixes and the like. "United States" next to a state is ignored |
 | Parties | Precision and recall over names, without aliases, punctuation or suffixes such as "Inc." No fuzzy match |
 | Yes/no | "Yes" is a value and "No" is `null`. Overlap with the labelled text is a separate count |
 
@@ -72,7 +78,9 @@ tried, what worked, what did not and the cost of each run are in `docs/experimen
 
 **Parser: pypdf.** On 47 dev contracts (584 pages) its text kept 431 of 431 labelled
 passages, comparing letters and digits only, in 6 s. Docling kept 428 in 381 s
-(`results/parser_comparison.json`). The PDFs have a text layer, so no OCR is involved.
+(`results/parser_comparison.json`, repeatable with `scripts/compare_parsers.py`). No OCR is involved, so a page
+that is only an image is not read. In the test sample, 10 of 1,689 pages have no text: 7 are scanned
+pages, 4 of them in one contract, and 3 are blank. The text still holds 939 of the 943 labelled passages.
 
 **Models:** `gpt-6-luna` and `gpt-6.2-sol`, reasoning effort `medium`, OpenAI Responses API with
 `store=false`. OpenAI still keeps abuse-monitoring logs for up to 30 days.
@@ -129,20 +137,24 @@ No loss of recall is outside the 95% interval either, so the clear difference is
 
 ## Final run on test (2026-12-23)
 
-The text route on contracts that were not used to choose anything: 100 in the test sample. Prompt,
-models and scorer were fixed before the run and have not changed since. The image route was not run on
+The text route on 100 contracts of the test sample. None had been sent to a model in this project before,
+and prompt, models and scorer were fixed before the run and have not changed since. One caveat: the rules that clean
+company names were written in milestone 1 from the labels of all 510 contracts, test included, before
+any model output. The image route was not run on
 test, because it showed no advantage on dev. 95% bootstrap intervals; `results/text_v2_*_test_*.json`
 and `results/final_comparison.json`.
 
+"Invented" counts the contracts where null is right and the model gave a value.
+
 | Field | Have it | Luna precision | Luna recall | Luna invented | Sol precision | Sol recall | Sol invented | Contracts fully right, Luna / Sol |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| governing law | 85 | 0.99 (0.96-1.00) | 0.96 (0.92-1.00) | 0 | 0.99 (0.96-1.00) | 0.96 (0.92-1.00) | 0 | 96 / 96 of 99 |
-| agreement date | 79 | 0.90 (0.83-0.95) | 0.97 (0.94-1.00) | 7 | 0.88 (0.82-0.94) | 0.96 (0.92-1.00) | 7 | 90 / 89 of 99 |
-| expiration date | 71 | 0.87 (0.79-0.95) | 0.77 (0.68-0.87) | 5 | 0.86 (0.78-0.94) | 0.80 (0.71-0.89) | 6 | 65 / 66 of 86 |
-| parties | 100 | 0.82 (0.63-0.95) | 0.90 (0.85-0.94) | 0 | 0.92 (0.88-0.97) | 0.91 (0.86-0.95) | 0 | 81 / 83 of 100 |
-| cap on liability | 52 | 0.83 (0.72-0.92) | 0.96 (0.90-1.00) | 10 | 0.84 (0.75-0.93) | 0.94 (0.87-1.00) | 9 | 88 / 88 of 100 |
-| termination for convenience | 41 | 0.91 (0.81-1.00) | 0.78 (0.65-0.90) | 3 | 0.92 (0.81-1.00) | 0.80 (0.68-0.92) | 3 | 88 / 89 of 100 |
-| most favored nation | 7 | 1.00 (1.00-1.00) | 0.43 (0.00-0.86) | 0 | 0.67 (0.20-1.00) | 0.57 (0.17-1.00) | 2 | 96 / 95 of 100 |
+| governing law | 85 | 0.99 (0.96-1.00) | 0.96 (0.92-1.00) | 0 of 14 | 0.99 (0.96-1.00) | 0.96 (0.92-1.00) | 0 of 14 | 96 / 96 of 99 |
+| agreement date | 79 | 0.90 (0.83-0.95) | 0.97 (0.94-1.00) | 7 of 20 | 0.88 (0.82-0.94) | 0.96 (0.92-1.00) | 7 of 20 | 90 / 89 of 99 |
+| expiration date | 71 | 0.87 (0.79-0.95) | 0.77 (0.68-0.87) | 5 of 15 | 0.86 (0.78-0.94) | 0.80 (0.71-0.89) | 6 of 15 | 65 / 66 of 86 |
+| parties | 100 | 0.82 (0.63-0.95) | 0.90 (0.85-0.94) | - | 0.92 (0.88-0.97) | 0.91 (0.86-0.95) | - | 81 / 83 of 100 |
+| cap on liability | 52 | 0.83 (0.72-0.92) | 0.96 (0.90-1.00) | 10 of 48 | 0.84 (0.75-0.93) | 0.94 (0.87-1.00) | 9 of 48 | 88 / 88 of 100 |
+| termination for convenience | 41 | 0.91 (0.81-1.00) | 0.78 (0.65-0.90) | 3 of 59 | 0.92 (0.81-1.00) | 0.80 (0.68-0.92) | 3 of 59 | 88 / 89 of 100 |
+| most favored nation | 7 | 1.00 (1.00-1.00) | 0.43 (0.00-0.86) | 0 of 93 | 0.67 (0.20-1.00) | 0.57 (0.17-1.00) | 2 of 93 | 96 / 95 of 100 |
 
 | | Luna | Sol |
 |---|---:|---:|
@@ -157,6 +169,13 @@ and `results/final_comparison.json`.
   a schedule. Without it, precision is 0.92 for Luna and 0.93 for Sol.
 - Most favored nation is weak in both. In the separate set of 13 contracts that have the clause, Luna
   found 8 and Sol 9. On dev, Sol had found all of them, so dev was too optimistic.
+
+- In 7 of the 20 contracts where the agreement date should be null, both models gave one. Each of the 7 dates
+  from Luna is written in the contract, often as an effective date, but CUAD does not count it.
+- Luna got parties fully right in 81 of 100 contracts. Reading the other 19: in 12 the names differ only in form
+  or the label is messy, 3 are blank templates, 2 list extra parties, 1 misses the party and 1 has a wrong name.
+  In the templates, prompt v2 asks for null when a value is blank "even in part", so both models also
+  dropped the party that was filled in.
 
 ### Choice per field
 
@@ -181,7 +200,13 @@ The final run cost $3.83, which makes $10.04 for the whole project.
 - Some labels look wrong. They are listed in `docs/experiments.md` and were not changed.
 - Removing suffixes makes "X LLC" and "X Limited" the same party.
 - Three governing law labels list something that is not a place, such as a UN convention.
-- The quote check does not yet test that the value follows from the quote.
+- The scorer removes text in parentheses, so "Flextronics (Israel)" loses "Israel"; it drops a company
+  with the word "party" in its name; and it counts one blank line in a label as a party.
+- The quote check does not test that the value follows from the quote. It ignores punctuation, so "1.5"
+  matches "15", and it has no minimum length.
+- These scorer and quote check limits can be fixed. They were left alone because changing the scorer
+  after seeing the test results would make those results less trustworthy.
+- Each contract ran once per model, so variation between runs was not measured.
 
 ## License
 

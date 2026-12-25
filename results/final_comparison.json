@@ -1,5 +1,5 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-25",
  "model": [
   "gpt-6-luna",
   "gpt-6.2-sol"
@@ -7,13 +7,20 @@
  "dataset": "theatticusproject/cuad",
  "dataset_revision": "a3c393f5d103fd0c516374e4fdff676c8176dcb1",
  "quote_check": "letters and digits, in order",
- "settings": "Text route, prompt v2. fully_right: scored contracts where the field has no error. sol_minus_luna_95: paired bootstrap by contract, 1000 draws. without_gwg: parties without the GWG Holdings contract, chosen after seeing the results. Made with a script outside the repository.",
+ "settings": "Text route, prompt v2. fully_right: scored contracts where the field has no error. without_the_field: scored contracts where null is right. sol_minus_luna_95: paired bootstrap by contract, 1000 draws. without_gwg: parties without the GWG Holdings contract, chosen after seeing the results.",
  "sets": {
   "test_sample": {
    "contracts": 100,
+   "pdf_text": {
+    "pages": 1689,
+    "pages_without_text": 10,
+    "labelled_spans": 943,
+    "labelled_spans_in_text": 939
+   },
    "fields": {
     "governing_law": {
      "scored": 99,
+     "without_the_field": 14,
      "fully_right": {
       "luna": 96,
       "sol": 96
@@ -29,6 +36,7 @@
     },
     "agreement_date": {
      "scored": 99,
+     "without_the_field": 20,
      "fully_right": {
       "luna": 90,
       "sol": 89
@@ -44,6 +52,7 @@
     },
     "expiration_date": {
      "scored": 86,
+     "without_the_field": 15,
      "fully_right": {
       "luna": 65,
       "sol": 66
@@ -59,6 +68,7 @@
     },
     "parties": {
      "scored": 100,
+     "without_the_field": 0,
      "fully_right": {
       "luna": 81,
       "sol": 83
@@ -84,6 +94,7 @@
     },
     "cap_on_liability": {
      "scored": 100,
+     "without_the_field": 48,
      "fully_right": {
       "luna": 88,
       "sol": 88
@@ -99,6 +110,7 @@
     },
     "termination_for_convenience": {
      "scored": 100,
+     "without_the_field": 59,
      "fully_right": {
       "luna": 88,
       "sol": 89
@@ -114,6 +126,7 @@
     },
     "most_favored_nation": {
      "scored": 100,
+     "without_the_field": 93,
      "fully_right": {
       "luna": 96,
       "sol": 95
@@ -128,9 +141,16 @@
   },
   "test_rare": {
    "contracts": 13,
+   "pdf_text": {
+    "pages": 303,
+    "pages_without_text": 1,
+    "labelled_spans": 164,
+    "labelled_spans_in_text": 164
+   },
    "fields": {
     "governing_law": {
      "scored": 13,
+     "without_the_field": 0,
      "fully_right": {
       "luna": 12,
       "sol": 13
@@ -146,6 +166,7 @@
     },
     "agreement_date": {
      "scored": 13,
+     "without_the_field": 1,
      "fully_right": {
       "luna": 13,
       "sol": 13
@@ -161,6 +182,7 @@
     },
     "expiration_date": {
      "scored": 12,
+     "without_the_field": 1,
      "fully_right": {
       "luna": 10,
       "sol": 11
@@ -176,6 +198,7 @@
     },
     "parties": {
      "scored": 13,
+     "without_the_field": 0,
      "fully_right": {
       "luna": 10,
       "sol": 10
@@ -191,6 +214,7 @@
     },
     "cap_on_liability": {
      "scored": 13,
+     "without_the_field": 1,
      "fully_right": {
       "luna": 13,
       "sol": 13
@@ -206,6 +230,7 @@
     },
     "termination_for_convenience": {
      "scored": 13,
+     "without_the_field": 6,
      "fully_right": {
       "luna": 10,
       "sol": 9
@@ -218,6 +243,7 @@
     },
     "most_favored_nation": {
      "scored": 13,
+     "without_the_field": 0,
      "fully_right": {
       "luna": 8,
       "sol": 9
