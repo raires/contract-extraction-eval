@@ -11,7 +11,13 @@ from typing import Annotated, Any, Literal
 import typer
 
 from contract_extraction_eval.config import DEFAULT_CONFIG, Settings, load_settings
-from contract_extraction_eval.data import Contract, download_pdfs, load_contracts, pdf_path
+from contract_extraction_eval.data import (
+    Contract,
+    download_pdfs,
+    load_contracts,
+    ocr_path,
+    pdf_path,
+)
 from contract_extraction_eval.data import download as run_download
 from contract_extraction_eval.evaluate import (
     QUOTE_CHECK,
@@ -25,12 +31,14 @@ from contract_extraction_eval.evaluate import (
 from contract_extraction_eval.extract import (
     IMAGE_DPI,
     PROMPT_VERSION,
+    SCAN_SETTINGS,
     SYSTEM,
     ContractResult,
     extract,
     page_of,
     pdf_images,
     pdf_pages,
+    scan_images,
 )
 from contract_extraction_eval.llm import IMAGE_DETAIL, CachedModel, openai_call
 from contract_extraction_eval.normalize import FIELDS
@@ -94,17 +102,37 @@ def profile(
 
 RESULTS = Path("results")
 
+# What the model sees in each route.
+ROUTES = {
+    "text": "pypdf text",
+    "image": f"page images, {IMAGE_DPI} dpi grayscale PNG, detail {IMAGE_DETAIL}",
+    "ocr": "RapidOCR text of clean page images",
+    "scan_ocr": f"RapidOCR text of simulated scans: {SCAN_SETTINGS}",
+    "scan_image": f"simulated scans: {SCAN_SETTINGS}; sent at {IMAGE_DPI} dpi, "
+    f"detail {IMAGE_DETAIL}",
+}
+IMAGES = {"image": pdf_images, "scan_image": scan_images}
+
 
 def _load(
-    settings: Settings, set_name: str
+    settings: Settings, set_name: str, route: str
 ) -> tuple[list[Contract], dict[str, list[str]], dict[str, str]]:
-    """The contracts of a set, with their PDF text by page and joined."""
+    """The contracts of a set, with their text by page and joined.
+
+    It is the OCR text in the OCR routes and the PDF text in the others. Quotes are checked in it.
+    """
     raw_dir = settings.dataset.raw_dir
     ids = Split.model_validate_json(settings.split.path.read_text(encoding="utf-8")).model_dump()
     by_id = {c.id: c for c in load_contracts(raw_dir)}
     contracts = [by_id[i] for i in ids[set_name]]
     download_pdfs(settings.dataset, ids[set_name])
-    pages = {c.id: pdf_pages(pdf_path(raw_dir, c.id)) for c in contracts}
+    if route in {"ocr", "scan_ocr"}:
+        files = {c.id: ocr_path(settings.extraction.cache_dir, route, c.id) for c in contracts}
+        if not all(f.exists() for f in files.values()):
+            raise typer.BadParameter(f"no OCR text for {set_name}: run scripts/ocr_pages.py first")
+        pages = {i: json.loads(f.read_text(encoding="utf-8"))["pages"] for i, f in files.items()}
+    else:
+        pages = {c.id: pdf_pages(pdf_path(raw_dir, c.id)) for c in contracts}
     return contracts, pages, {i: "\n".join(p) for i, p in pages.items()}
 
 
@@ -119,7 +147,7 @@ def _write(name: str, report: dict[str, object], errors: str) -> None:
 def rescore(name: str, config: ConfigOpt = DEFAULT_CONFIG) -> None:
     """Score the saved answers of a run with the current scorer. No model is called."""
     old = _read(name)
-    contracts, pages, texts = _load(load_settings(config), old["set"])
+    contracts, pages, texts = _load(load_settings(config), old["set"], name.partition("_v")[0])
     nothing = {"tokens_in": 0, "tokens_out": 0, "usd": 0, "latency_s": 0}
     results = {
         i: ContractResult.model_validate(saved | nothing) for i, saved in old["extractions"].items()
@@ -149,7 +177,10 @@ def _read(name: str) -> dict[str, Any]:
 def run(
     model: str,
     set_name: Annotated[str, typer.Option("--set", help="A set in data/split.json")] = "dev_sample",
-    route: Annotated[Literal["text", "image"], typer.Option(help="What the model sees")] = "text",
+    route: Annotated[
+        Literal["text", "image", "ocr", "scan_ocr", "scan_image"],
+        typer.Option(help="What the model sees"),
+    ] = "text",
     pay: Annotated[bool, typer.Option("--pay", help="Call the model, not only estimate")] = False,
     final: Annotated[bool, typer.Option("--final", help="Allow a test set (last run)")] = False,
     config: ConfigOpt = DEFAULT_CONFIG,
@@ -166,15 +197,13 @@ def run(
         if given not in known:
             raise typer.BadParameter(f"{given!r} is not one of: {', '.join(known)}")
     e, chosen = s.extraction, s.models[model]
-    contracts, pages, texts = _load(s, set_name)
+    contracts, pages, texts = _load(s, set_name, route)
     images: dict[str, list[str]] = {}
-    if route == "image":
-        images = {c.id: pdf_images(pdf_path(s.dataset.raw_dir, c.id)) for c in contracts}
+    if route in IMAGES:
+        images = {c.id: IMAGES[route](pdf_path(s.dataset.raw_dir, c.id)) for c in contracts}
     # Pessimistic guess: 3 characters per token, 2,500 patches x 1.2 per page image, 3,000 tokens
     # of output with thinking.
-    sizes = [
-        len(images[i]) * 3000 if route == "image" else len(text) // 3 for i, text in texts.items()
-    ]
+    sizes = [len(images[i]) * 3000 if images else len(text) // 3 for i, text in texts.items()]
     usd = sum(chosen.cost(size + len(SYSTEM) // 3 + 1000, 3000) for size in sizes)
     typer.echo(f"{len(contracts)} contracts, {chosen.model}: about ${usd:.2f}")
     if not pay:
@@ -201,11 +230,6 @@ def run(
         }
         with (RESULTS / "spend_log.jsonl").open("a", encoding="utf-8", newline="\n") as f:
             f.write(json.dumps(entry) + "\n")
-    seen = (
-        f"page images, {IMAGE_DPI} dpi grayscale PNG, detail {IMAGE_DETAIL}"
-        if route == "image"
-        else "pypdf text"
-    )
-    report = make_report(contracts, results, texts, s, model, set_name, seen)
+    report = make_report(contracts, results, texts, s, model, set_name, ROUTES[route])
     _write(name, report, error_list(contracts, results, texts))
     typer.echo(f"this run ${spent - before:.2f}, all runs ${spent:.2f}")

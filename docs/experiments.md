@@ -1,7 +1,7 @@
 # Experiment log
 
 What was tried, what worked, what did not, and what it cost. Numbers come from `results/`; the
-cost of each paid run is in `results/spend_log.jsonl`. Rounds 1 to 3 are on dev, rounds 4 and 5 on test.
+cost of each paid run is in `results/spend_log.jsonl`. Rounds 1 to 3 and 6 are on dev, rounds 4 and 5 on test.
 
 ## Spend
 
@@ -226,6 +226,36 @@ No change was made to the scorer, the prompt or the numbers after seeing these r
 
 **Decision (Rodrigo, 2026-12-25):** keep the choice per field, do not run Sol on `test_fresh_sample`, and stop measuring
 here. The version of `contracteval compare` that needed that run was removed.
+
+## Round 6: OCR and simulated scans
+
+### Plan, written and committed before the paid runs
+
+The project asks about OCR, but rounds 1 to 5 read the text layer of the PDFs, so no OCR was tested. This round
+closes that gap (Rodrigo, 2027-01-01). It reopens the decision to stop measuring for this one question only.
+
+| Run | What the model sees |
+|---|---|
+| `ocr` | RapidOCR text of clean page images |
+| `scan_ocr` | RapidOCR text of simulated scans |
+| `scan_image` | The same simulated scans, as images |
+
+- **Contracts and model:** the 40 contracts of the dev sample, Luna, prompt v3, scorer 2, `store=false`, one run
+  each. Dev, because every test contract is used. The prompt was tuned on these contracts through the PDF text.
+- **Simulated scan:** each page at 200 dpi in grayscale, tilted up to 1 degree, blurred (0.8 px), 15% noise, JPEG
+  quality 40. It was set by eye on one page, before any model call. A harsher version (1.5 degrees, 1 px, 30%)
+  was tried on the same page and dropped, because it looked worse than an ordinary office scan. The OCR made many
+  errors on it, so this round says nothing about very bad scans.
+- **Resolution:** OCR reads 200 dpi and the model sees 150 dpi, the limit used in round 3. Each route gets its usual input.
+- **OCR:** RapidOCR 3.10.1 with its default models, on this computer, at no cost. No other engine was tried.
+- **Quote check:** in the OCR routes a quote is searched in the OCR text, which is all a real pipeline would have. In
+  the image route it is searched in the PDF text, as in round 3, which a real scan would not have. The checks are
+  not equal, so everything is scored twice, with and without the check.
+- **Rule:** the routes differ in a field only if the paired 95% interval of the change excludes zero both with and
+  without the quote check. Otherwise the cheaper route is preferred. Seven fields and two metrics are compared, so one
+  difference alone can be chance.
+- **Money:** estimate $0.27, approved up to $0.40. The cap in `config.toml` is lowered to $10.99 for this.
+- Nothing is changed or repeated after seeing the results, whatever they are. Sol does not run.
 
 ## Labels that look wrong
 

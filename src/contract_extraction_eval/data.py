@@ -73,6 +73,11 @@ def pdf_path(raw_dir: Path, contract_id: str) -> Path:
     return raw_dir / "pdf" / f"{contract_id.strip()}.pdf"
 
 
+def ocr_path(cache_dir: Path, kind: str, contract_id: str) -> Path:
+    """Text by page, written by `scripts/ocr_pages.py`."""
+    return cache_dir.parent / "ocr" / kind / f"{contract_id.strip()}.json"
+
+
 def download_pdfs(config: DatasetConfig, contract_ids: list[str]) -> None:
     missing = [i for i in contract_ids if not pdf_path(config.raw_dir, i).exists()]
     if not missing:

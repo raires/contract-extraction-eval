@@ -15,7 +15,14 @@ from contract_extraction_eval import cli
 from contract_extraction_eval.config import load_settings
 from contract_extraction_eval.data import Contract, make_label
 from contract_extraction_eval.evaluate import error_list, make_report, percentile, run_all
-from contract_extraction_eval.extract import IMAGE_SYSTEM, SCHEMA, SYSTEM, extract, pdf_images
+from contract_extraction_eval.extract import (
+    IMAGE_SYSTEM,
+    SCHEMA,
+    SYSTEM,
+    extract,
+    pdf_images,
+    scan_images,
+)
 from contract_extraction_eval.llm import (
     BudgetExceededError,
     CachedModel,
@@ -27,6 +34,7 @@ from contract_extraction_eval.llm import (
 from contract_extraction_eval.normalize import FIELDS
 
 SETTINGS = load_settings()
+DEV = json.loads(SETTINGS.split.path.read_text(encoding="utf-8"))["dev_sample"]
 PAGES = ["Agreement of A Inc. and B Ltd.", "Governed by the laws of\nTexas."]
 LAW = {"value": "Texas", "quote": "Governed by the laws of Texas."}
 
@@ -96,6 +104,18 @@ def test_pages_become_png_images(tmp_path):
     assert len(images) == 2
     png = base64.b64decode(images[0].removeprefix("data:image/png;base64,"))
     assert Image.open(io.BytesIO(png)).size == (1240, 1755)
+
+
+def test_scan_is_repeatable_and_differs_by_page(tmp_path):
+    path = tmp_path / "blank.pdf"
+    writer = PdfWriter()
+    writer.add_blank_page(595, 842)
+    writer.add_blank_page(595, 842)
+    writer.write(path)
+    first, second = scan_images(path)
+    assert [first, second] == scan_images(path) and first != second
+    jpeg = base64.b64decode(first.removeprefix("data:image/jpeg;base64,"))
+    assert Image.open(io.BytesIO(jpeg)).size == (1240, 1754)
 
 
 def test_invalid_output_is_retried_then_given_up(config):
@@ -213,6 +233,17 @@ def test_test_sets_are_refused_before_any_work(monkeypatch):
 def test_unknown_names_are_refused(args):
     result = CliRunner().invoke(cli.app, ["run", *args])
     assert result.exit_code == 2 and "is not one of" in result.output
+
+
+def test_ocr_route_needs_the_ocr_text_first(monkeypatch, tmp_path):
+    extraction = SETTINGS.extraction.model_copy(update={"cache_dir": tmp_path / "llm"})
+    settings = SETTINGS.model_copy(update={"extraction": extraction})
+    monkeypatch.setattr(cli, "load_settings", lambda _: settings)
+    monkeypatch.setattr(cli, "load_contracts", lambda _: [Contract(i, "", {}) for i in DEV])
+    monkeypatch.setattr(cli, "download_pdfs", lambda *_: None)
+    args = ["run", "luna", "--route", "scan_ocr", "--pay"]
+    result = CliRunner().invoke(cli.app, args)
+    assert result.exit_code == 2 and "ocr_pages.py" in result.output
 
 
 def test_percentile():

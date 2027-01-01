@@ -1,0 +1,21 @@
+{
+ "dataset": "theatticusproject/cuad",
+ "dataset_revision": "a3c393f5d103fd0c516374e4fdff676c8176dcb1",
+ "date": "2027-01-01",
+ "model": null,
+ "ocr": "rapidocr 3.10.1, default PP-OCRv6 models, 200 dpi",
+ "scan": "200 dpi grayscale, tilt up to 1.0 degrees, blur 0.8 px, noise 15%, JPEG quality 40",
+ "set": "dev_sample",
+ "contracts": 40,
+ "pages": 434,
+ "labelled_spans": 366,
+ "labelled_spans_found": {
+  "pypdf": 358,
+  "ocr": 358,
+  "scan_ocr": 350
+ },
+ "processor_seconds": {
+  "ocr": 2273.4,
+  "scan_ocr": 2046.0
+ }
+}

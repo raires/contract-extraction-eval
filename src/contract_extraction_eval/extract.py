@@ -1,12 +1,14 @@
-"""Text route and image route: one prompt, structured output."""
+"""Text, OCR and image routes: one prompt, structured output."""
 
 from __future__ import annotations
 
 import base64
 import io
+import random
 from pathlib import Path
 
 import pypdfium2
+from PIL import Image, ImageFilter
 from pydantic import BaseModel, ConfigDict, ValidationError
 from pypdf import PdfReader
 
@@ -59,6 +61,17 @@ IMAGE_SYSTEM = SYSTEM.replace(
 )
 IMAGE_DPI = 150  # an A4 page is 2,145 patches, inside the 2,500 of detail "high"
 
+# Simulated scan, chosen by looking at pages and before any model call.
+SCAN_DPI = 200
+SCAN_TILT = 1.0  # degrees, at most, to either side
+SCAN_BLUR = 0.8  # radius in pixels
+SCAN_NOISE = 0.15  # share of random gray mixed into every pixel
+SCAN_JPEG = 40  # quality
+SCAN_SETTINGS = (
+    f"{SCAN_DPI} dpi grayscale, tilt up to {SCAN_TILT} degrees, blur {SCAN_BLUR} px, "
+    f"noise {SCAN_NOISE:.0%}, JPEG quality {SCAN_JPEG}"
+)
+
 
 class _Answer(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -99,14 +112,49 @@ def pdf_pages(path: Path) -> list[str]:
     return [page.extract_text() for page in PdfReader(path).pages]
 
 
+def render(path: Path, dpi: int) -> list[Image.Image]:
+    """Each page in grayscale. PDFium is not safe to call from several threads."""
+    return [
+        page.render(scale=dpi / 72, grayscale=True).to_pil() for page in pypdfium2.PdfDocument(path)
+    ]
+
+
+def scan(path: Path) -> list[Image.Image]:
+    """Each page as a simulated office scan: tilted, soft, noisy, low contrast, JPEG artefacts.
+
+    The same file always gives the same pixels, so the cache of paid calls holds.
+    """
+    pages: list[Image.Image] = []
+    for n, page in enumerate(render(path, SCAN_DPI), 1):
+        rng = random.Random(f"{path.stem}/{n}")
+        tilted = page.rotate(
+            rng.uniform(-SCAN_TILT, SCAN_TILT), Image.Resampling.BICUBIC, fillcolor=255
+        )
+        soft = tilted.filter(ImageFilter.GaussianBlur(SCAN_BLUR))
+        noise = Image.frombytes("L", page.size, rng.randbytes(page.width * page.height))
+        jpeg = io.BytesIO()
+        Image.blend(soft, noise, SCAN_NOISE).save(jpeg, "JPEG", quality=SCAN_JPEG)
+        pages.append(Image.open(jpeg))
+    return pages
+
+
+def data_url(page: Image.Image, kind: str) -> str:
+    content = io.BytesIO()
+    page.save(content, kind)
+    return f"data:image/{kind.lower()};base64,{base64.b64encode(content.getvalue()).decode()}"
+
+
 def pdf_images(path: Path) -> list[str]:
-    """Each page as a grayscale PNG data URL. PDFium is not safe to call from several threads."""
-    urls = []
-    for page in pypdfium2.PdfDocument(path):
-        png = io.BytesIO()
-        page.render(scale=IMAGE_DPI / 72, grayscale=True).to_pil().save(png, "PNG")
-        urls.append("data:image/png;base64," + base64.b64encode(png.getvalue()).decode())
-    return urls
+    return [data_url(page, "PNG") for page in render(path, IMAGE_DPI)]
+
+
+def scan_images(path: Path) -> list[str]:
+    """The simulated scan at the resolution of the image route."""
+    share = IMAGE_DPI / SCAN_DPI
+    return [
+        data_url(page.resize((round(page.width * share), round(page.height * share))), "JPEG")
+        for page in scan(path)
+    ]
 
 
 def page_of(quote: str | None, pages: list[str]) -> int | None:
