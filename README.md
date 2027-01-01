@@ -297,6 +297,8 @@ The first test cost $3.83 and the second $0.47. The OCR round cost $0.24. The wh
 - The quote check counts values that their quote does not state, but does not reject them. For expiration dates and
   yes/no fields, code cannot tell whether the value follows from the quote.
 - No real scan was tested, only simulated ones of ordinary quality, with one OCR engine.
+- The errors were read and sorted into causes by Claude, the AI assistant used to build this project, and no second person
+  reviewed that reading. The scores do not depend on it: code computes them from the labels.
 - Each contract ran once per model, so variation between runs was not measured.
 
 ## License
