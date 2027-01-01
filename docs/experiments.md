@@ -14,7 +14,8 @@ cost of each paid run is in `results/spend_log.jsonl`. Rounds 1 to 3 and 6 are o
 | Final run on test, text route | 3.83 |
 | Prompt v3 on dev, Luna | 0.08 |
 | Second test on unseen contracts, Luna | 0.47 |
-| **Total** | **10.59** |
+| OCR and simulated scans, Luna | 0.24 |
+| **Total** | **10.83** |
 
 | Run | Model | Contracts | USD | Running total |
 |---|---|---:|---:|---:|
@@ -38,8 +39,11 @@ cost of each paid run is in `results/spend_log.jsonl`. Rounds 1 to 3 and 6 are o
 | text_v3_luna_dev_sample | gpt-6-luna | 40 | 0.0649 | 10.1248 |
 | text_v3_luna_test_fresh, stopped | gpt-6-luna | 226 | 0.3105 | 10.4353 |
 | text_v3_luna_test_fresh, finished | gpt-6-luna | 226 | 0.1560 | 10.5913 |
+| ocr_v3_luna_dev_sample | gpt-6-luna | 40 | 0.0523 | 10.6436 |
+| scan_ocr_v3_luna_dev_sample | gpt-6-luna | 40 | 0.0505 | 10.6941 |
+| scan_image_v3_luna_dev_sample | gpt-6-luna | 40 | 0.1362 | 10.8303 |
 
-Sol accounts for $9.49 of the total and Luna for $1.10. OpenAI lists a batch mode at half price. It was not
+Sol accounts for $9.49 of the total and Luna for $1.34. OpenAI lists a batch mode at half price. It was not
 used; it would suit runs that do not measure latency.
 
 Cost is computed from the tokens OpenAI reported, at standard prices, not read from an invoice.
@@ -256,6 +260,38 @@ closes that gap (Rodrigo, 2027-01-01). It reopens the decision to stop measuring
   difference alone can be chance.
 - **Money:** estimate $0.27, approved up to $0.40. The cap in `config.toml` is lowered to $10.99 for this.
 - Nothing is changed or repeated after seeing the results, whatever they are. Sol does not run.
+
+### Result
+
+Estimate 0.27, real cost 0.24. The table with the quote check is in `README.md`. Without it, precision / recall are:
+
+| Field | PDF text | OCR, clean page | OCR, simulated scan | Image, simulated scan |
+|---|---:|---:|---:|---:|
+| governing law | 1.00 / 0.97 | 1.00 / 0.97 | 1.00 / 0.97 | 1.00 / 0.97 |
+| agreement date | 0.89 / 0.89 | 0.89 / 0.89 | 0.91 / 0.89 | 0.89 / 0.91 |
+| expiration date | 0.80 / 0.74 | 0.80 / 0.74 | 0.83 / 0.74 | 0.77 / 0.74 |
+| parties | 0.90 / 0.89 | 0.88 / 0.88 | 0.89 / 0.88 | 0.90 / 0.89 |
+| cap on liability | 0.77 / 1.00 | 0.68 / 1.00 | 0.76 / 0.94 | 0.71 / 1.00 |
+| termination for convenience | 0.79 / 0.79 | 0.79 / 0.79 | 0.85 / 0.79 | 0.83 / 0.71 |
+| most favored nation | 1.00 / 1.00 | - / 0.00 | 1.00 / 1.00 | - / 0.00 |
+
+**Worked**
+
+- OCR plus Luna is level with the PDF text, on clean pages and on the scans. Every output fitted the schema at the first attempt.
+- OCR kept 358 of 366 labelled passages on clean pages, as many as the PDF text, and 350 on the scans.
+
+**Did not work, or is not shown**
+
+- Images had no advantage on the scans and cost 2.7 times more. No difference passes the rule in any field, in either
+  direction, so this does not prove that the routes are equal.
+- Cap on liability has more invented answers with OCR of clean pages (8) than with OCR of scans (5), although the scans
+  are harder to read. Worse input cannot explain that, so it shows how much single runs vary.
+- Most favored nation has one contract in this sample, so it says nothing.
+- One contract gave the same OCR text in both versions. Its saved answer was used twice, and the cost per contract counts it
+  in both runs; the spend log counts it once.
+
+No change was made to the code that scores, the prompt or the scan after seeing these results. The choice per field stays.
+
 
 ## Labels that look wrong
 

@@ -6,8 +6,11 @@ price over OCR plus a text model, and for which fields?
 **Answer:** on clean digital PDFs, for none of the seven fields tested. Page images cost more than
 twice as much as the PDF text and found no more. The expensive model cost 17 times more than the cheap
 one, with no measurable gain. The choice is PDF text plus the cheap model at about $0.002 per contract, with
-a person checking four of the seven fields. This does not cover scanned contracts, and a parser read the
-text layer, so no OCR engine was tested. Details under [Choice per field](#choice-per-field).
+a person checking four of the seven fields. Details under [Choice per field](#choice-per-field).
+
+**On simulated scans,** where there is no text layer to read, OCR plus the cheap model did as well as page images within
+the uncertainty of 40 contracts, and images cost 2.7 times more. Real scans were not tested. Details under
+[OCR and simulated scans](#ocr-and-simulated-scans-on-dev-2027-01-01).
 
 **Checked again on unseen contracts:** the cheap model later ran once on 226 test contracts that no model had read
 here, with a pass rule committed beforehand. It did not pass: governing law precision fell from 0.99 to 0.94, and half
@@ -29,6 +32,8 @@ uv run contracteval split      # data/split.json
 uv run contracteval profile    # results/dataset_profile.json
 uv run contracteval run luna   # text route on dev: cost estimate only
 uv run contracteval run luna --route image   # the same with page images
+uv run --with rapidocr==3.10.1 --with onnxruntime==1.32.0 python scripts/ocr_pages.py   # OCR, free, several minutes
+uv run contracteval run luna --route scan_ocr   # also ocr and scan_image
 uv run contracteval run luna --pay   # calls OpenAI, key in OPENAI_API_KEY
 uv run pytest
 ```
@@ -86,7 +91,7 @@ tried, what worked, what did not and the cost of each run are in `docs/experimen
 
 **Parser: pypdf.** On 47 dev contracts (584 pages) its text kept 431 of 431 labelled
 passages, comparing letters and digits only, in 6 s. Docling kept 428 in 381 s
-(`results/parser_comparison.json`, repeatable with `scripts/compare_parsers.py`). No OCR is involved, so a page
+(`results/parser_comparison.json`, repeatable with `scripts/compare_parsers.py`). No OCR is involved here, so a page
 that is only an image is not read. In the test sample, 10 of 1,689 pages have no text: 7 are scanned
 pages, 4 of them in one contract, and 3 are blank. The text still holds 939 of the 943 labelled passages.
 
@@ -223,7 +228,41 @@ here has the clause, so its precision can only be 0 or undefined.) Sol was to ru
 - **The scorer change hardly moves the first test.** On its 100 contracts, parties precision goes from 0.82 to 0.81 for Luna and
   stays at 0.92 for Sol (`results/text_v2_*_test_sample_rescored.json`). The first test above keeps its original scores.
 
-### Choice per field
+## OCR and simulated scans on dev (2027-01-01)
+
+Everything above reads the text layer of clean PDFs. This round tests OCR: Luna, prompt v3, on the 40 contracts of the dev
+sample (434 pages). The plan and the rule were committed before the paid runs, in `223835b`. A simulated scan is the page
+at 200 dpi in grayscale, tilted up to 1 degree, blurred, with noise and JPEG artefacts: an ordinary office scan, not a
+bad one. OCR is RapidOCR, on a local computer. Precision / recall (`results/scan_comparison.json`):
+
+| Field | PDF text | OCR, clean page | OCR, simulated scan | Image, simulated scan |
+|---|---:|---:|---:|---:|
+| governing law | 1.00 / 0.97 | 1.00 / 0.97 | 1.00 / 0.97 | 1.00 / 0.97 |
+| agreement date | 0.89 / 0.89 | 0.89 / 0.89 | 0.91 / 0.89 | 0.89 / 0.91 |
+| expiration date | 0.83 / 0.74 | 0.80 / 0.74 | 0.83 / 0.74 | 0.76 / 0.70 |
+| parties | 0.90 / 0.89 | 0.88 / 0.88 | 0.88 / 0.85 | 0.91 / 0.83 |
+| cap on liability | 0.77 / 1.00 | 0.71 / 1.00 | 0.76 / 0.94 | 0.73 / 0.94 |
+| termination for convenience | 0.79 / 0.79 | 0.79 / 0.79 | 0.85 / 0.79 | 0.83 / 0.71 |
+| most favored nation | 1.00 / 1.00 | - / 0.00 | 1.00 / 1.00 | - / 0.00 |
+
+| | PDF text | OCR, clean page | OCR, simulated scan | Image, simulated scan |
+|---|---:|---:|---:|---:|
+| Cost per contract, USD | 0.0016 | 0.0013 | 0.0013 | 0.0034 |
+| Model latency p95, seconds | 11.2 | 12.9 | 11.3 | 17.7 |
+| Quotes rejected | 1 | 1 | 1 | 5 |
+
+- **No field shows a difference** between OCR and images on the scans, or between OCR and the PDF text, by the rule set
+  beforehand: a paired 95% interval that excludes zero, with and without the quote check. With 40 contracts only large
+  differences would show.
+- **So the cheaper route is preferred for scans like these:** OCR plus Luna. Images cost 2.7 times more.
+- **The OCR itself lost little.** Of 366 labelled passages, the PDF text holds 358, the OCR of clean pages 358 and the OCR
+  of the scans 350 (`results/ocr_quality.json`). The 8 that even the PDF text misses are shorter than the 4 letters
+  or digits that the quote check asks for.
+- **OCR is free here but slow:** about 5 seconds per page with two processor threads, not included in the latency above.
+- **Limits:** the scans are simulated, the OCR engine is one, each run was made once, and the prompt had been tuned on
+  these contracts. On a harsher setting, tried on one page, the OCR made many errors. That case was not measured.
+
+## Choice per field
 
 Decided by Rodrigo on 2026-12-23, from the first test, and confirmed on 2026-12-25, after the second. The percentages
 below are from the first test.
@@ -242,9 +281,9 @@ to stop there and not run Sol again, because the first test had shown no gain to
 | Most favored nation | Neither model alone; a person has to read the contract |
 
 No mix of routes or models is justified by the numbers. On clean digital PDFs, page images were not worth
-their price for any field. Sol makes sense only if latency matters more than cost.
+their price for any field. Sol makes sense only if latency matters more than cost. This table is for PDFs with a text layer.
 
-The first test cost $3.83 and the second $0.47. The whole project cost $10.59.
+The first test cost $3.83 and the second $0.47. The OCR round cost $0.24. The whole project cost $10.83.
 
 ## Known limits
 
@@ -257,6 +296,7 @@ The first test cost $3.83 and the second $0.47. The whole project cost $10.59.
   The 124 dev contracts that no model has read would be a weaker check: their labels helped write the scorer rules.
 - The quote check counts values that their quote does not state, but does not reject them. For expiration dates and
   yes/no fields, code cannot tell whether the value follows from the quote.
+- No real scan was tested, only simulated ones of ordinary quality, with one OCR engine.
 - Each contract ran once per model, so variation between runs was not measured.
 
 ## License

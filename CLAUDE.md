@@ -36,15 +36,16 @@ Same schema, same contracts and same scoring for all.
 
 - Many fields are absent from most contracts, so answering `null` everywhere can look good.
   Always show how many contracts have each field.
-- The PDFs carry a text layer (every page in a sample of 25), so OCR is not being tested unless
-  the pages are rendered as images. Say in the README how it was done.
+- The PDFs carry a text layer (every page in a sample of 25), so OCR is tested only in the routes `ocr` and
+  `scan_ocr`, which render the pages first. The scans are simulated. Say in the README how it was done.
 - A dev/test split must keep each contract, and contracts from the same company, on one side.
 - The contracts are public and may be in the models' training data. Disclose it.
 
 ## Open decisions (Rodrigo)
 
 None. The choice per field was made on 2026-12-23 and confirmed on 2026-12-25, after the second test, see
-`README.md`. The same day Rodrigo decided to stop measuring and not run Sol again.
+`README.md`. The same day Rodrigo decided to stop measuring and not run Sol again. On 2027-01-01 he reopened it for one
+round, OCR and simulated scans, which is done.
 
 Decided on 2026-12-22, see `README.md`: fields, what counts as correct, doubtful labels, split,
 sample sizes, pypdf as the parser, and `gpt-6-luna` and `gpt-6.2-sol` through the OpenAI API with
@@ -83,7 +84,7 @@ Read `docs/reference.md` before starting a milestone: data facts, commands, opti
 
 - Ask before any paid run, with an estimate. Cache paid calls and enforce a spend cap in code.
 - Keys come from environment variables. Never commit keys, datasets, model weights or caches.
-- The repository is private. Making it public is Rodrigo's decision.
+- Changing the visibility of the repository is Rodrigo's decision.
 
 ## Stack
 
@@ -96,8 +97,10 @@ Commands (`python -m uv` if `uv` is not on PATH):
 - `uv sync`, then `uv run contracteval download` (44 MB, free, into `data/raw/`).
 - `uv run contracteval split` writes `data/split.json`; `uv run contracteval profile` writes
   `results/dataset_profile.json`. Neither calls a model.
-- `uv run contracteval run luna|sol [--set dev_rare] [--route image]` prints a cost estimate; `--pay` calls OpenAI.
+- `uv run contracteval run luna|sol [--set dev_rare] [--route image|ocr|scan_ocr|scan_image]` prints a cost estimate; `--pay` calls OpenAI.
   Test sets also need `--final`. Run one at a time: the spend cap is safe only inside one process.
+- The OCR routes need the text from `scripts/ocr_pages.py` (RapidOCR, free). `scripts/compare_scans.py` rebuilds
+  `results/scan_comparison.json`.
 - `uv run contracteval rescore NAME` scores saved answers again with the current scorer, for free.
 - `results/route_comparison.json` and `results/final_comparison.json` are rebuilt at commit `f925a1e`, with scorer 1 and
   `uv run contracteval compare`. The command is no longer in the current code. `scripts/compare_parsers.py` rebuilds the parser comparison.
